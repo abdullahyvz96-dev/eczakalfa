@@ -33,6 +33,8 @@ EczaKalfa, [SignPath Foundation](https://signpath.org/) açık kaynak imza progr
 
 ## Geliştirme
 
+VS Code ile adım adım anlatım: [GELISTIRME.md](GELISTIRME.md)
+
 Go ile yazılmıştır, dış bağımlılığı yoktur.
 
     GOOS=windows GOARCH=amd64 go build -trimpath -ldflags "-H windowsgui" -o EczaKalfa.exe .
