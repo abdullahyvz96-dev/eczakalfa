@@ -9,7 +9,7 @@ Eczaneler için ücretsiz, açık kaynak ilaç kullanım etiketi programı (Wind
 
 ## Kurulum
 
-1. [EczaKalfa.exe dosyasını indirin](https://github.com/abdullahyvz96-dev/eczakalfa/releases/latest/download/EczaKalfa.exe) ve açın.
+1. [EczaKalfa.exe dosyasını indirin](https://github.com/abdullahyvz96-dev/eczakalfa/releases/download/s36/EczaKalfa.exe) ve açın.
 2. Eczanenizin adını yazın.
 3. **Ayarlar > Kur** ile bilgisayara kurun. Yeni sürümler bundan sonra kendiliğinden iner.
 
