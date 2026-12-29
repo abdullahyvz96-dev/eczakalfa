@@ -50,7 +50,7 @@ Go ile yazılmıştır, dış bağımlılığı yoktur.
 1. Değişikliği yapın ve `main.go` içindeki `surum` sayısını bir artırın.
 2. GitHub testleri çalıştırır ve programı **ön sürüm** (Pre-release) olarak yayımlar. Bu aşamada kimseye inmez.
 3. Ön sürümü kendi eczanenizde deneyin.
-4. Releases sayfasında sürümü düzenleyin, **Release label** altında **None** (veya **Latest**) seçip **Update release** düğmesine basın. Bütün eczanelere en geç 6 saatte iner, program bir sonraki açılışta yenilenir.
+4. Releases sayfasında sürümü düzenleyin, **Release label** altında **Latest** seçip **Update release** düğmesine basın (Latest görünmüyorsa önce **None** ile kaydedip sayfayı yeniden açın). Bütün eczanelere en geç 6 saatte iner, program bir sonraki açılışta yenilenir.
 
 Hata bildirirken hasta adı, T.C. kimlik numarası veya bunların göründüğü ekran görüntüsü eklemeyin.
 
