@@ -29,20 +29,22 @@ const title = "EczaKalfa"
 func eskiBaslik(t string) bool { return t == "tarifEt" || t == "İlaç tarif programı" }
 
 // surum: her gönderilen sürümde artar.
-const surum = 37
+const surum = 38
 
 //go:embed index.html
 var page string
 
 type config struct {
-	Hotkey string `json:"hotkey"`
-	Silent bool   `json:"silent"`
-	Watch  bool   `json:"watch"`
-	Button bool   `json:"button"`
-	Update bool   `json:"update"`
-	X      int    `json:"x"`
-	Y      int    `json:"y"`
-	Placed bool   `json:"placed"`
+	Hotkey  string `json:"hotkey"`
+	Silent  bool   `json:"silent"`
+	Ask     bool   `json:"ask"`     // her seferinde yazıcı penceresi istendi
+	Printer string `json:"printer"` // hatırlanan etiket yazıcısı
+	Watch   bool   `json:"watch"`
+	Button  bool   `json:"button"`
+	Update  bool   `json:"update"`
+	X       int    `json:"x"`
+	Y       int    `json:"y"`
+	Placed  bool   `json:"placed"`
 }
 
 var (
@@ -293,7 +295,8 @@ func launch() (chan struct{}, error) {
 	args := []string{"--app=http://" + addr + "/", "--user-data-dir=" + filepath.Join(dir, "pencere"), "--no-first-run",
 		"--no-default-browser-check", "--disable-background-mode", "--disable-backgrounding-occluded-windows",
 		"--disable-renderer-backgrounding", "--disable-background-timer-throttling", "--window-size=1300,900"}
-	if cfg.Silent {
+	setupPrint()
+	if kiosk {
 		args = append(args, "--kiosk-printing")
 	}
 	c := exec.Command(b, args...)
@@ -407,7 +410,8 @@ func main() {
 		}
 		inst, auto := installState(), fileExists(startLink())
 		mu.Lock()
-		j, _ := json.Marshal(map[string]any{"token": token, "data": json.RawMessage(data), "cfg": cfg, "hotOK": hotOK, "inst": inst, "auto": auto, "surum": surum, "guncel": updated, "repo": repo})
+		j, _ := json.Marshal(map[string]any{"token": token, "data": json.RawMessage(data), "cfg": cfg, "hotOK": hotOK, "inst": inst, "auto": auto, "surum": surum, "guncel": updated, "repo": repo, "kiosk": kiosk, "once": askOnce, "note": printNote, "hold": hold})
+		hold, printNote = "", ""
 		mu.Unlock()
 		w.Header().Set("Content-Type", "text/html; charset=utf-8")
 		w.Header().Set("Cache-Control", "no-store")
@@ -482,6 +486,11 @@ func main() {
 		mu.Lock()
 		rs := n.Silent != cfg.Silent
 		n.X, n.Y, n.Placed = cfg.X, cfg.Y, cfg.Placed
+		if n.Printer != "" { // yazıcıyı yalnızca program kaydeder, sayfa ancak silebilir
+			n.Printer = cfg.Printer
+		} else if cfg.Printer != "" {
+			printNote = "Şimdi bir etiket yazdırıp yeni yazıcıyı seçin, sonra “Yazıcıyı kaydet”e basın."
+		}
 		cfg = n
 		restart = restart || rs
 		mu.Unlock()
@@ -554,6 +563,30 @@ func main() {
 		btnWarn, btnRep = max(0, w), rp
 		mu.Unlock()
 		refreshButton(max(0, min(n, 99)))
+	})
+	post("/hold", func(w http.ResponseWriter, b []byte) {
+		mu.Lock()
+		hold = string(b)
+		mu.Unlock()
+	})
+	reopen := func(f func()) func(http.ResponseWriter, []byte) {
+		return func(w http.ResponseWriter, b []byte) {
+			mu.Lock()
+			hold = string(b)
+			f()
+			restart = true
+			mu.Unlock()
+			w.Write([]byte("{}"))
+		}
+	}
+	post("/print/learn", reopen(func() { learn, askOnce = true, false }))
+	post("/print/once", reopen(func() { askOnce = true }))
+	post("/print/back", reopen(func() { askOnce = false }))
+	post("/print/check", func(w http.ResponseWriter, _ []byte) {
+		mu.Lock()
+		p := cfg.Printer
+		mu.Unlock()
+		json.NewEncoder(w).Encode(map[string]bool{"ok": p == "" || printerOK(p)})
 	})
 	post("/install", func(w http.ResponseWriter, _ []byte) { result(w, install()) })
 	post("/uninstall", func(w http.ResponseWriter, b []byte) {

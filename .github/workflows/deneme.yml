@@ -1,0 +1,51 @@
+name: Yazici denemesi
+on:
+  push:
+    branches: [deneme]
+permissions:
+  contents: read
+jobs:
+  d:
+    runs-on: windows-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with: { go-version-file: go.mod, cache: false }
+      - shell: pwsh
+        run: |
+          $env:CGO_ENABLED=0; go build -trimpath -o EczaKalfa.exe .
+          Start-Service Spooler; New-Item -ItemType Directory -Force C:\cikti | Out-Null
+          Get-PrinterDriver | % Name
+          $drv = "Microsoft Print To PDF"
+          foreach($p in "A4","ETIKET"){ Add-PrinterPort -Name "C:\cikti\$p.pdf"; Add-Printer -Name $p -DriverName $drv -PortName "C:\cikti\$p.pdf" }
+          icacls C:\cikti /grant "Everyone:(OI)(CI)F" | Out-Null
+          (New-Object -ComObject WScript.Network).SetDefaultPrinter("A4")
+          Get-Printer | ft Name,PortName
+          $veri = "$env:APPDATA\EczaKalfa"; $pref = "$veri\pencere\Default\Preferences"
+          New-Item -ItemType Directory -Force $veri | Out-Null
+          '{"name":"Deneme Eczanesi"}' | Set-Content -Encoding utf8NoBOM "$veri\kayitlar.json"
+          function Kapat { Get-Process msedge,chrome -EA 0 | ? MainWindowHandle -ne 0 | % { $_.CloseMainWindow() | Out-Null } }
+          function Sayfa { (Invoke-WebRequest http://127.0.0.1:48317/).Content }
+          Start-Process .\EczaKalfa.exe; Start-Sleep 25
+          Get-Process msedge,chrome -EA 0 | ? MainWindowHandle -ne 0 | ft Name,MainWindowTitle
+          Kapat; Start-Sleep 12; Test-Path $pref; Get-Process EczaKalfa -EA 0
+          # kullanıcı pencerede ETIKET yazıcısını seçmiş gibi
+          $j = Get-Content $pref -Raw | ConvertFrom-Json -AsHashtable
+          if(-not $j.printing){ $j.printing=@{} }
+          $j.printing.print_preview_sticky_settings=@{appState='{"version":2,"recentDestinations":[{"id":"ETIKET","origin":"local","displayName":"ETIKET","extensionId":"","extensionName":""}],"isHeaderFooterEnabled":false}'}
+          $j | ConvertTo-Json -Depth 60 -Compress | Set-Content -Encoding utf8NoBOM $pref
+          Start-Process .\EczaKalfa.exe; Start-Sleep 20
+          $h = Sayfa; $t = [regex]::Match($h,'"token":"([^"]+)"').Groups[1].Value; "token uzunluk $($t.Length)"
+          $d = '{"mode":"label","auto":1,"pat":"DENEME HASTA","D":[{"name":"PAROL 500 MG","form":"Tablet","unit":"tablet","how":"daily","t":["","","",""],"on":[0,0,0,0],"amt":"1","every":"8","max":"","meal":0,"days":"","w":[],"note":"","what":"Ağrı kesici","info":"","auto":false,"loaded":true,"n":"2","per":"","rx":"","msg":"","bar":"","copies":"1","ok":true,"dirty":false}]}'
+          Invoke-WebRequest -Method Post -Headers @{"X-Token"=$t} -Body ([Text.Encoding]::UTF8.GetBytes($d)) http://127.0.0.1:48317/print/learn | Out-Null
+          Kapat; Start-Sleep 35
+          Get-Content "$veri\ayar.json"
+          [regex]::Match((Sayfa),'"kiosk":\w+').Value
+          Get-CimInstance Win32_Process -Filter "name='msedge.exe' or name='chrome.exe'" | ? CommandLine -match 'kiosk-printing' | select -First 1 | % { "KIOSK SUREC VAR" }
+          Get-ChildItem C:\cikti | ft Name,Length,LastWriteTime
+          Add-Type -AssemblyName System.Windows.Forms,System.Drawing
+          $b=New-Object Drawing.Bitmap 1280,900; [Drawing.Graphics]::FromImage($b).CopyFromScreen(0,0,0,0,$b.Size); $b.Save("C:\cikti\ekran.png")
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: cikti, path: 'C:\cikti' }
