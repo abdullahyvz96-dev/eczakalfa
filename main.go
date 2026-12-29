@@ -29,7 +29,7 @@ const title = "EczaKalfa"
 func eskiBaslik(t string) bool { return t == "tarifEt" || t == "İlaç tarif programı" }
 
 // surum: her gönderilen sürümde artar.
-const surum = 34
+const surum = 35
 
 //go:embed index.html
 var page string
