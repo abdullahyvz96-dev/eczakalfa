@@ -1,0 +1,35 @@
+# main.go içindeki "surum" sayısı artınca testleri çalıştırır, programı derler ve ön sürüm olarak yayımlar.
+# Ön sürüm kimseye kendiliğinden inmez. Eczanenizde deneyip "Set as the latest release" seçince herkese gider.
+name: Yayınla
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: yayinla
+jobs:
+  yayinla:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: false
+      - name: Denetle ve test et
+        run: |
+          go vet -unsafeptr=false .
+          go test ./...
+      - name: Derle ve yayımla
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          N=$(sed -n 's/^const surum = \([0-9]*\).*/\1/p' main.go)
+          test -n "$N"
+          if gh release view "s$N" >/dev/null 2>&1; then echo "Sürüm $N zaten yayında."; exit 0; fi
+          CGO_ENABLED=0 GOOS=windows GOARCH=amd64 go build -trimpath -ldflags "-H windowsgui -X main.repo=$GITHUB_REPOSITORY" -o EczaKalfa.exe .
+          gh release create "s$N" EczaKalfa.exe --prerelease --target "$GITHUB_SHA" --title "Sürüm $N" --generate-notes

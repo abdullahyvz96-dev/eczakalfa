@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EczaKalfa</title>
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAKiUlEQVR4Xu1beWxUxxn/zfOF1+sDTCBcMb4w2CQlEbJpEZeSJg2ItAq1i0wTqJI2SVGqRq0aSqlakjYhpQf0UNKkTcMVNVwiacBA1AKmoJiAbINjsz4gBh+AAeNjfbDrN9W83Xl+b96xa+PFi8rvDz/Nm7dvv++b3/fNzG/HwF38f4MMxH3XlAUPA/JCALmU0vGEkLGU0jhCCCilGJYr4CbAZQo0EZASSujeqa4jh4L1K2AADs2fHzmuse9ZEPJzSsGcBihV3s/+shforuHR30SBtZcmSO8uOHzYaxcMywBQQKqaMr8AsvwKIchUneQjzZ0P5zZBtSzLa7Jr/7uTDZtZICwDUJk+91sg9B8AYhVnxZG9Q9oU6AJQmFN79MOgA1CROWcJkel2ECKZ0tyK/uF7X5YpKby/rvgDMQgGBpxJnfMAJPopISRWyXU+0mF0JVEUztxIRCUTtB/zwns1sJ0U6JaINDuntrhUGwRdALYjP2JaevNpANnKQ7y680+EQTsiGUhb70DMfRGKVX1tMi6s7Ya7vC+wvUBFVd24GQXY0cddkrTRmJbW9F0KZLPCxqjPrkq1D5O25KTI2NjvPENEooTJrzsQmy0FtheYznw0ZcDZrNnxvV5SB0rvMaO7Uu01TBDTI+T9kJHxeyfivhRpOqv1XuiDa0Wnr88kXTX2XemWvJmzakva2aMqA7q9dAml9B4+8uKVz/vD1T/umVhL5xlYSkiJJBj7xsTQiCeNKSDT+SLdTYOgSYfb1Z8wOxJjCmNMR57D29qn1INg7COUzOKfU/lEQSbznOcrPfE6HP3R4yWk/DTW1nmG5s29kPlSx1+7rOynVJ5qYACldHK4FT7EAOmvx0Fy6Gq1AZ3lXrTs6Qm6cFOQew0MAHCvtur7y786CwxHO221AyP8050VPFdl1K7pAKV8GdY/e6l7FgMjZDUAamhlSpUkE4NgNgWKz4nMGYr+sQXRSJobbUt96qGoWdUBb4e53WJN67eLJBoYIDrB4ikLkdMGJ5T9zgciMPF5R8C8r9/ohrtGXdMMyD6zGqAbOe68GSMYQtUfOQrI+JUTkOx36tc+6UHLv24O2j5LBmhHli8etM6Gsh8RMrLWJSIywb7ouV0e1L3h9q3FhMEYSJtB/SY+0uLI3s725B864ciKsqW+t12Ga1UH5F4fYwdrnyEF+MvYa/lLza6h6h/9SAzGPDHCPu9lCtfqdvRelXXOa+0ciH06BlhFUgyCyJSh6HekRSB9VVzAonfhbTfayjyWzmtnH9Eu0T9LBmhpZfWSobwf4QSmrU8AibHP++vFPbi4tXtI7dMzwB8S1bnb1J70HQeix/j29lboafDi7Ksdeudv0T4O3d5SS28ucXNGJD8yBxNXLodzehak2AC5OsQYkQJ8pTrwS+XuHnRWuHDxz++h9T/HbP3hUCfbIxNmqotJUdtzpKdg5pGdgS0II3w275voqas3l+4BzG08qfiuSzyrRU/8Q9PDyLXgkPDQ/Zb+qHsDQLMd9gugqnKiaTsyJgf3rWEER0YKqFbDFP3zo38hZKMBtp1kOumdhbaTZ2w1QmMAtEqPP3I8KC0Hi9F+6swdEwFma8uBw/2KleAPaxtmAWVhaaGksPsnF6/AyDm5iJ8+FakvPYu+CAk3u3zz8nAj2hGLCG8fzm/4OzoqzqL16AmfSTb+GANg8iOIOhX6VdbrR0/genEJxi19AnRUItzXWofbdxWk5Trq39ysU6tF+3VqsR8aTdAYMaOS4tuAeK7fQFJmKpzJo0IWgM6zdShb/pJi84wtGxGXmWr7Xa2ucwZ7rexXmSHuBu0KobZGuGu/CJnjDO6a8zix8Gm4XXVKIEoLXwRkvvYzh7v6XND2a2GYBfhuSit5s+Wxtt1RVROyAHRW1aLk0WUKyzhYQFpLymy/s72yRh0k0V6zNodBDwhGAwxVAJSRX7QcntY2nbNsHTIyb4ZtADoqfWvlYOzXHhTQrQStIifut2+UVdoaw9FzsRkX3t6GnobmgM8zqosjzxCVPBIPbtkISPa7xfYKV9D2a1eCWlVYjSCPpPaq3U/3dbpxucj+GA5z/vj8fFT95DUcn5evUNsKrO/E408ZRj5qZCJyP34PzmkZtgFs3l0Er39KtlrOB9QDRCUlULtpd5GtUTWv/Qke/zTJrozajOIirGgfNSoJeQe3BXSeoXHXvoD2milFDIPWBJv27EfvlWsBqc3BilrJY9/WBYE5z+5pC55Ce+b8ga0Bpz6G7otNuPJJ8YA1TQ5DDWAIVmOr3fCOZQAyV7+IqCT19wcFShAeXabku13O5+7dFJTzDK7fvDloDZNBXRR/lDydDvScnxQdhYdLD2LE2NGmgej8vBolC5+Gt82n5nCwwqYERFhJKjlftAXOqelBMaurvgH/nrnQp18M8Jzi4qtnjHqAMvL+jYPIBLWt6e+76UHZytW6qqqFM2cK8vZvRWRSgu4+c9zgPM/5IJ2XPR6c+t7LyqpOp1EOwH6G/lnAb6Isy76Cwdv+5a9V/+VDx+Fa9xfLEWMVPK9oiyEIOkYMIOc5Kn72BlpPnTZqmEHaz2GqCIlTRqD22d++hYYdH9sHYe8mRCbGG55RaL9vc9A5z1D31604/+4HAy58oqSvZ4B/uasdeZEJdu3Pnl+FBpup0SwdBkp7xfm/vY8zq9epi57B2suhFsHdo3LoUJwLzFi5AlN//ByiEvV5z9HbdBmf/+hVEIkge/0axIwfG1TB6225hspf/xFfbNllOKA1GLufbK1UfFcDsCspuwcSiRFPew2mHRUfhyk/eAapy/MRM/rWtsw9zVdQ9877qHlrM+Re36/BQ3BusW1Ja2WSLgA7R2azPW6KMhxcHOG4hfaExV/FrE0bghplEceWvoBLB4uH1B7FPVBXfmuVck6oXxCR6SUQfwDsz9kFOoen62/46OCgnGdo1jgvjvytnVPEJW6UGgAZtIyA5KkM4EzQXNVtpIXWFpmYgHGPzUN82n2DdlqL7Je/r2t3nLuA5gNH4GlTzjgaT4FpGWvbD1VcUNNpe0LW1yBJRWbaIGeErcZGKR4/tR/x6b4sChXaa85jf+4i08IXyD7eTyn58tL2qk+Zjeo6IL/ddUCmtNTqJKiZUqQVH+LSUkLuPENCZiriUu8zPREq6hk6qd+/x6FAOXdeFwD2HxWEyK9o99PBaoQMXY3N6Lt5M1QDr4J9R3fTJVPlJxh7ZVn+pdZI3Uqw4Eb1hxSkNBhNTdQMvT29OL32D3DXN4YsCB3n6lH+i9/B091/KNKMmZb2y7S8sKN6j9ZAw1GsbXGZM4hEjlMgVswpq92iWCPE58Kkv5tEklmFrS7d73ymZ9G2ObPyQeh2rXgoov9cpjnCq5/KEkVBYWfNLtFaU6VxWadrhxfkG5TSrmA1NvE5cQM1jP3s97uvmznPYHsacZMj40EiSf8E6BQeOXFkw7tNqwmVCp5yV5dbENWcARzLu2pLJ3WOzwHwHKVoYvcDbY3DoZ/9FymAFyZ1Tsyxcz4gA0RscqYvoJQsIpTkUQnjCcVYgMaxWmHFBPG4jcikW+8nbkroZYA0EkqPU0L2reisKbYa8bu4Cz3+BzH7VHUhIKJCAAAAAElFTkSuQmCC">
+<style>
+:root{--red:#b80f2a;--deep:#8d0a1f;--ink:#1c1a1a;--mut:#625d5d;--line:#dedada;--soft:#f1efef;--lab:#ffe04a;--ok:#1d6b3a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--soft);color:var(--ink);font:15px/1.45 "Segoe UI Variable Text","Segoe UI",system-ui,Arial,sans-serif;overflow:hidden}
+button,input,select{font:inherit;color:inherit}
+textarea{font:inherit;resize:vertical}
+input,select,textarea{width:100%;min-height:42px;padding:8px 12px;border:1px solid #b9b3b3;border-radius:9px;background:#fff}
+input:hover,select:hover{border-color:#857d7d}
+button{min-height:42px;padding:8px 14px;border:1px solid #cfc9c9;border-radius:9px;background:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+button:hover{border-color:#857d7d}button:disabled{opacity:.5;cursor:default}
+button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+button.main{background:var(--red);border-color:var(--red);color:#fff;font-weight:600}button.main:hover{background:var(--deep)}
+button.txt{border-color:transparent;background:transparent}button.txt:hover{background:#e6e2e2}
+:focus-visible{outline:3px solid #eb9aa8;outline-offset:1px}
+label{display:block;font-size:14px;color:var(--mut)}label input,label select,label textarea{color:var(--ink);margin-top:4px;font-size:15px}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+h1,h2,h3,p{margin:0}h1{font-size:28px;line-height:1.1;letter-spacing:-.01em}h2{font-size:18px}
+[hidden]{display:none!important}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:end}.row>label{flex:1 1 120px}
+.info{font-size:14px;color:var(--mut)}
+#app{display:grid;grid-template-columns:92px minmax(0,1fr);height:100%}
+nav{background:var(--red);color:#fff;display:flex;flex-direction:column;gap:4px;padding:14px 8px}
+nav button{flex-direction:column;gap:4px;background:transparent;border:0;color:#fff;font-size:13px;padding:10px 2px;min-height:66px}
+nav button:hover{background:#ffffff22}nav button.on{background:#fff;color:var(--red);font-weight:600}nav svg{width:25px;height:25px}
+nav .logo{height:62px;display:grid;place-items:center;margin-bottom:8px}nav .logo svg{width:50px;height:50px;stroke:none}
+#live{margin-top:auto;font-size:13px;line-height:1.25}#live i{width:12px;height:12px;border-radius:50%;background:#ffffff66;display:block}#live.act i{background:#8df0ac}
+.view{height:100%;overflow:auto}
+#vT{display:grid;grid-template-columns:minmax(0,1fr) 452px;overflow:hidden}
+#mid{display:flex;flex-direction:column;height:100%;overflow:hidden}
+#top{padding:18px 24px 14px;display:grid;gap:12px;background:#fff;border-bottom:1px solid var(--line);position:relative;z-index:3}
+#find{position:relative}#find>svg{position:absolute;left:16px;top:16px;width:24px;height:24px;color:var(--mut)}
+#q{min-height:56px;font-size:19px;padding-left:52px;border:2px solid var(--ink);border-radius:13px}
+#res{position:absolute;left:0;right:0;top:62px;background:#fff;border:1px solid var(--line);border-radius:13px;box-shadow:0 14px 34px #0003;max-height:min(440px,60vh);overflow:auto;padding:6px}
+#res button{width:100%;justify-content:space-between;border:0;text-align:left;border-radius:8px}#res button.cur,#res button:hover{background:#fbe6ea}#res small{color:var(--mut);font-size:13px;text-align:right}
+#inc{margin:14px 24px 0;display:flex;align-items:center;justify-content:space-between;gap:12px}
+#desk{flex:1;overflow:auto;padding:22px 24px}
+#rep{background:#fff;border-radius:14px;margin-bottom:22px;overflow:hidden}.vd{display:flex;gap:14px;align-items:center;padding:16px 20px;color:#fff;background:#5a5555}.vd b{font-size:28px;line-height:1.1;display:block}.vd span{flex:1;font-size:15px}.vd button{color:inherit;border-color:currentColor;background:transparent}.vd.ok{background:#17653a}.vd.bad{background:#a4001d}.vd.unk{background:#ffe04a;color:#1c1a1a}
+#rep .em{padding:14px 20px;border-top:1px solid var(--line);display:grid;gap:7px;font-size:15px}#rep .em>div{display:grid;grid-template-columns:74px minmax(0,1fr);gap:8px}#rep .info{padding:12px 20px}.em h3{margin:0;font-size:16px}.k-ok b{color:var(--ok)}.k-bad b{color:#a4001d}.k-unk b{color:#7a5200}.k-inf b{color:var(--mut)}
+#view{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
+.tile{position:relative;cursor:pointer;background:#fff;padding:9px;border-radius:14px;border:3px solid transparent;box-shadow:0 1px 2px #0002,0 8px 20px #0000000f}
+.tile:hover{border-color:#d9d2d2}.tile.cur{border-color:var(--red)}
+.tile .bar{display:flex;align-items:center;gap:4px;padding:6px 2px 0;font-size:14px}.tile .bar b{flex:1;font-weight:600}
+.tile .bar button{min-height:34px;min-width:34px;padding:4px}
+.bad .bar b{color:#a4001d}.see .bar b{color:#7a5200}.good .bar b{color:var(--ok)}
+.lab{zoom:1.32}.tile .lab{border-radius:4px}
+#empty{margin:auto;text-align:center;max-width:620px;display:grid;gap:16px;justify-items:center;padding:3vh 0}
+#empty .art{width:min(400px,80%);height:auto;stroke:none}
+#foot{background:#fff;border-top:1px solid var(--line);padding:12px 24px;display:flex;gap:10px;align-items:center}
+#errs{flex:1;font-size:14px}#errs button{min-height:36px;border:0;padding:4px 8px;margin-left:-8px;color:#a4001d;font-weight:600;text-align:left}
+#bPrint{font-size:18px;min-height:52px;padding:8px 26px}
+#ed{background:#fff;border-left:1px solid var(--line);height:100%;overflow:auto;padding:18px 20px 28px}
+.card{display:grid;gap:15px}.head{display:flex;align-items:center;gap:8px}.head h2{flex:1;font-size:20px}
+.card h3{font-size:15px;margin-bottom:7px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}.seg button{flex:1 1 auto;min-height:40px;padding:6px 11px;font-size:14px}
+.times{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+.times button{flex-direction:column;width:100%;gap:3px;min-height:74px;padding:6px 2px}.times button svg{width:27px;height:27px}.times button.on{background:var(--lab);color:#1c1a1a;border-color:#1c1a1a;font-weight:600}
+.times input{margin-top:6px;text-align:center;font-weight:700;font-size:18px;padding:4px}
+.sut{border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;gap:8px}.sut h3{margin:0}.sut>div{display:grid;grid-template-columns:64px minmax(0,1fr);gap:8px;font-size:14px}.s-ok b{color:var(--ok)}.s-bad b{color:#a4001d}.s-see b{color:#7a5200}.s-ask b{color:var(--mut)}
+.tag{background:#fff0b3;color:#5e3f00;border-radius:6px;padding:2px 8px;font-size:13px;font-weight:600}.tag.b{background:#a4001d;color:#fff}
+.warns button{font-size:14px;min-height:36px;padding:5px 11px;border-radius:18px}
+.warn{background:#fff0b3;padding:10px 12px;border-radius:9px}
+.page{max-width:980px;padding:30px 34px 50px;display:grid;gap:22px;margin:0 auto}
+.set{background:#fff;border-radius:14px;padding:20px 22px;display:grid;gap:12px}
+.sw{display:flex;align-items:center;gap:14px;justify-content:space-between}.sw span{display:block}.sw .info{max-width:60ch}
+.sw button{flex:none;min-width:104px}
+#lib{background:#fff;border-radius:14px;overflow:hidden}#lib>div{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.5fr) auto;gap:14px;align-items:center;border-bottom:1px solid var(--line);padding:9px 18px}#lib p{padding:20px}
+#dL{display:grid;gap:10px}#dL>p{background:#fff;border-radius:14px;padding:20px}.dr{background:#fff;border-radius:14px;padding:14px 18px;display:grid;grid-template-columns:62px minmax(0,1fr);gap:4px 14px}.dr>b{font-size:26px;line-height:1.1;grid-row:span 3}.dr>b small{display:block;font-size:13px;font-weight:400;color:var(--mut)}.dr .hd{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.dr .hd strong{flex:1 1 200px}.dr ul{margin:0;padding:0;list-style:none;font-size:14px;color:var(--mut)}.tag.yes{background:#ddf0e4;color:#174f2c}
+#pb{white-space:pre-wrap;background:var(--soft);padding:12px;border-radius:9px;margin:0;font:13px/1.5 Consolas,monospace;overflow-wrap:anywhere;user-select:text}
+#ilk{position:fixed;inset:0;background:#efedec;display:grid;place-items:center;padding:20px;z-index:8;overflow:auto}#ilk[hidden]{display:none}#ilk form{width:min(520px,100%)}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:92px;max-width:min(620px,90vw);width:max-content;background:#1c1a1a;color:#fff;padding:13px 18px;border-radius:12px;z-index:9;display:flex;gap:14px;align-items:center}#toast button{color:#fff;background:transparent;border-color:#ffffff88;min-height:34px;flex:none}
+@media(max-width:1120px){#vT{grid-template-columns:minmax(0,1fr) 380px}}
+@media(max-width:900px){body{overflow:auto}html,body{height:auto}#app{display:block;height:auto}nav{flex-direction:row}nav .logo{display:none}nav button{flex:1}#live{margin:0}#vT{display:block}.view,#mid,#ed{height:auto;overflow:visible}#ed{border:0}#foot{flex-wrap:wrap;position:sticky;bottom:0}#desk,#top,.page{padding-left:16px;padding-right:16px}.lab{zoom:1}#lib>div{grid-template-columns:minmax(0,1fr) auto}#lib>div>span:nth-child(2){grid-row:2}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* çıktı */
+#out{position:absolute;left:-9999px;top:0;visibility:hidden}
+.lab,.sheet{background:#fff;color:#000;font-family:Arial,sans-serif}
+.lab{background:var(--lab);padding:2mm 2.5mm;overflow:hidden;line-height:1.2;display:flex;flex-direction:column}.lab>*{flex:none}#out .lab{zoom:1}
+.lab .t{display:flex;justify-content:space-between;gap:2mm;font-size:.75em}.lab .t:has(+.d){border-bottom:.3mm solid #000;padding-bottom:.6mm;margin-bottom:.8mm}
+.lab .d{font-weight:700;font-size:1.15em;overflow-wrap:anywhere}.lab .k{font-style:italic}.lab .u{font-weight:700;margin:.6mm 0}.lab .w,.lab .i{font-size:.8em}.lab .i:not(:empty){margin-top:.5mm}.lab .p1{font-size:.95em}
+.lab .m{font-weight:700;margin-top:auto}.lab .m:not(:empty){border-top:.3mm solid #000;padding-top:.6mm}
+.sheet{width:132mm;padding:4mm;font-size:11pt;line-height:1.35;box-shadow:0 8px 24px #0002}.sheet.big{font-size:14pt}
+.sheet .h{border-bottom:.6mm solid #000;padding-bottom:2mm;margin-bottom:3mm}.sheet .h b{font-size:1.4em}
+.sheet .p{display:flex;justify-content:space-between;gap:4mm;margin-bottom:2mm}.sheet .k{margin:-1mm 0 1.5mm}
+.sheet .it{border-top:.3mm solid #000;padding:2.5mm 0;break-inside:avoid}.sheet .it h3{margin:0 0 1.5mm;font-size:1.2em;overflow-wrap:anywhere}
+#view .it{cursor:pointer}#view .it.cur{outline:3px solid var(--red);outline-offset:3px}
+.g{display:grid;grid-template-columns:repeat(4,1fr);border:.3mm solid #000;text-align:center;margin-bottom:1.5mm}.g div+div{border-left:.3mm solid #000}.g div{padding:1mm}.g small{display:block;font-size:.8em}.g b{font-size:1.1em}
+.sheet ul{margin:1mm 0 0;padding-left:5mm}.sheet .f{border-top:.3mm solid #000;padding-top:2mm;font-size:.85em}
+@media print{html,body{height:auto;overflow:visible;background:#fff}#app,#toast{display:none!important}#out{position:static;visibility:visible}.lab{background:#fff;break-after:page}.lab:last-child{break-after:auto}.sheet{box-shadow:none;padding:0;width:auto}}
+</style><style id="pg"></style></head><body>
+<svg hidden style="display:none"><defs>
+<symbol id="i-lab" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 9h7M7 12h10M7 15h5"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2zM5 18a2 2 0 0 1 2-2h12M9 8h6"/></symbol>
+<symbol id="i-dat" viewBox="0 0 24 24"><path d="M4 20h16M7 20v-7M12 20V5M17 20v-10"/></symbol>
+<symbol id="i-set" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h2M12 17h8"/><circle cx="16" cy="7" r="2.6"/><circle cx="9" cy="17" r="2.6"/></symbol>
+<symbol id="i-q" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+<symbol id="i-rx" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.8h6V4M12 9v7m-3-3 3 3 3-3"/></symbol>
+<symbol id="i-new" viewBox="0 0 24 24"><circle cx="10" cy="8" r="4"/><path d="M3 20c0-4 3-6 7-6 1.5 0 2.800.3 4 .9M18 14v6m-3-3h6"/></symbol>
+<symbol id="i-add" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-del" viewBox="0 0 24 24"><path d="M5 7h14M10 7V4.500h4V7M7 7l1 13h8l1-13"/></symbol>
+<symbol id="i-prn" viewBox="0 0 24 24"><path d="M7 9V3.500h10V9M7 17H4V9h16v8h-3"/><path d="M7 14h10v6.500H7z"/></symbol>
+<symbol id="t0" viewBox="0 0 24 24"><path d="M3 18h18M7 18a5 5 0 0 1 10 0M12 4v5m-2.500-2.500L12 4l2.500 2.500M4.500 11.500l1.500 1M19.500 11.500l-1.500 1"/></symbol>
+<symbol id="t1" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.200"/><path d="M12 3v2.200M12 18.800V21M3 12h2.200M18.800 12H21M5.600 5.600l1.600 1.600M16.800 16.800l1.600 1.600M18.400 5.600l-1.600 1.600M7.200 16.800l-1.600 1.600"/></symbol>
+<symbol id="t2" viewBox="0 0 24 24"><path d="M3 18h18M7 18a5 5 0 0 1 10 0M12 4v5m-2.500-2.500L12 9l2.500-2.500M4.500 11.500l1.500 1M19.500 11.500l-1.500 1"/></symbol>
+<symbol id="t3" viewBox="0 0 24 24"><path d="M19 14.500A8 8 0 0 1 9.500 5a8 8 0 1 0 9.500 9.500z"/></symbol>
+</defs></svg>
+<div id="app"><nav>
+ <div class="logo"><svg viewBox="0 0 256 256" aria-label="EczaKalfa"><defs><linearGradient id="a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9263f"/><stop offset="1" stop-color="#a00b24"/></linearGradient></defs><rect x="8" y="8" width="240" height="240" rx="56" fill="url(#a)" stroke="#fff" stroke-width="10"/><g transform="rotate(38 150 96)"><rect x="135" y="18" width="30" height="104" rx="15" fill="#ffe04a"/></g><path d="M52 118H204C204 164 184 190 156 198V206H172A9 9 0 0 1 172 224H84A9 9 0 0 1 84 206H100V198C72 190 52 164 52 118Z" fill="#fff"/><rect x="38" y="100" width="180" height="26" rx="13" fill="#fff"/><rect x="58" y="126" width="140" height="6" fill="#e8d9dc"/><path d="M98 160 120 182 160 142" fill="none" stroke="#b80f2a" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+ <button data-view="vT"><svg><use href="#i-lab"/></svg>Etiketler</button><button data-view="vL"><svg><use href="#i-book"/></svg>Kayıtlı</button><button data-view="vD"><svg><use href="#i-dat"/></svg>Veriler</button><button data-view="vS"><svg><use href="#i-set"/></svg>Ayarlar</button>
+ <button id="live" hidden><i></i><span></span></button>
+</nav>
+<section class="view" id="vT"><div id="mid">
+ <div id="top"><div id="find"><svg><use href="#i-q"/></svg><input id="q" autocomplete="off" aria-label="İlaç ara" placeholder="İlaç adı yazın, barkod veya karekod okutun" role="combobox" aria-expanded="false" aria-controls="res"><div id="res" role="listbox" hidden></div></div>
+ <div class="row"><input id="pat" autocomplete="off" aria-label="Hasta adı" placeholder="Hasta adı soyadı" style="flex:1 1 180px;width:auto"><button id="bClip"><svg><use href="#i-rx"/></svg>Reçeteden al</button><button id="bAdd"><svg><use href="#i-add"/></svg>Boş etiket</button><button id="bNew"><svg><use href="#i-new"/></svg>Yeni hasta</button></div></div>
+ <div id="inc" class="warn" role="status" hidden><b id="incT"></b><button class="main" id="incB">Etiketleri getir</button></div>
+ <div id="desk"><div id="rep" hidden></div><div id="empty">
+  <svg class="art" viewBox="0 0 400 210" aria-hidden="true"><ellipse cx="200" cy="192" rx="170" ry="12" fill="#dcd6d6"/><path d="M70 62 126 46h150l-56 16z" fill="#f6f4f4"/><path d="M220 62 276 46v132l-56 14z" fill="#cfc7c7"/><path d="M70 62h150v130H70z" fill="#fff"/><path d="M70 84h150v20H70z" fill="#b80f2a"/><path d="M220 84 276 68v20l-56 16z" fill="#8d0a1f"/><g transform="rotate(-4 150 145)"><rect x="92" y="114" width="108" height="66" rx="3" fill="#ffe04a"/><path d="M100 126h58M100 139h84M100 150h64" stroke="#1c1a1a" stroke-width="5"/><path d="M100 168h52" stroke="#b80f2a" stroke-width="5"/></g><g transform="translate(290 118)"><rect width="78" height="70" rx="5" fill="#fff"/><rect x="6" y="6" width="66" height="58" rx="3" fill="#e4dede"/><circle cx="22" cy="24" r="9" fill="#fff"/><circle cx="22" cy="24" r="6" fill="#ea7587"/><circle cx="56" cy="24" r="9" fill="#fff"/><circle cx="56" cy="24" r="6" fill="#ea7587"/><circle cx="22" cy="47" r="9" fill="#fff"/><circle cx="22" cy="47" r="6" fill="#ea7587"/><circle cx="56" cy="47" r="9" fill="#cbc3c3"/></g></svg>
+  <h1>İlk kutuyu okutun</h1><p class="info" style="font-size:16px">İlacı arayabilir, kutusunu okutabilir <span class="hkT">veya kopyaladığınız reçeteyi “Reçeteden al” ile getirebilirsiniz.</span></p>
+  <button class="main" id="bDl2" hidden>Önce ilaç listesini indirin</button><button id="bIns2" hidden>Masaüstüne kısayol ekle</button></div>
+  <div id="view"></div></div>
+ <div id="foot"><div id="errs"></div><button class="txt" id="bCopy">Metni kopyala</button><button class="main" id="bPrint"><svg><use href="#i-prn"/></svg><span>Yazdır</span></button></div>
+</div><aside id="ed"><datalist id="dl"></datalist><datalist id="wl"></datalist><div id="cards"></div></aside></section>
+<section class="view" id="vL" hidden><div class="page"><h1>Kayıtlı ilaç tarifleri</h1><input id="lq" autocomplete="off" aria-label="Kayıtlılarda ara" placeholder="Kayıtlı ilaçlarda ara"><div id="lib"></div></div></section>
+<section class="view" id="vD" hidden><div class="page"><h1>Reçete verileri</h1>
+ <div class="set"><div class="sw"><span><b>Açılan reçeteleri biriktir</b><span class="info">İlaç, doz, kutu ve rapor kodu sayılır. Bakılan rapor sonuçları da hatırlanır. Hasta adı ve T.C. numarası yazılmaz.</span></span><button id="bRec"></button></div>
+ <p id="dSum"></p><div class="row"><button id="bTop">Listeyi kopyala</button><button id="bClr">Verileri sil</button></div></div>
+ <div class="row"><input id="dq" autocomplete="off" aria-label="Verilerde ara" placeholder="İlaç ara" style="flex:1 1 220px;width:auto"><div class="seg" id="dF"><button data-f="all">Tümü</button><button data-f="no">Kuralı olmayan</button><button data-f="bad">Sınır aşan</button></div></div>
+ <div id="dL"></div></div></section>
+<div id="ilk" hidden><form class="set"><h1>EczaKalfa’ya hoş geldiniz</h1><p class="info">Eczanenizin adı etiketlerin üstünde yazar. Sonradan Ayarlar’dan değiştirebilirsiniz.</p><label>Eczane adı<input id="ilkA" required maxlength="60" autocomplete="off" placeholder="Örnek Eczanesi"></label><label>Telefon (isterseniz)<input id="ilkT" maxlength="30" autocomplete="off"></label><p class="warn">Program yardımcı bir araçtır. Dozu, açıklamayı ve SUT sonucunu her reçetede eczacı kontrol eder. Hasta adı ve T.C. numarası kaydedilmez, bilgiler bu bilgisayardan çıkmaz.</p><button class="main">Başla</button></form></div>
+<section class="view" id="vS" hidden><div class="page"><h1>Ayarlar</h1><p class="info" id="ver"></p>
+ <div class="set" id="gIns" hidden><h2>Bilgisayarda çalışma</h2>
+  <div class="sw" id="rUp" hidden><span><b>Otomatik güncelleme</b><span class="info" id="upT">Yeni sürüm çıkınca kendisi indirir, program bir sonraki açılışta yenilenir. Kayıtlarınız silinmez.</span></span><span class="row"><button id="bUpNow">Şimdi denetle</button><button id="bUpd"></button></span></div>
+  <div class="sw"><span><b>Masaüstü kısayolu</b><span class="info" id="insT"></span></span><button class="main" id="bIns"></button></div>
+  <div class="sw"><span><b>Windows açılınca başlat</b><span class="info">Bilgisayar açıldığında program kendiliğinden açılır.</span></span><button id="bAut"></button></div>
+  <div class="sw"><span><b>Ekran düğmesi</b><span class="info">Medula veya Botanik’te çalışırken üstte durur, hazır etiket sayısını gösterir. SUT sınırı aşılınca renk değiştirip yanıp söner. Tıklayınca program öne gelir, sürükleyerek yerini değiştirirsiniz.</span></span><button id="bBtn"></button></div></div>
+ <div class="set" id="nat" hidden><h2>Medula ve Botanik</h2>
+  <div class="sw"><span><b>Otomatik hazırla</b><span class="info">Medula veya Botanik penceresindeki hasta adı ve ilaç satırları okunur, etiketler hazırlanır. Yazdırmak için siz onaylarsınız.</span></span><button id="bWatch"></button></div>
+  <div class="sw"><span><b>Ekranı tanı</b><span class="info">Basın ve 6 saniye içinde Medula veya Botanik’te ilaçların göründüğü pencereye geçin. Yalnızca barkodlu ilaç satırları gösterilir.</span></span><button id="bProbe">Başlat</button></div>
+  <pre id="pb" hidden></pre><div class="row"><button id="bPb" hidden>Sonucu kopyala</button></div>
+  <div class="row"><label style="max-width:260px">Elle alma kısayolu<select id="hk"><option>Ctrl+Shift+E</option><option>F8</option><option>F9</option><option>F10</option><option>Pause</option></select></label></div></div>
+ <div class="set"><h2>Eczane bilgileri</h2><div class="row"><label>Eczane adı<input id="sName"></label><label>Telefon<input id="sTel"></label><label>Adres<input id="sAdr"></label></div></div>
+ <div class="set"><h2>Etiket ve yazdırma</h2><div class="seg"><button data-m="label">Kutu etiketi</button><button data-m="sheet">A5 hasta kâğıdı</button></div>
+  <div class="row"><label>Genişlik (mm)<input id="sW" type="number" min="30" max="150"></label><label>Yükseklik (mm)<input id="sH" type="number" min="20" max="150"></label><button id="bRot">Etiketi çevir</button></div>
+  <div class="row"><label>Sağa kaydır (mm)<input id="sX" type="number" min="-10" max="10" step="0.5"></label><label>Aşağı kaydır (mm)<input id="sY" type="number" min="-10" max="10" step="0.5"></label></div><p class="info">Yazının solu kesiliyorsa “Sağa kaydır” değerini büyütün, sağı kesiliyorsa küçültün. Eksi değer ters yöne kaydırır.</p>
+  <div class="sw"><span><b>Bilgi yazısı</b><span class="info">İlacın altına bir iki cümlelik açıklama basar.</span></span><button id="bInf"></button></div>
+  <div class="sw"><span><b>Büyük yazı</b><span class="info">Yaşlı hastalar için yazıyı etikete sığdığı kadar büyütür.</span></span><button id="bBig"></button></div>
+  <div class="sw" id="rSil" hidden><span><b>Pencere sormadan yazdır</b><span class="info">Önce bir kez normal yazdırıp etiket yazıcınızı seçin. Sonrakiler son seçilen yazıcıya gider.</span></span><button id="bSil"></button></div></div>
+ <div class="set"><h2>İlaç listesi</h2><p class="info" id="lst"></p><p class="info" id="eks" hidden></p><div class="row" id="lstB" hidden><button id="bDl">İlaç listesini indir</button><button id="bUp">Dosyadan yükle</button><input id="fUp" type="file" accept=".xlsx" hidden></div></div>
+ <div class="set"><h2>Yedek</h2><p class="info">Kayıtlı tariflerinizi ve ayarlarınızı bir dosyada saklar.</p><div class="row"><button id="bExp">Yedeği indir</button><button id="bImp">Yedekten yükle</button><input id="fImp" type="file" accept=".json" hidden></div></div>
+</div></section></div>
+<div id="out" aria-hidden="true"></div>
+<!--NATIVE-->
+<div id="toast" role="status" hidden></div>
+<script>{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const T=['Sabah','Öğle','Akşam','Gece'],MEAL=['Belirtme','Aç karnına','Tok karnına','Yemekle birlikte','Aç veya tok'];
+const FORM={Tablet:'tablet',Kapsül:'kapsül',Şurup:'ölçek','Ağızdan damla':'damla',Saşe:'saşe','Krem / merhem':'uygulama','Göz damlası':'damla','Göz merhemi':'uygulama','Kulak damlası':'damla','Burun spreyi':'puf',Sprey:'puf',İnhaler:'puf',Nebül:'nebül',Gargara:'ölçek',Fitil:'fitil',Ovül:'ovül',Bant:'adet',Şampuan:'uygulama',İğne:'doz'};
+const UNITS=['tablet','kapsül','ml','ölçek','damla','puf','saşe','uygulama','fitil','ovül','nebül','ampul','flakon','adet','doz','ünite'];
+/* ağızdan alınmayan şekillerin anlatımı: [önce, sonra] veya miktarsız tek metin */
+const HOW={'Krem / merhem':'rahatsız bölgeye ince tabaka sürülür','Göz merhemi':'göz kapağının içine ince şerit sürülür',Şampuan:'saç derisine uygulanır, sonra durulanır','Göz damlası':['göze','damlatılır'],'Kulak damlası':['kulağa','damlatılır'],'Burun spreyi':['buruna','sıkılır'],İnhaler:['ağızdan','solunur'],Nebül:['nebülizatörle','solunur'],Gargara:['','ile gargara yapılır, yutulmaz'],Fitil:['makattan','uygulanır'],Ovül:['vajinaya','uygulanır'],Bant:['cilde','yapıştırılır'],İğne:['','uygulanır'],Şurup:['','içilir']};
+const howOf=d=>{const u=norm(d.name),a=atcOf(d);if(/VAJ|VAGIN|REKTAL/.test(u)&&d.form==='Krem / merhem')return'doktorun gösterdiği şekilde uygulanır';
+ if(d.form==='Sprey')return[/^(R02|A01)/.test(a)?'boğaza':/^R01/.test(a)?'buruna':/^(M0|D)/.test(a)?'rahatsız bölgeye':'','sıkılır'];return HOW[d.form]||['','']};
+const ONE=['tablet','kapsül','saşe','uygulama','fitil'];
+const W=['Bol su ile alın','Çiğnemeden, bütün yutun','Kullanmadan önce çalkalayın','Buzdolabında saklayın','Uyku yapabilir, araç kullanmayın','Alkol almayın','Güneşten korunun','Kürü tamamlayın, yarıda bırakmayın','Kullandıktan sonra ağzınızı çalkalayın','Haricen kullanılır, yutmayın'];
+const KEY='ilacTarif.v1';
+let S={name:'',tel:'',adr:'',w:60,h:40,dx:0,dy:0,mode:'label',big:false,info:true,rec:true,salt:'',kay:{},hs:[],notes:{},rap:{},esl:{},lib:[]};
+const N=window.NATIVE,post=(p,b='')=>fetch(p,{method:'POST',headers:{'X-Token':N.token},body:b}).then(r=>{if(!r.ok)throw 0;return r});
+if(N){const ek=N.data&&N.data.dx===undefined;S={...S,...N.data};if(ek)S.dx=4/* sürüm 27 öncesi kurulumların ayarı */}else try{S={...S,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{}
+let Q=Promise.resolve();
+const save=()=>{if(N){const b=JSON.stringify(S);Q=Q.then(()=>post('/save',b)).catch(()=>toast('Kayıt yazılamadı. Programı yeniden açın.'));return true}try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch{toast('Bu tarayıcı kayıt tutmaya izin vermiyor.');return false}};
+const blank=()=>({name:'',form:'Tablet',unit:'tablet',how:'times',t:['','','',''],on:[0,0,0,0],amt:'',every:'8',max:'',meal:0,days:'',w:[],note:'',what:'',info:'',auto:false,loaded:false,n:'',per:'',rx:'',msg:'',bar:'',copies:'1',ok:false,dirty:false});
+let D=[],sel=0,tt,imported=false,lastAuto='';
+/* Başlangıç önerileri: marka = [ne ilacı, MEAL sırası]. Doz içermez; eczacı ilk seferde kontrol edip kaydeder. */
+const ORAL=['Tablet','Kapsül','Şurup','Saşe','Ağızdan damla'],KNOW={},add=(what,meal,names)=>names.split(',').forEach(n=>KNOW[n]=[what,meal]);
+add('Ağrı kesici',2,'ARVELES,MAJEZIK,APRANAX,DOLOREX,DIKLORON,VOLTAREN,MELOX,ETOL');
+add('Ağrı kesici, ateş düşürücü',0,'PAROL,MINOSET,CALPOL,TAMOL,VERMIDON,NOVALGIN');add('Ağrı kesici, ateş düşürücü',2,'NUROFEN');
+add('Antibiyotik',3,'AUGMENTIN,KLAMOKS,AMOKLAVIN,CROXILEX');add('Antibiyotik',2,'CEFAKS,FLAGYL');add('Antibiyotik',0,'LARGOPEN,ZITROMAX,AZITRO,KLACID,MACROL,CIPRO');add('İdrar yolu antibiyotiği',1,'MONUROL');
+add('Mide koruyucu',1,'NEXIUM,LANSOR,PANTPAS,PANTO');add('Mide yanması ilacı',2,'GAVISCON');add('Bulantı ilacı',1,'METPAMID');add('Bulantı ilacı',0,'EMEDUR');add('Karın krampı ilacı',0,'BUSCOPAN');
+add('Şeker ilacı',3,'GLIFOR,MATOFIN,DIAFORMIN,JANUMET');add('Şeker ilacı',0,'JARDIANCE,FORZIGA,GALVUS');add('Tiroid ilacı',1,'LEVOTIRON,EUTHYROX,TEFOR');
+add('Tansiyon ve kalp ilacı',0,'BELOC,DELIX');add('Tansiyon ilacı',0,'NORVASC,DIOVAN,CO-DIOVAN,MICARDIS,COVERSYL');add('Kolesterol ilacı',0,'ATOR,LIPITOR,CRESTOR');
+add('Kan sulandırıcı',0,'CORASPIN,ECOPIRIN,PLAVIX,ELIQUIS,COUMADIN');add('Kan sulandırıcı',3,'XARELTO');add('İdrar söktürücü',0,'LASIX');
+add('Nefes açıcı',0,'VENTOLIN');add('Alerji ilacı',0,'ZYRTEC,AERIUS,XYZAL,ALLERSET');add('Balgam söktürücü',0,'ASIST');add('Grip ilacı',0,'TAMIFLU');add('Soğuk algınlığı ilacı',0,'TYLOLHOT');
+add('Demir ilacı',1,'FERRO SANOL');add('Demir ilacı',3,'MALTOFER');add('D vitamini',0,'DEVIT-3,DEVIT');add('B vitamini',0,'BENEXOL');add('Kas gevşetici',0,'MUSCORIL,MUSCOFLEX');add('Kortizon',2,'PREDNOL');
+const norm=n=>n.toLocaleUpperCase('tr').replace(/İ/g,'I').replace(/Ş/g,'S').replace(/Ü/g,'U').replace(/Ö/g,'O').replace(/Ç/g,'C').replace(/Ğ/g,'G').trim();
+function hint(d){resolve(d);const u=norm(d.name),k=Object.keys(KNOW).sort((a,b)=>b.length-a.length).find(k=>u===k||u.startsWith(k)&&!/[A-Z0-9]/.test(u[k.length]));
+ if(d.auto){d.what='';d.info='';d.meal=0;d.auto=false}
+ if(!d.info){d.info=infoOf(d);if(d.info)d.auto=true}
+ if(!d.what){const w=byAtc(txtAtc(d))||(k?'':(kelime(d)||[])[1]||SEKIL[d.form]||'');if(w){d.what=w;d.auto=true}}
+ if(!d.meal&&ORAL.includes(d.form)){const m=k&&KNOW[k][1]||acTok(d);if(m){d.meal=m;d.auto=true}}
+ if(k&&!d.what){d.what=KNOW[k][0];d.auto=true}return d}
+function toast(m,undo){const t=$('toast');t.textContent=m;if(undo){const b=document.createElement('button');b.textContent='Geri al';b.onclick=()=>{t.hidden=true;undo()};t.append(b)}t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,undo?8000:5000)}
+const ic=x=>`<svg aria-hidden="true"><use href="#${x}"/></svg>`,sure=d=>(d.loaded||d.ok)&&!d.dirty;
+function keep(m,f){const o=D,s=sel,p=$('pat').value;D=[...D];f();cards();toast(m,()=>{D=o;sel=s;$('pat').value=p;cards()})}
+const okAmt=v=>/^(\d{1,3}([.,]\d{1,3})?|\d{0,2}[½¼¾])$/.test(v.trim())&&!/^0+([.,]0+)?$/.test(v.trim());
+const fmt=v=>v.trim().replace('.',',').replace(/^0,5$/,'½').replace(/^(\d+),5$/,'$1½');
+const posInt=v=>/^[1-9]\d*$/.test(String(v).trim());
+const SAY=['','Aç karnına alınır','Tok karnına alınır','Yemekle birlikte alınır','Aç veya tok alınabilir'],WHEN={2:'sabah akşam',3:'sabah öğle akşam',4:'sabah öğle akşam gece'};
+const clean=s=>s.replace(/\s+/g,' ').trim();
+function usage(d){const u=/^(tablet|kapsül)$/.test(d.unit)?'tane':d.unit||'(birim seçin)',H=howOf(d),one=typeof H==='string',a=one?H:clean(H[0]+' '+(fmt(d.amt)||'?')+' '+u+' '+H[1]);
+ if(d.how==='times'){const p=T.map((x,i)=>d.on[i]?(one?x:x+' '+(fmt(d.t[i])||'?')):'').filter(Boolean);return p.length?clean(p.join(', ')+' '+(one?H:u+' '+H[0]+' '+H[1])):'—'}
+ if(d.how==='daily'||d.how==='week')return (d.how==='week'?(d.per||'HAFTADA')+' ':'Günde ')+(d.n||'?')+' defa'+(d.how==='daily'&&WHEN[d.n]?', '+WHEN[d.n]:'')+' '+a;
+ if(d.how==='every')return (d.every||'?')+' saatte bir '+a+(posInt(d.every)&&24%d.every===0&&d.every<24?' (günde '+24/d.every+' kez)':'');
+ return 'Gerektiğinde '+a+', günde en fazla '+(d.max||'?')+' kez'}
+/* eczane içi sınıf notlarını “(ARB+DIURETIK)” etikete basma */
+const cutBy=(t,re)=>{const u=t.toLocaleUpperCase('tr').replace(/İ/g,'I').replace(/Ş/g,'S').replace(/Ü/g,'U').replace(/Ö/g,'O').replace(/Ç/g,'C').replace(/Ğ/g,'G');if(u.length!==t.length)return t;let o='',p=0;for(const m of u.matchAll(re)){o+=t.slice(p,m.index)+' ';p=m.index+m[0].length}return clean(o+t.slice(p))};
+/* etikette kısa ad: marka + güç; paket adedi, kaplama ve salım sözleri atılır. Tam ad düzenleme kutusunda kalır. */
+/* yazıcı kayması: baskıda boşluklar kaydırılır, önizleme aynı yazı genişliğiyle ortada durur */
+const mm=v=>Math.max(-10,Math.min(10,+v||0)),kay=()=>{const x=mm(S.dx),y=mm(S.dy),l=Math.max(.5,2.5+x),r=Math.max(.5,2.5-x),t=Math.max(.5,2+y),b=Math.max(.5,2-y);return`#out .lab{padding:${t}mm ${r}mm ${b}mm ${l}mm}#view .lab{padding:${(t+b)/2}mm ${(l+r)/2}mm}`};
+const shown=(n,f='')=>{let t=clean(n.replace(/\([^()]*\)?/g,' ')).replace(/(MG|MCG|IU|ML|SUSP|GR|G)\.(?=\s*\d)/gi,'$1 ');
+ t=cutBy(t,/(?<![A-Z0-9])(DEGISTIRILMIS|MODIFIYE|UZATILMIS|KONTROLLU|GECIKTIRILMIS|GECIKMELI|SALIMLI|SALINIMLI|SALIM|FILM|KAPLI|ENTERIK|MIKROPELLET|ICEREN|SERT|YUMUSAK|JELATIN)(?![A-Z])/g);
+ t=cutBy(t,/(?<![A-Z0-9.,%\/+-])\d{1,3}\s*(TABLET|F\.?\s?K?\.?TB|K\.?TB|FTB|TB|TAB|KAPSUL|KAPS|KAP|DRAJE|ADET)(?![A-Z])\.?/g);t=cutBy(t,/\s(TABLET|K\.?TB|FTB|TB|TAB|KAPSUL|KAPS|KAP)\.?$/g);
+ if(/Krem|merhemi/.test(f))t=cutBy(t,/(?<![A-Z0-9.,%\/+-])\d+(?:[.,]\d+)?\s*(GR|G|ML)(?![A-Z])\.?/g);
+ if(/Şurup|damla|Sprey|sprey|Gargara/.test(f))t=cutBy(t,/(?<![A-Z0-9.,%\/+-])(?<!\/\s?)\d{2,3}\s*ML(?![A-Z\/])\.?/g);
+ if(/^Göz damlası/.test(f)){t=cutBy(t,/(?<![A-Z0-9])(GOZ\s?DAMLASI|OFTALMIK|STERIL|EMULSIYON|COZELTI|SOLUSYON|SUSPANSIYON|TEK\s?DOZLUK|TEK\s?DOZ)(?![A-Z])[,.]?/g);t=cutBy(t,/(?<![A-Z0-9.,%\/+-])\d{1,3}\s*(FLAKON|FLK)(?![A-Z])\.?/g)}
+ t=clean(t).replace(/[\s.,-]+$/,'');return /[\p{L}]{2}/u.test(t)?t:n};
+const extra=d=>d.days?d.days+' gün kullanılır':'',mealT=d=>ORAL.includes(d.form)&&SAY[d.meal]||'',infoT=d=>S.info?(d.info||'').trim():'';
+const warns=d=>[...d.w.map(i=>W[i]),d.note.trim()].filter(Boolean);
+function check(d,i){const n=d.name.trim()||(i+1)+'. ilaç',e=[];if(!d.unit)e.push(n+': birimi seçin (ml, ölçek, damla…).');
+ if(!d.name.trim())e.push((i+1)+'. ilacın adını yazın.');
+ if(d.how==='times'){if(!d.on.some(Boolean))e.push(n+': kullanım zamanı seçin.');T.forEach((x,k)=>{if(d.on[k]&&!okAmt(d.t[k]))e.push(n+': '+x.toLocaleLowerCase('tr')+' dozunu sayı olarak yazın.')})}
+ else{if(!okAmt(d.amt))e.push(n+': dozu sayı olarak yazın.');if((d.how==='daily'||d.how==='week')&&!posInt(d.n))e.push(n+(d.how==='week'?': '+(d.per||'HAFTADA').toLocaleLowerCase('tr'):': günde')+' kaç kez olduğunu yazın.');if(d.how==='every'&&!posInt(d.every))e.push(n+': kaç saatte bir olduğunu yazın.');if(d.how==='need'&&!posInt(d.max))e.push(n+': günde en fazla kaç kez olduğunu yazın.')}
+ if(!posInt(d.copies)||+d.copies>20)e.push(n+': etiket sayısı 1 ile 20 arasında olmalı.');if(d.days&&!posInt(d.days))e.push(n+': gün sayısı tam sayı olmalı.');return e}
+const opt=(a,v)=>a.map(x=>`<option${x===v?' selected':''}>${esc(x)}</option>`).join('');
+/* ---- reçete verisi: hasta bilgisi tutulmaz ---- */
+const nKey=(a,b)=>a&&a.length>=7?a:b,noteOf=d=>S.notes[nKey(atcOf(d),d.bar)],noteHtml=x=>x?`<div class="s-see"><b>Notunuz</b><span>${esc(x.t)}<br><small>${esc(x.d)}</small></span></div>`:'';
+const hsh=s=>{let a=0xdeadbeef,b=0x41c6ce57;for(const c of S.salt+s){const k=c.codePointAt(0);a=Math.imul(a^k,2654435761);b=Math.imul(b^k,1597334677)}a=Math.imul(a^a>>>16,2246822507)^Math.imul(b^b>>>13,3266489909);b=Math.imul(b^b>>>16,2246822507)^Math.imul(a^a>>>13,3266489909);return(4294967296*(2097151&b)+(a>>>0)).toString(36)};
+let pend=null,pendT;
+function commit(){clearTimeout(pendT);const p=pend;pend=null;if(!p||!S.rec)return;if(!S.salt)S.salt=Array.from(crypto.getRandomValues(new Uint32Array(4)),x=>x.toString(36)).join('');let add=0;
+ for(const g of p.text.split('\n')){const b=(g.match(BAR)||[''])[0].replace(/^0/,''),s=sutRow(g);if(!b||!s||!s.box||!s.day)continue;const k=hsh(p.who+'|'+g);if(S.hs.includes(k))continue;
+  S.hs.push(k);const d=parse(g)[0];if(!d)continue;const m=g.match(/(\d+)\t(Günde|Haftada|Ayda|Yılda)\t\/\t(\d+)\tx\t([\d.,]+)/i),r=S.kay[b]??={n:0,name:d.name,a:atcOf(d),bad:0,v:{}};
+  const v=s.box+' kutu, '+(m[1]==='1'?'':m[1]+' ')+m[2].toLocaleLowerCase('tr')+' '+m[3]+'x'+m[4].replace(/,0+$/,'')+', '+(s.rap?'rapor '+s.rap:'raporsuz');r.n++;r.a=atcOf(d)||r.a;r.v[v]=(r.v[v]||0)+1;d.sut=s;if(sutOf(d)?.bad)r.bad++;add++}
+ if(add){if(S.hs.length>20000)S.hs.splice(0,S.hs.length-20000);save();if(!$('vD').hidden&&!$('dL').contains(document.activeElement))dat()}}
+/* satır satır girilen reçete, ekranda 8 saniye değişmeden kalınca veya başka reçeteye geçilince bir kez sayılır */
+function record(text,who){if(!S.rec)return;const bars=t=>(t.match(new RegExp(BAR.source,'g'))||[]);if(pend&&(pend.who!==who||!bars(pend.text).every(b=>text.includes(b))))commit();pend={text,who};clearTimeout(pendT);pendT=setTimeout(commit,8000)}
+let dF='all';
+function rows(){return Object.entries(S.kay).map(([b,r])=>{const a=LB.get(b)?.a||r.a||'';return{b,...r,a,rule:SUT.find(x=>x.has(a)),note:S.notes[nKey(a,b)]}}).sort((x,y)=>y.n-x.n||x.name.localeCompare(y.name,'tr'))}
+function dat(){swt('bRec',S.rec);const R=rows(),q=norm($('dq').value),n=R.reduce((s,r)=>s+r.n,0),no=R.filter(r=>!r.rule&&!r.note).length;
+ $('dSum').innerHTML=R.length?`<b>${n.toLocaleString('tr-TR')}</b> ilaç kalemi, <b>${R.length}</b> farklı ilaç. ${no} ilaçta kural veya not yok.`:'Henüz veri yok. Medula’da reçeteleri sırayla açın, her birinde 4-5 saniye bekleyin.';
+ document.querySelectorAll('#dF button').forEach(b=>b.classList.toggle('on',b.dataset.f===dF));
+ const V=R.filter(r=>norm(r.name).includes(q)&&(dF==='all'||(dF==='no'?!r.rule&&!r.note:r.bad)));
+ $('dL').innerHTML=V.slice(0,200).map(r=>{const v=Object.entries(r.v).sort((a,b)=>b[1]-a[1]);return `<div class="dr" data-b="${esc(r.b)}"><b>${r.n}<small>kez</small></b><div class="hd"><strong>${esc(r.name)}</strong>${r.rule?`<span class="tag yes">${esc(r.rule.madde)}</span>`:''}${r.note?'<span class="tag">Notunuz var</span>':''}${r.bad?`<span class="tag b">${r.bad} kez sınır aşıldı</span>`:''}${!r.rule&&!r.note?'<span class="info">Kural yok</span>':''}<button class="txt" data-c="${esc(r.b)}">Barkodu kopyala</button></div>
+ <ul>${v.slice(0,4).map(([t,c])=>`<li>${c} kez: ${esc(t)}</li>`).join('')}${v.length>4?`<li>${v.length-4} farklı yazım daha</li>`:''}</ul>
+ <label>SUT notunuz${r.a.length>=7?' (aynı etken maddeli ilaçlarda da görünür)':''}<textarea id="nt${esc(r.b)}" data-n="${esc(nKey(r.a,r.b))}" rows="2" maxlength="600" placeholder="Örneğin rapor türü, branş, en yüksek doz">${esc(r.note?.t||'')}</textarea></label></div>`}).join('')||(R.length?'<p class="info">Bu süzgeçte ilaç yok.</p>':'')}
+/* ---- rapor detay ekranı ---- */
+const RD=t=>{const m=t.match(/(\d{2})[\/.](\d{2})[\/.](\d{4})/);return m?new Date(+m[3],m[2]-1,+m[1]):null},DT=d=>d.toLocaleDateString('tr-TR',{day:'2-digit',month:'2-digit',year:'numeric'}),YENI=new Date(2026,11,19);
+function repParse(P){const C=P.c.map(s=>({s:s.trim(),n:norm(s)})).filter(c=>c.n&&c.n!==':'),at=(p,f=0)=>C.findIndex((c,i)=>i>=f&&c.n.startsWith(p)),iT=at('TANI BILGILERI'),iD=at('DOKTOR BILGILERI',iT),iE=at('RAPOR ETKIN MADDE BILGILERI');if(iT<0||iE<0)return null;
+ const iA=C.findIndex((c,i)=>i<iT&&c.n==='ACIKLAMALAR'),stamp=c=>/^(EKLENME|ZAMANI)/.test(c.n)||/^\d{2}\/\d{2}\/\d{4}/.test(c.s)||/^\d{2}:\d{2}$/.test(c.s);
+ const R={tur:C.some(c=>/^SAGLIK KURULU RAPORU/.test(c.n))?'kurul':C.some(c=>/^UZMAN HEKIM RAPORU/.test(c.n))?'uzman':'',text:'',tani:[],brans:[],et:[],tc:P.tc||[],all:' '+C.map(c=>c.n).join(' ').replace(/[^A-Z0-9]+/g,' ')+' '};
+ if(iA>=0)R.text=C.slice(iA+1,iT).filter(c=>!stamp(c)).map(c=>c.n).join(' ');
+ let cur=null;for(const c of C.slice(iT+1,iD<0?iE:iD)){const k=c.s.match(/^(\d{2}\.\d{2})(?!\/|\d)/),dt=/^\d{2}\/\d{2}\/\d{4}/.test(c.s)&&RD(c.s);if(k){cur={kod:k[1],icd:[],d:[]};R.tani.push(cur)}else if(cur){const i=c.n.match(/^([A-Z]\d{2}(?:\.\d+)?)/);if(dt)cur.d.push(dt);else if(i)cur.icd.push(i[1])}}
+ for(const t of R.tani){t.d.sort((a,b)=>a-b);t.s=t.d[0];t.e=t.d.at(-1)}
+ if(iD>=0)R.brans=C.slice(iD+1,iE).map(c=>c.n).filter(n=>/^(KARDIYOLOJI|IC HASTALIK|DAHILIYE|NOROLOJI|NEFROLOJI|ENDOKRIN|GOGUS|KALP|GIRISIMSEL|RADYOLOJI|BEYIN|GERIATRI|ACIL|AILE HEKIM|COCUK|GENEL CERRAHI|GOZ|FIZIK|ROMATOLOJI|GASTRO|HEMATOLOJI|TIBBI|ENFEKSIYON|RUH|PSIKIYATRI|DERI|DERMATO|KADIN|UROLOJI|ORTOPEDI|KULAK|ANESTEZI|ALERJI|IMMUNOLOJI|ALGOLOJI|PRATISYEN)/.test(n));
+ const FRM='AGIZDAN|PARENTERAL|HARICEN|INHAL|GOZ|KULAK|BURUN|REKTAL|VAJINAL|SUBKUTAN|DIGER',SIK='(?:\\d+\\s*)?(?:GUNDE|HAFTADA|AYDA|YILDA)\\s*\\d+\\s*X',al=E=>{let e=null;for(const c of E){const m=c.n.match(/^(?:KODU\s+)?(SGK[A-Z0-9]{2,6})(?:\s+(.+))?$/);if(m){e={ad:'',doz:'',gun:0,x:[]};R.et.push(e);if(m[2]){const k=m[2].search(new RegExp('(?:^|\\s)(?:'+FRM+'|'+SIK+')'));if(k<0)e.x.push(m[2]);else{if(k>0)e.x.push(m[2].slice(0,k).trim());e.x.push(m[2].slice(k).trim())}}continue}if(e)e.x.push(c.n)}};
+ al(C.slice(iE+1));if(!R.et.length)al(C);
+ /* kod sütunu okunamadıysa tedavi şemasından geriye doğru adı bul */
+ if(!R.et.length){const E=C.slice(iE+1).map(c=>c.n),S1=new RegExp('^'+SIK),F1=new RegExp('^(?:'+FRM+')');E.forEach((n,i)=>{if(!S1.test(n))return;let k=i-1;while(k>=0&&F1.test(E[k]))k--;if(k>=0&&/^[A-Z][A-Z +().,\/-]{3,}$/.test(E[k])&&!/^(ADI|FORM|KODU|TEDAVI|ADET|ICERIK|EKLENME)/.test(E[k]))R.et.push({ad:E[k],doz:'',gun:0,x:[E[k],...E.slice(i,i+4)]})})}
+ for(const e of R.et){const k=e.x.findIndex(n=>/^(AGIZDAN|PARENTERAL|HARICEN|INHAL|GOZ|KULAK|BURUN|REKTAL|VAJINAL|SUBKUTAN|DIGER)|(GUNDE|HAFTADA|AYDA)\s*\d/.test(n));if(!e.ad)e.ad=e.x.slice(0,k<0?1:Math.max(1,k)).join(' ');const j=e.x.join(' '),q=j.match(/(?:(\d+)\s*)?(GUNDE|HAFTADA|AYDA|YILDA)\s*(\d+)\s*X\s*(\d+(?:[.,]\d+)?)\s*([A-Z]*)/);if(q){e.doz=q[0].trim();e.gun=+q[3]*+q[4].replace(',','.')/((+q[1]||1)*{GUNDE:1,HAFTADA:7,AYDA:30,YILDA:365}[q[2]]);const u=q[5];e.bir=!u||/^(ADET|TABLET|KAPSUL|TANE|DRAJE)/.test(u)?'ADET':/^(MG|MILIGRAM)/.test(u)?'MG':u;const z=j.slice(q.index+q[0].length).match(/(\d+(?:[.,]\d+)?)\s*(?:MG|MILIGRAM)(?![A-Z\/])/);
+  if(z)e.ic=+z[1].replace(',','.');else{const p=R.text.lastIndexOf(e.ad.split(/[ +]/)[0]);const v=p<0?null:R.text.slice(p,p+45).match(/^[^,.;]*?(\d+(?:[.,]\d+)?)\s*MG(?![A-Z\/])/);if(v)e.ic=+v[1].replace(',','.')}}delete e.x}
+ R.et=R.et.filter(e=>e.ad);for(const e of R.et)e.ad=kanon(e.ad);return R}
+const NOAC={APIKSABAN:[2.5,5],RIVAROKSABAN:[2.5,10,15,20],DABIGATRAN:[75,110,150],EDOKSABAN:[15,30,60]};
+const ETK={C09CA01:'LOSARTAN',C09CA03:'VALSARTAN',C09CA04:'IRBESARTAN',C09CA06:'KANDESARTAN',C09CA07:'TELMISARTAN',C09CA08:'OLMESARTAN',C09DA01:'LOSARTAN+HIDROKLOR',C09DA03:'VALSARTAN+HIDROKLOR',C09DA04:'IRBESARTAN+HIDROKLOR',C09DA06:'KANDESARTAN+HIDROKLOR',C09DA07:'TELMISARTAN+HIDROKLOR',C09DA08:'OLMESARTAN+HIDROKLOR',C09DB01:'VALSARTAN+AMLODIPIN',C09DB02:'OLMESARTAN+AMLODIPIN',C09DB04:'TELMISARTAN+AMLODIPIN',B01AF01:'RIVAROKSABAN',B01AF02:'APIKSABAN',B01AF03:'EDOKSABAN',B01AE07:'DABIGATRAN',B01AC04:'KLOPIDOGREL',C10AA01:'SIMVASTATIN',C10AA03:'PRAVASTATIN',C10AA05:'ATORVASTATIN',C10AA07:'ROSUVASTATIN',A10BH01:'SITAGLIPTIN',A10BH02:'VILDAGLIPTIN',A10BH03:'SAKSAGLIPTIN',A10BH04:'ALOGLIPTIN',A10BH05:'LINAGLIPTIN',A10BK01:'DAPAGLIFLOZIN',A10BK03:'EMPAGLIFLOZIN',C07AB07:'BISOPROLOL',C07AB02:'METOPROLOL',C07AB12:'NEBIVOLOL',C08CA01:'AMLODIPIN',C10AB05:'FENOFIBRAT',C10AB04:'GEMFIBROZIL',C10AX09:'EZETIMIB',C10BA02:'SIMVASTATIN+EZETIMIB',C10BA05:'ATORVASTATIN+EZETIMIB',C10BA06:'ROSUVASTATIN+EZETIMIB',L04AA31:'TERIFLUNOMID',L04AK02:'TERIFLUNOMID',L04AX07:'DIMETIL FUMARAT',L03AX13:'GLATIRAMER',G04CA01:'ALFUZOSIN',G04CA02:'TAMSULOSIN',G04CA04:'SILODOSIN',N03AX16:'PREGABALIN',N02BF02:'PREGABALIN',N06DA02:'DONEPEZIL',C01EB17:'IVABRADIN',R03DC03:'MONTELUKAST',M05BA04:'ALENDRON',M05BA06:'IBANDRON',M05BA07:'RISEDRON',N06AB03:'FLUOKSETIN',N06AB04:'SITALOPRAM',N06AB05:'PAROKSETIN',N06AB06:'SERTRALIN',N06AB10:'ESSITALOPRAM|ESITALOPRAM',A02BC01:'OMEPRAZOL',A02BC02:'PANTOPRAZOL',A02BC03:'LANSOPRAZOL',A02BC04:'RABEPRAZOL',A02BC05:'ESOMEPRAZOL',A05AA02:'URSODEOKSIKOLIK|URSODEOKSI',A07EC01:'SULFASALAZIN',A07EC02:'MESALAZIN|MESALAMIN',A10BA02:'METFORMIN',A10BB09:'GLIKLAZID',A10BB12:'GLIMEPIRID',A10BF01:'AKARBOZ',A10BG03:'PIOGLITAZON',A10BX02:'REPAGLINID',B01AA03:'VARFARIN|WARFARIN',B01AC06:'ASETILSALISILIK|ASETIL SALISILIK',B01AC22:'PRASUGREL',B01AC24:'TIKAGRELOR',C01AA05:'DIGOKSIN',C01BC03:'PROPAFENON',C01BD01:'AMIODARON',C01EB15:'TRIMETAZIDIN',C01EB18:'RANOLAZIN',C02AB01:'METILDOPA',C02CA04:'DOKSAZOSIN',C03AA03:'HIDROKLOROTIYAZID|HIDROKLOROTIAZID|HIDROKLORATIAZID',C03BA11:'INDAPAMID',C03CA01:'FUROSEMID',C03CA04:'TORASEMID',C03DA01:'SPIRONOLAKTON',C03DA04:'EPLERENON',C07AA05:'PROPRANOLOL',C07AB03:'ATENOLOL',C07AG02:'KARVEDILOL',C08CA02:'FELODIPIN',C08CA05:'NIFEDIPIN',C08CA09:'LASIDIPIN',C08CA12:'BARNIDIPIN',C08CA13:'LERKANIDIPIN',C08DA01:'VERAPAMIL',C08DB01:'DILTIAZEM',C09AA02:'ENALAPRIL',C09AA03:'LISINOPRIL',C09AA04:'PERINDOPRIL',C09AA05:'RAMIPRIL',C09DX04:'SAKUBITRIL+VALSARTAN',G04BD07:'TOLTERODIN',G04BD08:'SOLIFENASIN',G04BD09:'TROSPIYUM|TROSPIUM',G04BD10:'DARIFENASIN',G04BD12:'MIRABEGRON',G04CB01:'FINASTERID',G04CB02:'DUTASTERID',H02AB04:'METILPREDNIZOLON|METIL PREDNIZOLON',H02AB06:'PREDNIZOLON',H03AA01:'LEVOTIROKSIN',H03BA02:'PROPILTIOURASIL|PROPILTIYOURASIL',H03BB02:'METIMAZOL|TIAMAZOL',H05BX01:'SINAKALSET',L02BA01:'TAMOKSIFEN',L02BB03:'BIKALUTAMID',L02BG03:'ANASTROZOL',L02BG04:'LETROZOL',L04AA06:'MIKOFENOL',L04AA13:'LEFLUNOMID',L04AK01:'LEFLUNOMID',L04AD01:'SIKLOSPORIN',L04AD02:'TAKROLIMUS',L04AX01:'AZATIOPRIN|AZATIYOPRIN',L04AX03:'METOTREKSAT',M04AA01:'ALLOPURINOL',M04AA03:'FEBUKSOSTAT',M04AC01:'KOLSISIN',N03AB02:'FENITOIN',N03AF01:'KARBAMAZEPIN',N03AF02:'OKSKARBAZEPIN',N03AG01:'VALPRO|SODYUM VALPRO',N03AX09:'LAMOTRIJIN|LAMOTRIGIN',N03AX11:'TOPIRAMAT',N03AX12:'GABAPENTIN',N02BF01:'GABAPENTIN',N03AX14:'LEVETIRASETAM|LEVATIRASETAM',N03AX15:'ZONISAMID',N03AX18:'LAKOZAMID',N04BC04:'ROPINIROL',N04BC05:'PRAMIPEKSOL|PRAMIPEXOL',N04BD02:'RASAJILIN',N05AH02:'KLOZAPIN',N05AH03:'OLANZAPIN',N05AH04:'KETIAPIN',N05AL05:'AMISULPRID',N05AN01:'LITYUM',N05AX08:'RISPERIDON',N05AX12:'ARIPIPRAZOL',N06AX05:'TRAZODON',N06AX11:'MIRTAZAPIN',N06AX12:'BUPROPION|BUPROPIYON',N06AX16:'VENLAFAKSIN',N06AX21:'DULOKSETIN',N06DA03:'RIVASTIGMIN',N06DA04:'GALANTAMIN',N06DX01:'MEMANTIN',P01BA02:'HIDROKSIKLOROKIN',B01AC23:'SILOSTAZOL',S01XA18:'SIKLOSPORIN',S01EE01:'LATANOPROST',S01EE03:'BIMATOPROST',S01EE04:'TRAVOPROST',S01EE05:'TAFLUPROST',S01EC03:'DORZOLAMID',S01EC04:'BRINZOLAMID',S01EA05:'BRIMONIDIN',S01ED01:'TIMOLOL',S01ED02:'BETAKSOLOL',S01ED51:'TIMOLOL+LATANOPROST|TRAVOPROST|BIMATOPROST|TAFLUPROST|DORZOLAMID|BRINZOLAMID|BRIMONIDIN',S01EC54:'BRINZOLAMID+BRIMONIDIN',G03XC01:'RALOKSIFEN',M05BX04:'DENOSUMAB',V03AE02:'SEVELAMER',V03AE03:'LANTAN',H05BX02:'PARIKALSITOL',N04BB01:'AMANTADIN',N05AX15:'KARIPRAZIN',N05AX13:'PALIPERIDON',N05AE04:'ZIPRASIDON',N05AE05:'LURASIDON',N06AX26:'VORTIOKSETIN',N06AX22:'AGOMELATIN',N06AX17:'MILNASIPRAN',L04AA27:'FINGOLIMOD',L04AE01:'FINGOLIMOD',R03DX07:'ROFLUMILAST',N04BD03:'SAFINAMID',N03AG04:'VIGABATRIN',A10AD06:'DEGLUDEK+ASPART',C09BA02:'ENALAPRIL+HIDROKLOR',C09BA03:'LISINOPRIL+HIDROKLOR',C09BA04:'PERINDOPRIL+INDAPAMID',C09BA05:'RAMIPRIL+HIDROKLOR',C09BA06:'KINAPRIL+HIDROKLOR',C09BB02:'ENALAPRIL+LERKANIDIPIN',C09BB04:'PERINDOPRIL+AMLODIPIN',C09BB07:'RAMIPRIL+AMLODIPIN',C09BB10:'TRANDOLAPRIL+VERAPAMIL',C09BX01:'PERINDOPRIL+AMLODIPIN+INDAPAMID',C09BX02:'PERINDOPRIL+BISOPROLOL',C09DB05:'IRBESARTAN+AMLODIPIN',C09DB06:'LOSARTAN+AMLODIPIN',C09DB07:'KANDESARTAN+AMLODIPIN',C09DX01:'VALSARTAN+AMLODIPIN+HIDROKLOR',C09DX03:'OLMESARTAN+AMLODIPIN+HIDROKLOR',C07BB02:'METOPROLOL+HIDROKLOR',C07BB07:'BISOPROLOL+HIDROKLOR',C07BB12:'NEBIVOLOL+HIDROKLOR',C07FB07:'BISOPROLOL+AMLODIPIN',C07FB12:'NEBIVOLOL+AMLODIPIN',C10BX03:'ATORVASTATIN+AMLODIPIN',A10BD05:'METFORMIN+PIOGLITAZON',A10BD06:'GLIMEPIRID+PIOGLITAZON',A10BD07:'METFORMIN+SITAGLIPTIN',A10BD08:'METFORMIN+VILDAGLIPTIN',A10BD10:'METFORMIN+SAKSAGLIPTIN',A10BD11:'METFORMIN+LINAGLIPTIN',A10BD13:'METFORMIN+ALOGLIPTIN',A10BD15:'METFORMIN+DAPAGLIFLOZIN',A10BD19:'LINAGLIPTIN+EMPAGLIFLOZIN',A10BD20:'METFORMIN+EMPAGLIFLOZIN',A10BD21:'SAKSAGLIPTIN+DAPAGLIFLOZIN',R03AK06:'SALMETEROL+FLUTIKAZON',R03AK07:'FORMOTEROL+BUDESONID',R03AK08:'FORMOTEROL+BEKLOMETAZON',R03AK10:'VILANTEROL+FLUTIKAZON',R03AK11:'FORMOTEROL+FLUTIKAZON',R03AL01:'FENOTEROL+IPRATROPIUM|IPRATROPYUM',R03AL02:'SALBUTAMOL+IPRATROPIUM|IPRATROPYUM',R03AL03:'VILANTEROL+UMEKLIDINYUM|UMEKLIDINIUM',R03AL04:'INDAKATEROL+GLIKOPIRONYUM|GLIKOPIRONIUM|GLIKOPIROLAT',R03AL06:'OLODATEROL+TIOTROPIUM|TIOTROPYUM',R03AL08:'VILANTEROL+UMEKLIDINYUM|UMEKLIDINIUM+FLUTIKAZON',R03AL09:'FORMOTEROL+GLIKOPIRONYUM|GLIKOPIRONIUM|GLIKOPIROLAT+BEKLOMETAZON',R03AC02:'SALBUTAMOL',R03AC12:'SALMETEROL',R03AC13:'FORMOTEROL',R03AC18:'INDAKATEROL',R03BA01:'BEKLOMETAZON',R03BA02:'BUDESONID',R03BA05:'FLUTIKAZON',R03BB01:'IPRATROPIUM|IPRATROPYUM',R03BB04:'TIOTROPIUM|TIOTROPYUM',R03BB06:'GLIKOPIRONYUM|GLIKOPIRONIUM|GLIKOPIROLAT',C03EA01:'AMILORID+HIDROKLOR',N06DA52:'DONEPEZIL+MEMANTIN',G04CA52:'TAMSULOSIN+DUTASTERID',G04CA53:'TAMSULOSIN+SOLIFENASIN',N04BA03:'LEVODOPA+KARBIDOPA+ENTAKAPON',N04BA02:'LEVODOPA+BENSERAZID|KARBIDOPA',A10AB01:'INSAN|HUMAN',A10AC01:'INSAN|HUMAN|NPH|IZOFAN',A10AD01:'INSAN|HUMAN',A10AB04:'LISPRO',A10AB05:'ASPART',A10AB06:'GLULISIN|GLULIZIN',A10AD04:'LISPRO',A10AD05:'ASPART',A10AE04:'GLARJIN|GLARGIN',A10AE05:'DETEMIR',A10AE06:'DEGLUDEK',A10BJ01:'EKSENATID',A10BJ02:'LIRAGLUTID',A10BJ05:'DULAGLUTID',A10BJ06:'SEMAGLUTID'};
+/* diğer etken madde kuralları: x = {n ad, T açıklama, has tanı, br branş sayısı, B branşlar, days rapor günü, tur, all sayfa metni, R rapor, add, time} */
+const NUM=(T,re)=>{const m=T.match(re);return m?+m[1].replace(',','.').replace(/\s/g,''):null},DAMAR=/DIYABET|DIABET|KORONER|INFARKT|INME|PERIFERIK ARTER|KAROTID|ANEVRIZMA|ISKEMIK KALP/;
+const brans=(x,re,ad)=>{if(!x.B.length)x.add('unk','Doktor branşı okunamadı.');else if(x.br(re))x.add('ok','Raporu yazan branş uygun.');else if(x.br(/^COCUK/))x.add('unk','Raporu çocuk yan dalı yazmış. Olması gereken: '+ad+'. Çocuk hastaysa uygun olabilir, bakın.');else x.add('bad','Raporu yazan branş uygun değil. Olması gereken: '+ad+'.')},
+kurul=(x)=>{if(x.tur==='uzman')x.add('bad','Uzman hekim raporu. Sağlık kurulu raporu olmalı.');else if(!x.tur)x.add('unk','Rapor türü okunamadı. Sağlık kurulu raporu olmalı.');else x.add('ok','Sağlık kurulu raporu.')};
+const RK=[
+{re:/FENOFIBRAT|GEMFIBROZIL/,rule:'4.2.28.B',f(x){x.time(731);brans(x,/^KARDIYOLOJI|KALP|^ENDOKRIN|^IC HASTALIK|^NOROLOJI/,'kardiyoloji, kalp damar cerrahisi, endokrinoloji, iç hastalıkları veya nöroloji');
+ const v=NUM(x.T,/(?:TRIGLISER\w*|\bTG)\D{0,30}?(\d{2,4})/),dm=DAMAR.test(x.T)||x.has(/^(E1[0-4]|I2[0-5]|I63|I65|I70|I71|I73)/);
+ if(v===null){if(/ONCEKI RAPOR|DEVAM|BASLANGIC|BASLAMA/.test(x.T))x.add('unk','Trigliserid değeri bulunamadı ama önceki rapor veya tedavi başlangıcı yazıyor. Yenileme raporu olarak yeterli mi, bakın.');else x.add('bad','Trigliserid değeri raporda bulunamadı. 500’ün üstü, ya da 200’ün üstü ve diyabet veya damar hastalığı yazmalı.')}
+ else if(v>500)x.add('ok','Trigliserid '+v+', 500’ün üstünde.');else if(v>200&&dm)x.add('ok','Trigliserid '+v+', diyabet veya damar hastalığıyla birlikte yeterli.');else if(v>200)x.add('bad','Trigliserid '+v+'. 500’ün altında olduğu için diyabet veya damar hastalığı da yazmalı, bulunamadı.');else x.add('bad','Trigliserid '+v+'. En az 200’ün üstünde olmalı.')}},
+{re:/EZETIMIB/,rule:'4.2.28.C',f(x){x.time(731);brans(x,/^KARDIYOLOJI|KALP|^IC HASTALIK|^NOROLOJI/,'kardiyoloji, kalp damar cerrahisi, iç hastalıkları veya nöroloji');
+ const v=NUM(x.T,/LDL\D{0,30}?(\d{2,3})/),s6=/STATIN/.test(x.T)&&/6 ?AY|ALTI AY|24 HAFTA/.test(x.T);if(/\b(AST|ALT|SGOT|SGPT|CK|KREATIN FOSFO)/.test(x.T)&&/STATIN/.test(x.T))x.add('unk','Statin kullanılamadığı yazıyor. AST veya ALT 3 kat, CK 2 kat yüksek mi, bakın.');
+ else if(s6&&v>100)x.add('ok','6 ay statin sonrası LDL '+v+', 100’ün üstünde.');else if(v!==null&&v<=100)x.add('bad','LDL '+v+'. Statine rağmen 100’ün üstünde olmalı.');else x.add('bad','“En az 6 ay statin tedavisine rağmen LDL 100’ün üstünde” ifadesi bulunamadı.')}},
+{re:/TERIFLUNOMID|DIMETIL FUMARAT|GLATIRAMER|INTERFERON BETA|BETA INTERFERON/,rule:'4.2.34',f(x){x.time(366);brans(x,/^NOROLOJI/,'nöroloji');
+ if(x.has(/^G35/))x.add('ok','Tanı multipl skleroz (G35).');else x.add('bad','Multipl skleroz tanısı (G35) bulunamadı.');
+ const T=x.T.replace(/E\.? ?D\.? ?S\.? ?S\.?/g,'EDSS'),v=NUM(T,/EDSS\D{0,20}?(\d(?:[.,]\d)?)/);if(v===null)x.add('bad','EDSS değeri raporda bulunamadı.');else if(v<=5.5)x.add('ok','EDSS '+String(v).replace('.',',')+', sınır 5,5.');else if(v<=6.5)x.add('unk','EDSS '+String(v).replace('.',',')+'. Yeni başlanıyorsa 5,5 ve altı olmalı, devam ediyorsa 6,5’e kadar olur.');else x.add('bad','EDSS '+String(v).replace('.',',')+'. 6,5’in üstünde tedavi ödenmez.');
+ if(/RELAPS|REMIT|REMIS|\bRRMS\b/.test(x.T))x.add('ok','Relaps ve remisyonla seyreden MS yazıyor.');else x.add('bad','“Relaps ve remisyonla seyreden” ifadesi bulunamadı.');
+ if(/KLINIK IZOLE/.test(x.T))x.add('bad','Klinik izole sendrom yazıyor, bu durumda ödenmez.');
+ if(/UNIVERSITE|EGITIM VE ARASTIRMA|EGITIM ARASTIRMA|SEHIR HASTANE/.test(x.all))x.add('ok','Hastane üçüncü basamak görünüyor.');else x.add('unk','Rapor üçüncü basamak hastaneden olmalı, hastaneye bakın.');x.add('inf','Reçeteyi nöroloji uzmanı yazmalı.')}},
+{re:/TAMSULOSIN|ALFUZOSIN|SILODOSIN/,rule:'EK-4/E madde 3',f(x){x.time(366);brans(x,/^UROLOJI/,'üroloji');if(x.has(/^N40/)||/PROSTAT/.test(x.T))x.add('ok','Tanı uygun: prostat büyümesi.');else x.add('bad','Prostat büyümesi tanısı (N40) bulunamadı.');
+ if(x.R.et.filter(e=>/TAMSULOSIN|ALFUZOSIN|SILODOSIN|TERAZOSIN|DOKSAZOSIN/.test(e.ad)).length>1)x.add('unk','Raporda aynı gruptan birden fazla ilaç var. Birlikte ödenmez, hipertansiyon istisnasına bakın.')}},
+{re:/PREGABALIN|GABAPENTIN/,rule:'4.2.35 / 4.2.25',f(x){const ep=x.has(/^G40/),pr=/PREGABALIN/.test(x.n),fm=pr&&x.has(/^M79/)&&!x.has(/^(G5|G6|B02)/);x.time(ep?366:184);kurul(x);
+ if(ep)brans(x,/NOROLOJI/,'nöroloji');else if(fm)brans(x,/^ROMATOLOJI|^ORTOPEDI|^FIZIK|^NOROLOJI|ALGOLOJI/,'romatoloji, ortopedi, fizik tedavi, nöroloji veya algoloji');else brans(x,pr?/^ROMATOLOJI|ALGOLOJI|^DERI|^DERMATO|^ENDOKRIN|^NOROLOJI|^FIZIK|^NEFROLOJI|^ORTOPEDI|^GERIATRI|^BEYIN/:/^ROMATOLOJI|ALGOLOJI|^DERI|^DERMATO|^ENDOKRIN|^NOROLOJI|^FIZIK|^ORTOPEDI|^GERIATRI|^BEYIN/,'nöroloji, beyin cerrahisi, fizik tedavi, algoloji, deri, romatoloji, ortopedi, geriatri'+(pr?', nefroloji':'')+' veya endokrinoloji');
+ if(x.has(/^(G40|G5[0-9]|G6[0-3]|B02|M79|E1[0-4])/))x.add('ok','Tanı uygun.');else x.add('unk','Nöropatik ağrı'+(pr?', fibromiyalji':'')+' veya epilepsi tanısı bulunamadı.');if(pr&&x.has(/^F41/)&&!x.has(/^(G|M79|B02|E1)/))x.add('bad','Yaygın anksiyete bozukluğunda ödenmez.');
+ if(D.some(d=>/^(N03AX16|N02BF02)$/.test(atcOf(d)))&&D.some(d=>/^(N03AX12|N02BF01)$/.test(atcOf(d))))x.add('bad','Reçetede pregabalin ve gabapentin birlikte. Birlikte ödenmez.')}},
+{re:/^DONEPEZIL(?!.*MEMANTIN)/,rule:'donepezil',f(x){x.time(731);brans(x,/^NOROLOJI|^GERIATRI|^RUH|^PSIKIYATRI/,'nöroloji, geriatri veya psikiyatri')}},
+{re:/IVABRADIN/,rule:'4.2.15.C',f(x){x.time(366);brans(x,/^KARDIYOLOJI/,'kardiyoloji');const a=x.has(/^I20/),k=x.has(/^I50/);if(a||k)x.add('ok','Tanı uygun: '+(k?'kalp yetmezliği':'stabil angina')+'.');else x.add('bad','Stabil angina (I20) veya kalp yetmezliği (I50) tanısı bulunamadı.');
+ if(/SINUS/.test(x.T))x.add('ok','Sinüs ritmi yazıyor.');else x.add('bad','Sinüs ritmi ifadesi bulunamadı.');if(/BETA ?BLOK|VERAPAMIL|DILTIAZEM/.test(x.T))x.add('ok','Beta bloker durumu yazıyor.');else x.add('bad','Beta bloker kullanımı veya kullanılamadığı yazmıyor.');
+ if(k&&!a){const v=NUM(x.T,/(?:NABIZ|KALP HIZI|KALP ATIM)\D{0,25}?(\d{2,3})/);if(v===null)x.add('bad','Kalp hızı bulunamadı, 75 ve üstü yazmalı.');else x.add(v>=75?'ok':'bad','Kalp hızı '+v+(v>=75?'.':', 75 ve üstü olmalı.'))}}},
+{re:/FORMOTEROL|SALMETEROL|VILANTEROL|INDAKATEROL|OLODATEROL|TIOTROPIUM|GLIKOPIRONYUM|UMEKLIDINYUM/,rule:'4.2.24',f(x){x.time(731);const koah=x.has(/^J4[1-4]/),as=x.has(/^J4[56]/);if(koah||as)x.add('ok','Tanı uygun: '+(koah?'KOAH':'astım')+'.');else x.add('bad','Astım (J45) veya KOAH (J44) tanısı bulunamadı.');
+ brans(x,koah?/^GOGUS|^ALERJI|^IMMUNOLOJI|^IC HASTALIK|^COCUK|^KARDIYOLOJI/:/^GOGUS|^ALERJI|^IMMUNOLOJI|^IC HASTALIK|^COCUK/,'göğüs hastalıkları, göğüs cerrahisi, alerji, iç hastalıkları veya çocuk sağlığı');
+ if((x.n.match(/\+/g)||[]).length>1){if(koah&&/ATAK|ALEVLENME|YATIS/.test(x.T)&&/MMRC|\bCAT\b/.test(x.T)&&/3 ?AY|UC AY/.test(x.T))x.add('ok','Üçlü tedavi için 3 ay yetersiz yanıt, atak ve mMRC veya CAT yazıyor.');else x.add('unk','Üçlü ilaç. KOAH’ta 3 ay yetersiz yanıt, yılda 2 atak veya 1 yatış, mMRC 2 veya CAT 10 yazmalı. Astımda önceki yıl alevlenme aranır.')}}},
+{re:/MONTELUKAST|ZAFIRLUKAST/,rule:'4.2.24',f(x){x.time(731);const r=/\+/.test(x.n);brans(x,r?/^IC HASTALIK|^COCUK|^GOGUS|^ALERJI|^IMMUNOLOJI|^KULAK/:/^IC HASTALIK|^COCUK|^GOGUS|^ALERJI|^IMMUNOLOJI/,'iç hastalıkları, çocuk sağlığı, göğüs hastalıkları veya alerji'+(r?', kulak burun boğaz':''))}},
+{re:/ALENDRON|RISEDRON|IBANDRON/,rule:'4.2.17.A',f(x){x.time(731);brans(x,/^IC HASTALIK|^FIZIK|^ORTOPEDI|^ROMATOLOJI|EKOLOJI|^KADIN|^ENDOKRIN/,'iç hastalıkları, fizik tedavi, ortopedi, romatoloji, kadın doğum veya endokrinoloji');
+ const v=NUM(x.T,/T.{0,3}SKOR\w*[^\d-]{0,20}(-\s?\d(?:[.,]\d+)?)/),y=/(7[5-9]|8\d|9\d) ?YAS/.test(x.T),k=/KALCA KIR/.test(x.T);
+ if(y||k)x.add('ok',(k?'Kalça kırığı':'75 yaş ve üstü')+' yazıyor, kemik ölçümü aranmaz.');else if(v===null)x.add('bad','T skoru bulunamadı. Son 2 yılın kemik ölçümü tarihi ve sonucuyla yazmalı.');else if(v<=-3)x.add('ok','T skoru '+String(v).replace('.',',')+'.');else if(v<=-1)x.add('unk','T skoru '+String(v).replace('.',',')+'. 65 yaş ve üstünde -2,5, altında -3 gerekir. Kırık veya ikincil osteoporozda -1 yeter.');else x.add('bad','T skoru '+String(v).replace('.',',')+', yetersiz.');if(v!==null&&!y&&!k)x.add('unk','Kemik ölçümü rapordan önceki 2 yıl içinde mi, tarihine bakın.')}},
+{re:/SITALOPRAM|SERTRALIN|FLUOKSETIN|PAROKSETIN|FLUVOKSAMIN/,rule:'4.2.2',f(x){x.time(731);const p=x.br(/^RUH|^PSIKIYATRI|^COCUK VE ERGEN/);if(p)x.add('ok','Raporu psikiyatri uzmanı yazmış.');else if(x.days>368)x.add('bad','Rapor 1 yıldan uzun, bunu yalnızca psikiyatri yazabilir.');else x.add('ok','Rapor 1 yılı aşmıyor, uzman hekim yazabilir.')}}];
+const icer=(n,p)=>new RegExp('(^|[^A-Z])('+p+')').test(n),eslK=d=>nKey(atcOf(d),d.bar);
+/* kombine ilaç, rapordaki aynı bileşimle eşleşir; programın tanımadığı ilacı kullanıcı bir kez eşleştirir (S.esl) */
+/* SGK ve ATC yazımları farklı olabilir (indapamit/indapamid): sözcük bilinen etken madde adına çevrilir */
+const katla=s=>s.replace(/PH/g,'F').replace(/TH/g,'T').replace(/X/g,'KS').replace(/W/g,'V').replace(/Y/g,'I').replace(/C/g,'K').replace(/Q/g,'K').replace(/Z/g,'S').replace(/G/g,'J').replace(/D/g,'T').replace(/P\b/g,'B').replace(/(.)\1+/g,'$1');
+const BILGE=new Map(),BL=[];for(const s of [...Object.values(ETK),'EKSENATID|LIKSISENATID|NATEGLINID|TERAZOSIN|FENOTEROL|SERTINDOL|FLUVOKSAMIN|FLUVASTATIN|PITAVASTATIN|MILNASIPRAN|ZAFIRLUKAST|ENTAKAPON|APOMORFIN|BORNAPRIN|HIDROKLOROTIAZID|SAKSAGLIPTIN|TRANDOLAPRIL|KINAPRIL|FLUTIKAZON|BUDESONID'])for(const p of s.split(/[+|]/))for(const x of p.split(' '))if(x.length>5&&x!=='HIDROKLOR'&&!BILGE.has(katla(x))){BILGE.set(katla(x),x);BL.push([katla(x),x])}
+const uzak=(a,b)=>{if(Math.abs(a.length-b.length)>1)return 9;let i=0;while(i<a.length&&a[i]===b[i])i++;const p=a.slice(i),q=b.slice(i);return!p&&!q?0:p.slice(1)===q.slice(1)||p.slice(1)===q||p===q.slice(1)?1:9};
+const KAN=new Map(),kanon=n=>{if(KAN.has(n))return KAN.get(n);const r=n.replace(/[A-Z]{6,}/g,x=>{const k=katla(x);if(BILGE.has(k))return BILGE.get(k);if(k.length<8)return x;const y=BL.filter(b=>b[0].length>7&&uzak(b[0],k)===1);return y.length===1?y[0][1]:x}).replace(/\s*\+\s*/g,'+').trim();KAN.set(n,r);return r};
+const etkOf=(d,n)=>{const a=ETK[atcOf(d)],u=S.esl[eslK(d)];n=kanon(n);if(u&&kanon(u)===n)return true;if(!a)return false;const p=a.split('+');return p.length===n.split('+').length&&p.every(x=>icer(n,x))},parca=(d,n)=>{n=kanon(n);const p=(ETK[atcOf(d)]||'').split('+');return p.length>1&&!n.includes('+')&&p.some(x=>icer(n,x))};
+/* rapordaki tedavi şeması ile reçetedeki doz: [tür, açıklama]; D’deki aynı etken maddeli satırlar toplanır */
+const say=v=>String(+(+v).toFixed(2)).replace('.',','),gunde=v=>v>=1||!v?'günde '+say(v):v*7>=.99?'haftada '+say(v*7):'ayda '+say(v*30);
+function dozBak(ds,es){ds=ds.filter(d=>d.sut?.day>0);if(!ds.length)return['unk','Doz karşılaştırılamadı, reçetedeki doz okunamadı.'];if(es.some(e=>!e.gun))return['unk','Doz karşılaştırılamadı, rapordaki doz okunamadı. Raporda doz gerçekten yazmıyorsa, özel kuralı olmayan ilaçta reçetedeki doz geçerlidir.'];
+ const b=es[0].bir||'ADET';if(es.some(e=>(e.bir||'ADET')!==b))return['unk','Doz karşılaştırılamadı, raporda aynı ilaç farklı birimlerle yazılmış.'];
+ const e=es.reduce((x,y)=>y.gun>x.gun?y:x),sum=es.reduce((s,x)=>s+x.gun,0),ek=es.length>1?es.length+' satırda toplam ':'',ins=ds.every(d=>/^A10A/.test(atcOf(d))),inh=ds.every(d=>/^R03/.test(atcOf(d))),goz=ds.every(d=>/^S01/.test(atcOf(d)));
+ const n=Math.max(...ds.map(d=>d.sut.day)),top=ds.reduce((s,d)=>s+d.sut.day,0),mgs=ds.map(d=>mgOf(d.name)),mg=mgs.every(Boolean)?ds.reduce((s,d,i)=>s+d.sut.day*mgs[i],0):0,f=1.001,cok=ds.length>1?ds.length+' satırın toplamı ':'';
+ if(b==='MG'){if(!mg||ds.some(d=>/\d\s*\/\s*\d/.test(d.name)))return['unk','Rapor '+ek+gunde(sum)+' mg diyor. İlacın gücü okunamadı, dozu kendiniz karşılaştırın.'];return mg>sum*f?['bad','Reçetede '+cok+gunde(mg)+' mg, raporda '+ek+gunde(sum)+' mg. Doz raporu aşıyor.']:['ok','Reçetede '+cok+gunde(mg)+' mg, raporda '+ek+gunde(sum)+' mg. Doz uygun.']}
+ const un=ins&&/^(UNITE|IU|U)$/.test(b),doz=inh&&/^(DOZ|PUF|INHALASYON|KULLANIM)/.test(b),dm=goz&&/^DAMLA/.test(b),br=un?'ünite':doz?'doz':dm?'damla':'tane';
+ if(b!=='ADET'&&!un&&!doz&&!dm)return['unk','Rapordaki doz birimi '+b.toLowerCase()+' ('+gunde(sum)+'), reçetedeki '+gunde(n)+'. Kendiniz karşılaştırın.'];
+ if(ins&&(un?top<4&&sum>=8:n>=8&&sum<4))return['unk','Reçetede '+gunde(top)+', raporda '+gunde(sum)+'. Biri ünite, diğeri kalem sayısı olabilir, kendiniz bakın.'];
+ if(goz&&n>sum*f)return n>sum*2*f?['bad','Reçetede '+gunde(n)+' '+br+', raporda '+ek+gunde(sum)+' '+br+'. Doz raporu aşıyor.']:['unk','Reçetede '+gunde(n)+' '+br+', raporda '+ek+gunde(sum)+' '+br+'. Rapor tek göz için yazılmış olabilir, kendiniz bakın.'];
+ if(n>sum*f)return['bad','Reçetede '+gunde(n)+' '+br+', raporda '+ek+gunde(sum)+' '+br+'. Doz raporu aşıyor.'];
+ if(top>sum*f)return un?['bad','Reçetede '+cok+gunde(top)+' ünite, raporda '+ek+gunde(sum)+' ünite. Doz raporu aşıyor.']:['unk','Aynı etken maddeden '+ds.length+' satır var, toplam '+gunde(top)+' '+br+'. Raporda '+gunde(sum)+' '+br+', kendiniz bakın.'];
+ if(n>e.gun*f)return['unk','Aynı etken madde raporda '+es.length+' satır, en yükseği '+gunde(e.gun)+' '+br+'. Reçetede '+gunde(n)+' '+br+', hangi satıra uyduğuna bakın.'];
+ const guc=Math.max(...mgs),ic=es.every(x=>x.ic)?Math.max(...es.map(x=>x.ic)):0;if(!ins&&!inh&&ic&&guc&&!/\+/.test(e.ad)&&guc>ic*f)return['unk','Tane sayısı uygun ama raporda '+say(ic)+' mg, reçetede '+say(guc)+' mg yazıyor. Kendiniz bakın.'];
+ return['ok','Reçetede '+gunde(top)+' '+br+', raporda '+ek+gunde(sum)+' '+br+'. Doz uygun.']}
+let curTc='',cur8='';
+/* raporun ekrandaki hastaya ait olup olmadığı: ayni, baska veya belirsiz */
+function repSame(R){if(!D.length)return'yok';const w=norm($('pat').value).replace(/[^A-Z0-9]+/g,' ').split(' ').filter(x=>x.length>1),ad=w.length>1&&w.every(x=>R.all.includes(' '+x+' ')),f=R.tc.filter(x=>x[0]==='f'),k=R.tc.filter(x=>x[0]==='k');
+ if(curTc&&f.length)return f.includes('f'+curTc)?'ayni':'baska';if(cur8&&k.length&&!k.includes('k'+cur8))return'baska';return ad?'ayni':'belirsiz'}
+/* bir kez bakılan raporun sonucu: hasta adı ve T.C. yerine anahtarlı özet tutulur */
+function repSave(R,X,tc){const l=S.rap[tc]||=[],T=+new Date(),k=X.map(x=>x.ad).sort().join('|')+(X[0]?.st?+X[0].st:''),skip=t=>/^Reçetede|^Rapor süresi|^Doz k|^Rapor (gün|haf|ay)|^Rapordaki doz|^Aynı etken|^Tane say/.test(t);
+ const o={k,bak:KUR,t:T,et:X.map(x=>{const q=x.L.filter(y=>!skip(y[1])),hs=z=>q.some(y=>y[0]===z);return{ad:x.ad,gun:x.gun,bir:x.bir,ic:x.ic,en:x.en?+x.en:0,v:hs('err')?'err':hs('bad')?'bad':!x.rule?'na':hs('unk')?'unk':'ok',L:q.filter(y=>/^(bad|err|unk)$/.test(y[0])).map(y=>y[1])}})};
+ S.rap[tc]=l.filter(x=>x.k!==k).concat(o);const old=T-90*864e5;for(const q in S.rap){S.rap[q]=S.rap[q].filter(x=>x.et.some(e=>!e.en||e.en>old));if(!S.rap[q].length)delete S.rap[q]}save()}
+const today=()=>+new Date(new Date().setHours(0,0,0,0));
+function repFor(d){const T=today();let b=null;for(const o of S.rap[d.tc]||[])for(const e of o.et)if(etkOf(d,e.ad)){const g=!e.en||e.en>=T,bg=b&&(!b.e.en||b.e.en>=T);if(!b||(g&&!bg)||(g===bg&&o.t>b.o.t))b={o,e}}return b}
+/* reçetedeki kurallı ilaçların rapor durumu: 0 yok, 1 uygun, 2 uygun değil, 3 bakılmalı */
+function rxRep(){let v=0;for(const d of D){const s=sutOf(d);if(!s)continue;if(!d.sut.rap){if(s.see&&s.L.some(x=>x[0]==='see'&&/geçerli raporu var/.test(x[1])))v=3;continue}const t=s.L.map(x=>x[1]).join('\n');if(/^RAPOR(DA HATA| UYGUN DEĞİL)/m.test(t))return 2;if(!s.r){if(s.see)v=3;continue}if(!/^RAPOR UYGUN\./m.test(t)&&s.see)v=3;else if(!v)v=1}return v}
+function repCheck(R,now=new Date(new Date().setHours(0,0,0,0))){const icd=R.tani.flatMap(t=>t.icd),has=re=>icd.some(i=>re.test(i)),T=R.text,B=R.brans,br=re=>B.filter(b=>re.test(b)).length,st=R.tani.map(t=>t.s).filter(Boolean).sort((a,b)=>a-b)[0],en=R.tani.map(t=>t.e).filter(Boolean).sort((a,b)=>b-a)[0],days=st&&en?Math.round((en-st)/864e5):0,old=st&&st<YENI;
+ const time=max=>{const L=[];if(!en)L.push(['unk','Rapor bitiş tarihi okunamadı.']);else if(en<now)L.push(['bad','Rapor süresi '+DT(en)+' tarihinde bitmiş.']);else if(st>now)L.push(['bad','Rapor '+DT(st)+' tarihinde başlıyor.']);else L.push(['ok','Rapor süresi geçerli, bitiş '+DT(en)+'.']);if(days>max+2)L.push(['bad','Rapor '+Math.round(days/30.4)+' aylık. Bu ilaçta en fazla '+Math.round(max/30.4)+' ay olabilir.']);return L};
+ return R.et.map(e=>{const n=e.ad,L=[],add=(k,t)=>L.push([k,t]);let rule='';const key=Object.keys(NOAC).find(k=>n.includes(k));
+  if(key){rule='4.2.15.D';L.push(...time(366));const AF=has(/^I48/),VT=has(/^(I26|I80|I82)/);
+   if(!AF&&!VT)add('unk','Raporda atriyal fibrilasyon, derin ven trombozu veya emboli tanısı bulunamadı.');else add('ok','Tanı uygun: '+(AF?'atriyal fibrilasyon':'derin ven trombozu veya emboli')+'.');
+   if(R.tur==='uzman')add('unk','Uzman hekim raporu. Yalnızca ilk iki rapordan (24 ay) sonra olur, hastanın kaçıncı raporu olduğuna bakın.');
+   else{if(!R.tur)add('unk','Rapor türü okunamadı. Sağlık kurulu raporu olmalı.');const u=br(AF?/KARDIYOLOJI|IC HASTALIK|GOGUS HASTALIK|KALP VE DAMAR|KALP DAMAR|RADYOLOJI|BEYIN VE SINIR|NOROLOJI/:/KARDIYOLOJI|IC HASTALIK|GOGUS HASTALIK|KALP VE DAMAR|KALP DAMAR|RADYOLOJI/),w=br(/^KARDIYOLOJI|^NOROLOJI/);
+    if(!B.length)add('unk','Doktor branşları okunamadı.');else if(u<3)add('bad','Kurulda uygun branştan '+u+' uzman var, 3 olmalı.');else if(AF&&!w)add('bad','Kurulda kardiyoloji veya nöroloji uzmanı yok.');else add('ok','Sağlık kurulunda uygun branştan '+u+' uzman var.')}
+   if(AF){if(/NON.?VALV/.test(T)||(/KAPAK/.test(T)&&/OLMA(YAN|DIG)/.test(T)))add('ok','Kapak hastalığı olmadığı yazıyor.');else add('unk','Kapak hastalığı olmadığına dair ifade bulunamadı.');
+    if(/INME|ISKEMIK ATAK|\bTIA\b|SVO|SEREBROVASK|(?:7[5-9]|[89]\d) ?YAS|NYHA|KALP YETMEZ|DIYABET|DIABET|HIPERTANSIYON/.test(T)||has(/^(I1[0-5]|E1[0-4]|I50|I6[34]|G45|Z86\.7)/))add('ok','Risk etkeni raporda yazıyor.');else if(/RISK F/.test(T))add('unk','Risk etkeni olduğu yazıyor ama hangisi olduğu yazmıyor. İnme, 75 yaş, kalp yetmezliği, diyabet veya hipertansiyon belirtilmeli.');else add('bad','Risk etkeni bulunamadı: inme, 75 yaş, kalp yetmezliği, diyabet veya hipertansiyon yazmalı.')}
+   if(old&&!(/VARFARIN|KUMADIN|COUMADIN/.test(T)&&/INR/.test(T)))add('inf','Varfarin ve INR yazmıyor. 19.12.2026’dan beri aranmıyor, daha önceki reçetelerde aranıyordu.');
+   const p=T.slice(Math.max(0,T.lastIndexOf(key))).slice(0,45),mg=[...p.matchAll(/(\d+(?:[.,]\d+)?)\s*MG/g)].map(m=>+m[1].replace(',','.')),x=mg.filter(v=>!NOAC[key].includes(v));
+   if(T.includes(key)&&x.length)add('err','Açıklamada '+n.toLowerCase()+' için '+x.join(' ve ')+' mg yazıyor. Bu ilacın böyle bir dozu yok, dozları '+NOAC[key].map(v=>String(v).replace('.',',')).join(' / ')+' mg.')}
+  else if(/SARTAN/.test(n)&&!/SAKUBITRIL/.test(n)){rule='EK-4/F madde 51';L.push(...time(731));
+   if(/\+/.test(n)){if(/MONOTERAPI|TEK ILAC/.test(T)&&/ALINAMA|DUSURULEME|SAGLANAMA|YETERSIZ|DUSMEME|DUSMEDI|KONTROLSUZ/.test(T))add('ok','Monoterapi ile kan basıncının düşürülemediği yazıyor.');else add('bad','“Monoterapi ile kan basıncı kontrol altına alınamadı” ifadesi bulunamadı.')}else add('ok','Tekli ilaç, monoterapi ifadesi gerekmez.')}
+  else if(/STATIN/.test(n)&&!/NISTATIN|SILASTATIN|OKTREOTID/.test(n)&&!/EZETIMIB/.test(n)){rule='4.2.28.A';L.push(...time(731));const m=T.match(/LDL\D{0,30}?(\d{2,3})/),v=m?+m[1]:0,dm=/DIYABET|DIABET|KORONER|INFARKT|INME|PERIFERIK ARTER|KAROTID|ANEVRIZMA/.test(T)||has(/^(E1[0-4]|I2[0-5]|I63|I70|I71|I73|I65)/);
+   if(!v)add('unk','LDL sonucu bulunamadı. İlk raporsa yazmalı, yenileme raporuysa gerekmez.');else if(v>190||(v>70&&dm))add('ok','LDL '+v+(v>190?', 190’ın üstünde.':', diyabet veya damar hastalığıyla birlikte yeterli.'));else if(v>130)add('unk','LDL '+v+'. '+(v>160?'2':'3')+' ek risk etkeni gerekir, raporda sayın.');else add('bad','LDL '+v+'. Raporda bu değerle başlamaya yeten bir durum bulunamadı.');
+   if(repSame(R)==='ayni'&&D.some(d=>etkOf(d,n)&&mgOf(d.name)>=(/ROSUVA/.test(n)?20:/FLUVA/.test(n)?80:40))&&B.length&&!br(/^KARDIYOLOJI|KALP|^ENDOKRIN|^GERIATRI|^NOROLOJI|^IC HASTALIK/))add(br(/AILE/)?'unk':'bad',br(/AILE/)?'Yüksek doz statin. Aile hekimliği uzmanı ancak ilk 24 aylık rapordan sonra yazabilir.':'Yüksek doz statin. Raporu kardiyoloji, kalp damar cerrahisi, endokrinoloji, geriatri, nöroloji veya iç hastalıkları yazmalı.')}
+  else if(/^(DAPA|EMPA)GLIFLOZIN/.test(n)&&!/\+/.test(n)&&has(/^(I50|N18)/)&&(!has(/^E1/)||R.tur==='kurul'&&br(/^KARDIYOLOJI|^NEFROLOJI/)&&!br(/ENDOKRIN|IC HASTALIK/))){rule='4.2.74';const ky=has(/^I50/)&&(br(/^KARDIYOLOJI/)||!has(/^N18/)),x={T,B,br,tur:R.tur,add},g=NUM(T,/(?:E?GFR|GFH)\D{0,20}?(\d{1,3})/),al=/^DAPA/.test(n)?25:20;L.push(...time(ky?366:731));kurul(x);brans(x,ky?/^KARDIYOLOJI/:/^NEFROLOJI/,ky?'kardiyoloji':'nefroloji');
+   if(ky){const ef=NUM(T,/(?:\bL?V?EF|EJEKSIYON FRAKSIYONU?)\D{0,20}?(\d{2})/);if(ef===null)add('bad','EF değeri bulunamadı, %40 veya altı yazmalı.');else add(ef<=40?'ok':'bad','EF %'+ef+(ef<=40?'.':', %40 veya altı olmalı.'));if(/NYHA|NHYA/.test(T))add('ok','NYHA sınıfı yazıyor.');else add('bad','NYHA sınıfı (II-IV) bulunamadı.');add('unk','ACE inhibitörü veya ARB, beta bloker ve aldosteron antagonisti kullanıldığı, kullanılmıyorsa nedeni yazıyor mu, bakın.')}
+   else{const p=NUM(T,/\bACR\D{0,20}?(\d{2,5})/),q=NUM(T,/\bPCR\D{0,20}?(\d{2,5})/);if(p>=200||q>300)add('ok','Proteinüri değeri yeterli.');else if(p===null&&q===null)add('bad','Proteinüri değeri bulunamadı: ACR en az 200 veya PCR 300’ün üstü yazmalı.');else add('bad','Proteinüri yetersiz: ACR en az 200 veya PCR 300’ün üstü olmalı.');add('unk','En az 3 aydır süren proteinüri ve ACE inhibitörü veya ARB kullanımı yazıyor mu, bakın.')}
+   if(g===null)add('bad','eGFR değeri bulunamadı, en az '+al+' yazmalı.');else add(g>=al?'ok':'bad','eGFR '+g+(g>=al?'.':', en az '+al+' olmalı.'))}
+  else if(/GLIPTIN|DAPAGLIFLOZIN|EMPAGLIFLOZIN/.test(n)){rule='4.2.38';L.push(...time(731));if(!B.length)add('unk','Doktor branşı okunamadı.');else if(br(/ENDOKRIN|IC HASTALIK/))add('ok','Raporu endokrinoloji veya iç hastalıkları uzmanı yazmış.');else add('bad','Raporda endokrinoloji veya iç hastalıkları uzmanı yok.');
+   {if(/METFORMIN|SULFONIL/.test(T)&&/YETERLI|SAGLANAMA|YETERSIZ|KONTROL/.test(T))add('ok','Metformin veya sülfonilüre ile yeterli kontrol sağlanamadığı yazıyor.');else add('bad','Metformin veya sülfonilürenin yetmediği ifadesi bulunamadı.');if(/GLIFLOZIN/.test(n)){if(has(/^E11/)||/TIP ?(2|II)/.test(T))add('ok','Tip 2 diyabet tanısı var.');else add('bad','Tip 2 diyabet tanısı bulunamadı.')}}}
+  else if(/KLOPIDOGREL/.test(n)){rule='4.2.15.A';L.push(...time(366));if(has(/^(I2[0-5]|I63|I70|I73|I74|Z95)/))add('ok','Tanı uygun.');else add('unk','Koroner, periferik arter, inme veya stent tanısı bulunamadı.');if(!B.length)add('unk','Doktor branşı okunamadı.');else if(br(/KARDIYOLOJI|IC HASTALIK|NOROLOJI|KALP|ACIL|BEYIN|RADYOLOJI/))add('ok','Raporu yazan branş uygun.');else add('unk','Branş listede yok. Aile hekimliği uzmanı ise ancak 24 aydan sonra yazabilir.')}
+  else{const k=RK.find(x=>x.re.test(n));if(k){rule=k.rule;k.f({n,T,has,br,B,days,tur:R.tur,all:R.all,R,add,time:m=>L.push(...time(m))})}else L.push(...time(731),['unk','KONTROL EDİLMEDİ. Bu ilacın kuralı programda yok, yalnızca süreye bakıldı.'])}
+  /* aynı hastanın ekrandaki reçetesiyle doz karşılaştırması */
+  if(repSame(R)==='ayni'){const ds=D.filter(d=>d.sut&&etkOf(d,n)),es=R.et.filter(x=>x===e||ds.some(d=>etkOf(d,x.ad)));if(ds.length)add(...dozBak(ds,es));else if(D.some(d=>d.sut&&parca(d,n)))add('unk','Doz karşılaştırılamadı, reçetedeki kombine ilaç raporda ayrı ayrı yazılmış.')}
+  const q=k=>L.some(x=>x[0]===k);return{ad:n,doz:e.doz,gun:e.gun,bir:e.bir,ic:e.ic,rule,st,en,L,v:q('err')?'err':q('bad')?'bad':!rule?'na':q('unk')?'unk':'ok'}})}
+let repV=0,lastP=null;
+/* rapordaki etken madde ekrandaki reçetede var mı: yoksa sonuca katılmaz */
+RK.push(
+{re:/KLOZAPIN|OLANZAPIN|RISPERIDON|PALIPERIDON|AMISULPRID|KETIAPIN|ZIPRASIDON|ARIPIPRAZOL|KARIPRAZIN|LURASIDON|SERTINDOL|BREKSPIPRAZOL|ZOTEPIN/,rule:'4.2.2',f(x){x.time(731);const de=x.has(/^(F0[0-3]|G30)/);brans(x,de?/^RUH|^PSIKIYATRI|^COCUK VE ERGEN|NOROLOJI|^GERIATRI/:/^RUH|^PSIKIYATRI|^COCUK VE ERGEN/,de?'psikiyatri, nöroloji veya geriatri':'psikiyatri (demans tanısı varsa nöroloji veya geriatri de olur)');if(/KLOZAPIN/.test(x.n))x.add('inf','Klozapin reçetede en fazla 1 aylık ödenir.')}},
+{re:/BUPROPION|BUPROPIYON|AGOMELATIN|VORTIOKSETIN/,rule:'4.2.2',f(x){x.time(731);brans(x,/^RUH|^PSIKIYATRI|^COCUK VE ERGEN/,'psikiyatri');if(x.has(/^F3[1-4]/))x.add('ok','Tanı uygun: depresyon.');else x.add('unk','Depresyon tanısı bulunamadı. Bu ilaç yalnızca depresyonda ödenir.')}},
+{re:/VENLAFAKSIN|DULOKSETIN|MIRTAZAPIN|MILNASIPRAN/,rule:'4.2.2',f(x){x.time(731);const p=x.br(/^RUH|^PSIKIYATRI|^COCUK VE ERGEN/),du=/DULOKSETIN/.test(x.n);
+ if(p)x.add('ok','Raporu psikiyatri uzmanı yazmış.');else if(du&&x.has(/^(G63|G59|E1[0-4])/)&&x.br(/^ENDOKRIN|^NOROLOJI/)){x.add('ok','Diyabetik nöropatik ağrı için branş uygun (4.2.35).');if(!x.br(/^ENDOKRIN/))x.add('unk','Nöroloji raporu üçüncü basamak hastaneden olmalı, hastaneye bakın.')}
+ else if(du&&x.has(/^M/)&&x.br(/^ROMATOLOJI|^ORTOPEDI|^FIZIK|ALGOLOJI/))x.add('ok','Fibromiyalji veya kas iskelet ağrısı için branş uygun (4.2.35.B).');
+ else{brans(x,/^NOROLOJI|^GERIATRI/,'psikiyatri, nöroloji veya geriatri');if(x.br(/^NOROLOJI|^GERIATRI/)&&x.days>368)x.add('bad','Rapor 1 yıldan uzun, bunu yalnızca psikiyatri yazabilir.')}}},
+{re:/LAMOTRI[JG]IN|TOPIRAMAT|VIGABATRIN|LEV[EA]TIRASETAM/,rule:'4.2.25',f(x){const mi=/TOPIRAMAT/.test(x.n)&&x.has(/^G43/)&&!x.has(/^G40/),bi=/LAMOTRI/.test(x.n)&&x.has(/^F31/);x.time(mi?366:731);
+ if(mi){brans(x,/^NOROLOJI/,'nöroloji');if(/6 ?AY|ALTI AY/.test(x.T)&&/ETKISIZ|YANIT|FAYDA|YETERSIZ/.test(x.T))x.add('ok','Diğer ilaçların 6 ay kullanılıp etkisiz kaldığı yazıyor.');else x.add('bad','Migrende: diğer koruyucu ilaçların 6 ay kullanılıp etkisiz kaldığı yazmalı, bulunamadı.');x.add('inf','Migrende en fazla birer aylık yazılır.')}
+ else brans(x,bi?/NOROLOJI|^BEYIN|^RUH|^PSIKIYATRI/:/NOROLOJI|^BEYIN/,bi?'psikiyatri (bipolar bozukluk)':'nöroloji veya beyin cerrahisi')}},
+{re:/ZONISAMID/,rule:'4.2.25',f(x){x.time(366);brans(x,/NOROLOJI/,'nöroloji')}},
+{re:/LAKOZAMID/,rule:'4.2.25',f(x){x.time(731);brans(x,/NOROLOJI/,'nöroloji');if(/6 ?AY|ALTI AY/.test(x.T)&&/ANTIEPILEPTIK/.test(x.T))x.add('ok','En az iki ilacın 6 ay kullanıldığı yazıyor.');else x.add('bad','“En az iki antiepileptik ilacın 6 ay kullanılmasına rağmen yanıt alınamadı” ifadesi bulunamadı.')}},
+{re:/PRAMIPE[KX]|ROPINIROL|RASAJILIN|ENTAKAPON|AMANTADIN|BORNAPRIN|APOMORFIN/,rule:'4.2.36',f(x){x.time(731);const hb=x.has(/^G25/)&&/PRAMIPE|ROPINIROL/.test(x.n);brans(x,hb?/^NOROLOJI|^GERIATRI|^RUH|^PSIKIYATRI/:/^NOROLOJI|^GERIATRI/,hb?'nöroloji, geriatri veya psikiyatri':'nöroloji veya geriatri')}},
+{re:/SAFINAMID/,rule:'4.2.36',f(x){x.time(731);brans(x,/^NOROLOJI/,'nöroloji');if(/LEVODOPA/.test(x.T))x.add('ok','Levodopaya ek tedavi yazıyor.');else x.add('unk','Sabit doz levodopaya ek olarak kullanıldığı yazmalı, bulunamadı.')}},
+{re:/FEBUKSOSTAT/,rule:'4.2.52',f(x){x.time(366);brans(x,/^IC HASTALIK|^NEFROLOJI|^ROMATOLOJI|^FIZIK/,'iç hastalıkları, nefroloji, romatoloji veya fizik tedavi');if(/ALLOP?URINOL|ALLOPIRINOL/.test(x.T))x.add('ok','Allopurinol yazıyor.');else x.add('bad','Allopurinolün 3 ay kullanılıp yetmediği veya kullanılamadığı yazmalı, bulunamadı.');
+ const v=NUM(x.T,/(?:URIK ASIT|URIKASIT)\D{0,30}?(\d{1,2}(?:[.,]\d+)?)/);if(v===null)x.add('bad','Ürik asit değeri bulunamadı.');else if(v>8)x.add('ok','Ürik asit '+say(v)+'.');else if(v>6)x.add('unk','Ürik asit '+say(v)+'. 8’in altında, yalnızca gut atağı varsa yeterli.');else x.add('unk','Ürik asit '+say(v)+'. Başlangıç değeri 6’nın üstünde olmalı. Bu tedavi sırasındaki değer mi, bakın.')}},
+{re:/(^|[^I])LEFLUNOMID/,rule:'4.2.1.A',f(x){x.time(366);brans(x,/^IC HASTALIK|^ROMATOLOJI|^COCUK|^FIZIK/,'iç hastalıkları, romatoloji, çocuk sağlığı veya fizik tedavi');if(x.has(/^(M0[5-8]|L40)/))x.add('ok','Tanı uygun.');else x.add('unk','Romatoid veya psoriatik artrit tanısı bulunamadı.')}},
+{re:/TIKAGRELOR|PRASUGREL/,rule:'4.2.15.Ç / E',f(x){x.time(366);kurul(x);brans(x,/^KARDIYOLOJI|KALP/,'kardiyoloji veya kalp damar cerrahisi');if(x.has(/^I2[0-4]/))x.add('ok','Akut koroner sendrom tanısı var.');else x.add('unk','Akut koroner sendrom tanısı (I20-I24) bulunamadı.');x.add('unk','Tedavi toplam 1 yıldır. İkinci rapor ancak aynı durum yeniden oluştuysa olur, bakın.')}},
+{re:/RANOLAZIN/,rule:'4.2.15.F',f(x){x.time(731);brans(x,/^KARDIYOLOJI/,'kardiyoloji');if(/BETA ?BLOK|VERAPAMIL|DILTIAZEM/.test(x.T))x.add('ok','Beta bloker veya verapamil-diltiazem durumu yazıyor.');else x.add('bad','Beta bloker veya verapamil-diltiazeme rağmen anjina sürdüğü ya da bunların kullanılamadığı yazmalı, bulunamadı.')}},
+{re:/SILOSTAZOL/,rule:'4.2.15.B',f(x){x.time(366);kurul(x);if(x.br(/KALP/)||x.br(/^KARDIYOLOJI/)&&x.br(/^GENEL CERRAHI/))x.add('ok','Kuruldaki branşlar uygun.');else x.add('bad','Kurulda kalp damar cerrahisi uzmanı olmalı. Yoksa kardiyoloji ve genel cerrahi birlikte olmalı.');if(/DOPPLER|ANJI?YO|ANGIO/.test(x.T))x.add('ok','Doppler veya anjiyografi yazıyor.');else x.add('bad','Doppler veya anjiyografi ile saptandığı yazmalı, bulunamadı.')}},
+{re:/GLAR[JG]IN.*LIKSISENATID|LIKSISENATID/,rule:'4.2.38',f(x){x.time(366);brans(x,/^ENDOKRIN/,'endokrinoloji');vki(x)}},
+{re:/EKSENATID/,rule:'4.2.38',f(x){x.time(366);brans(x,/^ENDOKRIN/,'endokrinoloji');vki(x);x.add('unk','İlk rapor 6 ay, sonrakiler 1 yıl olmalı. Kaçıncı rapor olduğuna bakın.')}},
+{re:/DEGLUDEK.*ASPART|ASPART.*DEGLUDEK/,rule:'4.2.38',f(x){x.time(731);kurul(x);brans(x,/^ENDOKRIN|^IC HASTALIK/,'endokrinoloji (ilk 24 aydan sonra iç hastalıkları da olur)');if(/HIPOGLIS|LABIL|REGUL/.test(x.T))x.add('ok','Gerekçe yazıyor.');else x.add('bad','Labil şeker, sık hipoglisemi veya regülasyon sağlanamadığı yazmalı, bulunamadı.')}},
+{re:/GLAR[JG]IN|DETEMIR|ASPART|LISPRO|GLULI[SZ]IN|PIOGLITAZON/,rule:'4.2.38',f(x){x.time(731);brans(x,/^ENDOKRIN|^IC HASTALIK|^COCUK|^KARDIYOLOJI/,'endokrinoloji, iç hastalıkları, çocuk sağlığı veya kardiyoloji')}},
+{re:/REPAGLINID|NATEGLINID/,rule:'4.2.38',f(x){x.time(731);brans(x,/^ENDOKRIN|^IC HASTALIK|^COCUK|^KARDIYOLOJI|^AILE/,'endokrinoloji, iç hastalıkları, çocuk sağlığı, kardiyoloji veya aile hekimliği')}},
+{re:/S[IY]KLOSPORIN/,rule:'4.2.33.D',f(x){const goz=D.some(d=>atcOf(d)==='S01XA18')||x.br(/^GOZ/);if(!goz){x.time(731);x.add('unk','KONTROL EDİLMEDİ. Göz damlası dışındaki siklosporinin kuralı programda yok, yalnızca süreye bakıldı.');return}
+ x.time(366);brans(x,/^GOZ/,'göz hastalıkları');x.add('inf','Uzman hekim raporu yeterli. Reçeteyi de göz hastalıkları uzmanı yazmalı.')}},
+{re:/H[IY]+ALURON|KARBOKSIMETIL|H[IY]PROMELLOZ|HIDROKSIPROPIL ?METIL|POLIVIN[IY]L|KARBOMER|POVIDON|DEKSTRAN|PROPILEN GLIKOL|TREHALOZ/,rule:'4.2.33.D',f(x){x.time(366);brans(x,/^GOZ/,'göz hastalıkları');if(x.has(/^(H04|H1[1-9]|M35)/)||/KURU GOZ|SICCA|SIKKA|SJOGREN/.test(x.T))x.add('ok','Göz kuruluğu tanısı var.');else x.add('unk','Kuru göz (keratitis sicca) tanısı bulunamadı.');x.add('inf','Etkilenen göze günde en fazla 7 damla ödenir.')}},
+{re:/LATANOPROST|TRAVOPROST|BIMATOPROST|TAFLUPROST|DORZOLAMID|BRINZOLAMID|BRIMONIDIN|TIMOLOL|BETAKSOLOL/,rule:'4.2.11',f(x){x.time(731);brans(x,/^GOZ/,'göz hastalıkları')}},
+{re:/DENOSUMAB|RALOKSIFEN|STRONSIYUM/,rule:'4.2.17.A',f(x){x.time(731);kurul(x);const on=/DENOSUMAB/.test(x.n)&&x.br(/^TIBBI ONKO/);if(on)x.add('ok','Kurulda tıbbi onkoloji uzmanı var.');else brans(x,/^IC HASTALIK|^FIZIK|^ROMATOLOJI|^ORTOPEDI|^KADIN|^ENDOKRIN/,'iç hastalıkları, fizik tedavi, romatoloji, ortopedi, kadın doğum veya endokrinoloji');
+ if(!on){if(/BIFOSFONAT|BIFOSFANAT|ALENDRON|ZOLEDRON|IBANDRON|RISEDRON/.test(x.T))x.add('ok','Bifosfonat durumu yazıyor.');else x.add('bad','Bifosfonatın kullanılamadığı veya yetmediği yazmalı, bulunamadı.')}x.add('unk','T skoru ve kemik ölçümünün tarihi (son 2 yıl) uygun mu, bakın.')}},
+{re:/SEVELAMER|LANTAN/,rule:'4.2.9.B',f(x){x.time(731);brans(x,/NEFROLOJI|^IC HASTALIK|^COCUK/,'nefroloji, iç hastalıkları veya çocuk sağlığı');if(/FOSFOR|PTH|PARAT|KT ?\/ ?V/.test(x.T))x.add('ok','Fosfor, PTH veya Kt/V bilgisi yazıyor.');else x.add('bad','Kullanım gerekçesi (kalsiyum-fosfor çarpımı, PTH veya Kt/V) bulunamadı.');x.add('inf','Her reçetede son 1 ayın fosfor sonucu yazmalı, en fazla 1 aylık verilir.')}},
+{re:/SINAKALSET|CINACALCET/,rule:'4.2.9.Ç',f(x){x.time(731);brans(x,/NEFROLOJI|^ENDOKRIN/,'nefroloji');if(/PTH|PARAT/.test(x.T)&&/KALSIYUM|\bCA\b/.test(x.T))x.add('ok','Kalsiyum ve PTH yazıyor.');else x.add('bad','Başlangıç kalsiyum ve PTH değerleri bulunamadı.');x.add('inf','Son 3 ayın kalsiyum ve PTH sonucu reçetede veya raporda yazmalı.')}},
+{re:/PARIKALSITOL/,rule:'4.2.9.C',f(x){x.time(184);brans(x,/NEFROLOJI|^IC HASTALIK|^COCUK/,'nefroloji (ampulde iç hastalıkları veya çocuk sağlığı da olur)');x.add('unk','Son 3 ayın kalsiyum, fosfor ve PTH sonuçları yazıyor mu, bakın. En fazla 1 aylık verilir.')}},
+{re:/ROFLUMILAST/,rule:'4.2.24.B',f(x){x.time(184);brans(x,/^GOGUS/,'göğüs hastalıkları');if(/FEV/.test(x.T))x.add('ok','FEV1 yazıyor.');else x.add('bad','FEV1 değeri bulunamadı (FEV1/FVC %70’in altı, FEV1 %50 veya altı).')}},
+{re:/FINGOLIMOD/,rule:'4.2.34',f(x){RK.find(k=>k.re.test('TERIFLUNOMID')).f(x);x.add('unk','Önce beta interferon, glatiramer, teriflunomid veya dimetil fumaratın en az 1 yıl kullanıldığı ve hastalık aktivitesi yazıyor mu, bakın.')}});
+const vki=x=>{const v=NUM(x.T,/(?:VKI|BMI|BKI|KITLE INDEKSI)\D{0,25}?(\d{2}(?:[.,]\d+)?)/);if(v===null)x.add('bad','Vücut kitle indeksi bulunamadı, başlangıçta 35’in üstünde olmalı.');else x.add(v>35?'ok':'bad','Vücut kitle indeksi '+say(v)+(v>35?'.':', başlangıçta 35’in üstünde olmalı.'))};
+const FAM=[[/H[IY]+ALURON|KARBOKSIMETIL|H[IY]PROMELLOZ|HIDROKSIPROPIL ?METIL|POLIVIN[IY]L|KARBOMER|POVIDON|DEKSTRAN|PROPILEN GLIKOL|TREHALOZ/,/^S01XA/],[/S[IY]KLOSPORIN/,/^(S01XA18|L04AD01)/],[/EZETIMIB/,/^C10(AX09|BA)/],[/STATIN/,/^C10(AA|BA|BX)/],[/FENOFIBRAT|GEMFIBROZIL/,/^C10AB/],[/SARTAN/,/^C09[CD]/],[/KSABAN|DABIGATRAN/,/^B01A[EFX]/],[/KLOPIDOGREL/,/^B01AC(04|30)/],[/GLIPTIN|GLIFLOZIN/,/^A10B/],[/TERIFLUNOMID|FUMARAT$|GLATIRAMER|INTERFERON BETA|BETA INTERFERON/,/^(L04A|L03A)/],[/TAMSULOSIN|ALFUZOSIN|SILODOSIN/,/^G04CA/],[/PREGABALIN/,/^N0[23]/],[/DONEPEZIL/,/^N06D/],[/IVABRADIN/,/^C0[17]/],[/FORMOTEROL|SALMETEROL|VILANTEROL|INDAKATEROL|OLODATEROL|TIOTROPIUM|GLIKOPIRONYUM|UMEKLIDINYUM/,/^R03[AB]/],[/LUKAST/,/^R03D/],[/DRON/,/^M05B/],[/SITALOPRAM|SERTRALIN|FLUOKSETIN|PAROKSETIN|FLUVOKSAMIN/,/^N06AB/]];
+const inRx=x=>D.some(d=>{if(etkOf(d,x.ad)||parca(d,x.ad))return true;const c=atcOf(d);if(!c)return !!d.sut?.rap;if(ETK[c])return false;const f=x.rule&&FAM.find(q=>q[0].test(x.ad));return f?f[1].test(c):!!d.sut?.rap});
+function showRep(P){lastP=P;let R=null;try{R=repParse(P)}catch{}const box=$('rep');box.hidden=false;if(!R||!R.et.length){repV=0;box.innerHTML='<p class="info">Rapor ekranı açık ama etkin madde tablosu okunamadı. Ayarlar’daki “Ekranı tanı” ile rapor sayfasını okutup sonucu gönderin.</p>';return tell()}
+ const same=repSame(R),XA=repCheck(R),yok=same==='ayni'?D.filter(d=>d.sut?.rap&&!XA.some(x=>etkOf(d,x.ad)||parca(d,x.ad))):[],bos0=XA.filter(x=>!D.some(d=>etkOf(d,x.ad)||parca(d,x.ad))),sor=yok.filter(d=>!S.esl[eslK(d)]&&(!ETK[atcOf(d)]||bos0.some(x=>(ETK[atcOf(d)]||'').split('+').some(p=>icer(x.ad,p))))),bos=XA.filter(x=>!D.some(d=>etkOf(d,x.ad)||parca(d,x.ad))),kul=same==='ayni'?D.filter(d=>S.esl[eslK(d)]&&XA.some(x=>x.ad===S.esl[eslK(d)])):[],X=same==='ayni'||same==='belirsiz'?XA.filter(inRx):XA,dis=XA.filter(x=>!X.includes(x)),c=k=>X.filter(x=>x.v===k).length,na=c('na');if(same==='ayni'&&curTc)repSave(R,XA,curTc);
+ if(same==='ayni'){const p=$('pat').value.trim(),i=P.c.findIndex(s=>/^ADI ?\/? ?SOYADI/.test(norm(s))),t=i<0?'':P.c.slice(i,i+4).map((s,j)=>(j?s:s.split(':')[1]||'').replace(/^[\s:]+/,'').trim()).find(s=>s)||'';if(p&&!p.includes(' ')&&norm(t).startsWith(norm(p)+' ')&&/^[\p{L} .'-]+$/u.test(t))$('pat').value=t}
+ const V=!X.length?['','REÇETEDEKİ İLAÇ BU RAPORDA YOK','Bu rapordaki ilaçlar ekrandaki reçetede yazılı değil. Reçetedeki ilacın raporunu açın.']:c('err')?['bad','RAPORDA HATA VAR','Aşağıdaki çelişkiyi raporu yazan hekimle netleştirin.']:c('bad')?['bad','RAPOR UYGUN DEĞİL',c('bad')+' ilaçta eksik veya hatalı şart var.']:c('unk')?['unk','KARAR VERİLEMEDİ','Aşağıda “Bakın” yazan yerleri kendiniz kontrol edin.']:c('ok')?['ok','RAPOR UYGUN','Kuralı olan ilaçlarda şartların hepsi sağlanıyor.']:['unk','KONTROL EDİLMEDİ','Bu ilacın SUT kuralı programda yok. Süresi geçerli, diğer şartlara siz bakın.'];
+ const K={ok:'Tamam',bad:'Eksik',err:'Hata',unk:'Bakın',inf:'Bilgi'},O={err:0,bad:1,unk:2,ok:3,na:4};repV=same==='baska'?0:V[0]==='ok'?1:V[0]==='bad'?2:V[0]==='unk'?3:0;
+ const kim=same==='ayni'?(curTc?'Sonuç hatırlanacak, bu hastanın sonraki reçetelerinde raporu açmanız gerekmez.':'Ekrandaki hastanın raporu.'):same==='baska'?'Bu rapor, etiket ekranındaki hastaya ait değil.':'';
+ box.innerHTML=`<div class="vd ${V[0]}"><span><b>${V[1]}</b>${V[2]}${na&&X.length>na?' <u>Kontrol edilmeyen:</u> '+esc(X.filter(x=>x.v==='na').map(x=>norm(x.ad).toLowerCase()).join(', '))+'.':''}</span><button id="repX">Kapat</button></div>${same==='belirsiz'?`<div class="em" id="repQ"><span>Bu rapor ${esc($('pat').value||'ekrandaki hasta')} için mi? Rapor ekranında adı bulunamadı.</span><span class="row"><button id="repY">Evet, sonucu hatırla</button><button id="repN">Hayır</button></span></div>`:''}${X.sort((a,b)=>O[a.v]-O[b.v]).map(x=>`<div class="em"><h3>${esc(x.ad)}${x.doz?' <span class="info">'+esc(x.doz.toLowerCase())+'</span>':''}</h3>${x.L.map(([k,t])=>`<div class="k-${k==='err'?'bad':k}"><b>${K[k]}</b><span>${esc(t)}</span></div>`).join('')}${x.rule?`<span class="info" style="padding:0">SUT ${x.rule}, ${BAK} tarihinde bakıldı.</span>`:''}</div>`).join('')}${bos.length?sor.map(d=>`<div class="em"><h3>${esc(shown(d.name,d.form))} raporda hangisi?</h3><span class="info" style="padding:0">Program eşleştiremedi. Raporda varsa bir kez seçin, dozu karşılaştırsın ve hatırlasın.</span><span class="row">${bos.map(x=>`<button data-es="${esc(eslK(d))}" data-ad="${esc(x.ad)}">${esc(x.ad.toLowerCase())}</button>`).join('')}</span></div>`).join(''):''}${kul.map(d=>`<p class="info">Siz eşleştirdiniz: ${esc(shown(d.name,d.form))} = ${esc(S.esl[eslK(d)].toLowerCase())}. <button class="txt" data-es="${esc(eslK(d))}" data-ad="">Kaldır</button></p>`).join('')}${(z=>z.length?`<p class="info"><b>Bu raporda bulunamadı:</b> ${esc(z.map(d=>shown(d.name,d.form)).join(', '))}. Başka raporda olabilir, o raporu da açın.</p>`:'')(yok.filter(d=>!bos.length||!sor.includes(d)))}${dis.length?`<p class="info">Reçetede olmadığı için sonuca katılmadı: ${esc(dis.map(x=>norm(x.ad).toLowerCase()).join(', '))}.</p>`:''}<p class="info">${kim} Program yalnızca burada yazan şartlara bakar, son karar eczacınındır.</p>`;
+ box.querySelectorAll('[data-es]').forEach(b=>b.onclick=()=>{if(b.dataset.ad)S.esl[b.dataset.es]=b.dataset.ad;else delete S.esl[b.dataset.es];save();showRep(P)});
+ $('repX').onclick=()=>{box.hidden=true;repV=0;lastP=null;tell()};if($('repQ')){const tc=curTc;$('repN').onclick=()=>$('repQ').remove();$('repY').onclick=()=>{$('repQ').remove();if(!tc)return toast('Hastanın T.C. bilgisi okunamadığı için hatırlanamadı.');repSave(R,XA,tc);cards();toast('Rapor sonucu bu hasta için hatırlanacak.')}}
+ if(D.length)cards();tell()}
+function sutHtml(d){if(!d.sut)return'';const s=sutOf(d),nt=noteHtml(noteOf(d));if(!s)return nt?`<div class="sut"><h3>SUT hatırlatması</h3>${nt}<p class="info">Bu, sizin yazdığınız nottur. Program ayrıca kontrol yapmadı.</p></div>`:'<p class="info">SUT: bu ilaç için kural tanımlı değil, kontrol edilmedi.</p>';
+ const T={ok:'Tamam',bad:'Dikkat',see:'Bakın',ask:'Bilgi'};return `<div class="sut"><h3>SUT hatırlatması</h3>${s.L.map(([k,t])=>`<div class="s-${k}"><b>${T[k]}</b><span>${esc(t)}</span></div>`).join('')}${nt}${s.see||d.sut.seen?`<button data-a="sut">${d.sut.seen?'İşareti kaldır':'Bunlara baktım, uygun'}</button>`:''}<p class="info">${s.r?'SUT '+s.r.madde+', '+BAK+' tarihinde bakıldı. ':''}Etikete basılmaz, karar eczacınındır.</p></div>`}
+function cards(){sel=Math.max(0,Math.min(sel,D.length-1));const i=sel,d=D[i];$('cards').innerHTML=!d?'<p class="info" style="padding-top:8px">Bir etiket seçildiğinde dozu ve açıklaması burada düzenlenir.</p>':`<div class="card" data-i="${i}"><div class="head"><h2>${D.length>1?(i+1)+' / '+D.length+'. ilaç':'İlaç tarifi'}</h2><button class="main" data-a="save">Tarifi kaydet</button></div>
+${d.msg?`<p class="warn">${esc(d.msg)}</p>`:''}${d.name.trim()&&!d.what.trim()?'<p class="warn">Bu ilacın ne ilacı olduğu bulunamadı. Bir kez yazıp kaydedin, sonra hatırlanır.</p>':''}${d.auto?'<p class="info">Açıklama, bilgi yazısı ve aç/tok hazır öneridir. Kontrol edip kaydedin.</p>':''}
+<label>İlaç adı<input id="n${i}" data-f="name" list="dl" autocomplete="off" value="${esc(d.name)}"></label>
+<div class="row"><label>Şekli<select id="f${i}" data-f="form">${opt(Object.keys(FORM),d.form)}</select></label><label>Birim<select id="u${i}" data-f="unit">${d.unit?'':'<option value="" selected>Seçin</option>'}${opt(UNITS,d.unit)}</select></label></div>
+<label>Ne ilacı (2-3 kelime)<input id="w${i}" data-f="what" list="wl" autocomplete="off" value="${esc(d.what)}"></label>
+${sutHtml(d)}<div><h3>Nasıl kullanılacak</h3><div class="seg">${[['times','Öğünlere göre'],['daily','Günde'],['week',d.how==='week'&&d.per?d.per[0]+d.per.slice(1).toLocaleLowerCase('tr'):'Haftada'],['every','Saat arayla'],['need','Gerekince']].map(([k,x])=>`<button data-a="how" data-v="${k}" aria-pressed="${d.how===k}" class="${d.how===k?'on':''}">${x}</button>`).join('')}</div>
+${d.how==='times'?`<div class="times">${T.map((x,k)=>`<div><button data-a="time" data-v="${k}" aria-pressed="${!!d.on[k]}" class="${d.on[k]?'on':''}">${ic('t'+k)}${x}</button>${d.on[k]?`<input id="t${i}_${k}" data-t="${k}" inputmode="decimal" aria-label="${x} dozu" placeholder="doz" value="${esc(d.t[k])}">`:''}</div>`).join('')}</div>`
+:`<div class="row" style="margin-top:10px">${d.how==='daily'||d.how==='week'?`<label>${d.how==='week'?(d.per?d.per[0]+d.per.slice(1).toLocaleLowerCase('tr'):'Haftada'):'Günde'} kaç kez<input id="k${i}" data-f="n" inputmode="numeric" value="${esc(d.n)}"></label>`:d.how==='every'?`<label>Kaç saatte bir<input id="e${i}" data-f="every" inputmode="numeric" value="${esc(d.every)}"></label>`:`<label>Günde en fazla (kez)<input id="x${i}" data-f="max" inputmode="numeric" value="${esc(d.max)}"></label>`}<label>Her seferinde (${esc(d.unit||'birim')})<input id="a${i}" data-f="amt" inputmode="decimal" value="${esc(d.amt)}"></label></div>`}</div>
+<label>Bilgi yazısı<textarea id="b${i}" data-f="info" rows="3" maxlength="180">${esc(d.info)}</textarea></label>
+${!ORAL.includes(d.form)?'':`<div><h3>Aç mı, tok mu</h3><div class="seg">${[1,2,3,4].map(k=>`<button data-a="meal" data-v="${k}" aria-pressed="${d.meal===k}" class="${d.meal===k?'on':''}">${MEAL[k]}</button>`).join('')}</div></div>`}
+<div class="row"><label>Kaç gün<input id="g${i}" data-f="days" inputmode="numeric" value="${esc(d.days)}"></label><label>Kaç etiket<input id="c${i}" data-f="copies" inputmode="numeric" value="${esc(d.copies)}"></label></div>
+<div><h3>Uyarılar</h3><div class="seg warns" style="justify-content:flex-start">${W.map((x,k)=>`<button style="flex:0 1 auto" data-a="warn" data-v="${k}" aria-pressed="${d.w.includes(k)}" class="${d.w.includes(k)?'on':''}">${x}</button>`).join('')}</div></div>
+<label>Ek not<input id="o${i}" data-f="note" value="${esc(d.note)}"></label></div>`;
+$('dl').innerHTML=S.lib.map(x=>`<option value="${esc(x.name)}">`).join('');out()}
+let over=[];
+const swt=(id,on)=>{$(id).textContent=on?'Açık':'Kapalı';$(id).classList.toggle('on',!!on);$(id).setAttribute('aria-pressed',!!on)};
+let sent='',printed=false;const tell=()=>{const n=(printed?0:D.length)+','+D.filter(d=>sutOf(d)?.bad).length+','+(repV||rxRep());if(N&&n!==sent){sent=n;post('/count',n).catch(()=>{sent=''})}};
+function out(){tell();const pat=$('pat').value.trim(),date=new Date().toLocaleDateString('tr-TR'),lab=S.mode==='label';over=[];
+ document.querySelectorAll('[data-m]').forEach(b=>b.classList.toggle('on',b.dataset.m===S.mode));$('bRot').disabled=!lab;swt('bBig',S.big);swt('bInf',S.info);
+ $('pg').textContent=lab?`@page{size:${S.w}mm ${S.h}mm;margin:0}.lab{width:${S.w}mm;height:${S.h-.3}mm}${kay()}`:'@page{size:A5 portrait;margin:8mm}';
+ $('empty').hidden=!!D.length;$('view').hidden=!D.length;$('foot').hidden=!D.length;
+ const L1=d=>`<div class="lab"><div class="t"><b>${esc(S.name)}</b><span>${date}</span></div>${pat||S.tel?`<div class="t p1"><b>${esc(pat)}</b><span>${esc(S.tel)}</span></div>`:''}<div class="d">${esc(shown(d.name,d.form))||'İlaç adı'}</div><div class="k">${esc(d.what.trim())}</div><div class="u">${esc(usage(d))}</div><div>${esc(extra(d))}</div><div class="i">${esc(infoT(d))}</div><div class="w">${warns(d).map(esc).join('. ')}</div><div class="m">${esc(mealT(d))}</div></div>`;
+ if(lab){$('out').innerHTML=D.map(L1).join('');const E=[...$('out').children],fs=E.map((el,i)=>{let p=S.big?20:13;do el.style.fontSize=p+'pt';while((el.scrollHeight>el.clientHeight||el.scrollWidth>el.clientWidth)&&(p-=.5)>=7);if(p<7){over.push([i,(D[i].name.trim()||(i+1)+'. ilaç')+': yazı etikete sığmıyor. Uyarıları azaltın veya etiketi büyütün.'])}return Math.max(p,7)});
+  $('view').innerHTML=D.map((d,i)=>{const bad=check(d,i).length||over.some(o=>o[0]===i),st=bad?['bad','Eksik var']:sure(d)?['good','Kayıtlı tarif']:['see','Kontrol edin'];return `<div class="tile ${i===sel?'cur':''} ${st[0]}" data-s="${i}" tabindex="0" role="button" aria-label="${esc(d.name)||'Boş etiket'}">${L1(d).replace('class="lab"','class="lab" style="font-size:'+fs[i]+'pt"')}<div class="bar"><b>${st[1]}${+d.copies>1?' · '+esc(d.copies)+' adet':''}</b>${(q=>q&&(q.bad||q.see)?`<span class="tag${q.bad?' b':''}">SUT</span>`:'')(sutOf(d))}<button class="txt" data-x="${i}" aria-label="Etiketi sil">${ic('i-del')}</button></div></div>`}).join('');
+  $('view').querySelectorAll('.lab').forEach((l,i)=>{let p=fs[i];while(l.scrollHeight>l.clientHeight+1&&(p-=.25)>=6)l.style.fontSize=p+'pt'});
+  E.forEach((el,i)=>{for(let k=1;k<Math.min(20,+D[i].copies||1);k++)el.after(el.cloneNode(true))})}
+ else{const H=`<div class="sheet${S.big?' big':''}"><div class="h"><b>${esc(S.name)}</b><div>${[S.adr,S.tel].filter(Boolean).map(esc).join(' · ')}</div></div><div class="p"><span>${pat?'Hasta: <b>'+esc(pat)+'</b>':''}</span><span>${date}</span></div>${D.map((d,i)=>`<div class="it" data-s="${i}"><h3>${esc(shown(d.name,d.form))||'İlaç adı'}</h3>${d.what.trim()?`<div class="k">${esc(d.what.trim())}</div>`:''}${d.how==='times'?`<div class="g">${T.map((x,k)=>`<div><small>${x}</small><b>${d.on[k]?esc((fmt(d.t[k])||'?')+' '+(/^(tablet|kapsül)$/.test(d.unit)?'tane':d.unit||'(birim?)')):'–'}</b></div>`).join('')}</div>`:`<div><b>${esc(usage(d))}</b></div>`}<div><b>${esc([mealT(d),extra(d)].filter(Boolean).join(' · '))}</b></div>${d.how==='times'&&!ORAL.includes(d.form)?`<div>${esc(usage(d))}</div>`:''}<div>${esc(infoT(d))}</div>${warns(d).length?'<ul>'+warns(d).map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':''}</div>`).join('')}<div class="f">Sorularınız için eczacınıza danışın.</div></div>`;$('out').innerHTML=$('view').innerHTML=H;$('view').querySelectorAll('.it')[sel]?.classList.add('cur')}
+ const e=D.flatMap((d,i)=>check(d,i).map(m=>[i,m])).concat(over),n=lab?D.reduce((a,d)=>a+Math.min(20,+d.copies||1),0):1;
+ $('errs').innerHTML=e.length?`<button data-s="${e[0][0]}">${esc(e[0][1])}${e.length>1?' ('+(e.length-1)+' eksik daha)':''}</button>`:D.some(d=>!sure(d))?'Yazdırmadan önce reçeteyle karşılaştırın.':'Hepsi kayıtlı tarifinizle aynı.';
+ $('bPrint').lastElementChild.textContent=lab?n+' etiket yazdır':'A5 yazdır'}
+const errors=()=>[...D.flatMap(check),...over.map(o=>o[1])];
+function lib(){const f=norm($('lq').value),a=S.lib.map((d,i)=>[d,i]).filter(([d])=>norm(d.name+' '+(d.what||'')).includes(f));$('lib').innerHTML=a.length?a.map(([d,i])=>`<div><span><b>${esc(d.name)}</b><br><span class="info">${esc(d.what||'')}</span></span><span>${esc(usage({...blank(),...d}))}<br><span class="info">${esc(SAY[d.meal]||'')}</span></span><span class="row"><button data-o="${i}">Etikete ekle</button><button class="txt" data-r="${i}" aria-label="${esc(d.name)} tarifini sil">${ic('i-del')}</button></span></div>`).join(''):`<p class="info">${S.lib.length?'Bu adla kayıt yok.':'Henüz kayıt yok. Bir etiketi doldurup “Tarifi kaydet”e basın, sonra adını veya barkodunu okutunca tarif kendiliğinden gelir.'}</p>`}
+const key=s=>s.trim().toLocaleLowerCase('tr');
+$('cards').addEventListener('input',e=>{const c=e.target.closest('.card');if(!c)return;const i=+c.dataset.i,d=D[i],f=e.target.dataset.f;if(f!=='copies')d.dirty=true;
+ if(e.target.dataset.t)d.t[e.target.dataset.t]=e.target.value;
+ else if(f){d[f]=e.target.value;if(f==='what'||f==='info')d.auto=false;if(f==='form'){d.unit=FORM[d.form];d.t=['','','',''];d.on=[0,0,0,0];d.amt='';if(!ORAL.includes(d.form))d.meal=0;d.info='';hint(d);return cards()}if(f==='unit'){return cards()}}
+ out()});
+$('cards').addEventListener('change',e=>{if(e.target.dataset.f!=='name')return;const i=+e.target.closest('.card').dataset.i,x=S.lib.find(l=>key(l.name)===key(D[i].name));
+ if(x){D[i]={...fromLib(x),loaded:true};cards()}
+ else if(D[i].loaded&&!D[i].ok){D[i]={...blank(),name:D[i].name};hint(D[i]);cards();toast('İlaç adı değişti, önceki tarif temizlendi.')}
+ else{if(LB.has(D[i].bar))D[i].bar='';if(!D[i].unit)[D[i].form,D[i].unit]=formOf(D[i].name);hint(D[i]);cards()}});
+$('cards').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const i=+b.closest('.card').dataset.i,d=D[i],v=b.dataset.v;let foc;if(!/^(save|sut)$/.test(b.dataset.a))d.dirty=true;
+ switch(b.dataset.a){case'how':d.how=v;if(v!=='week')d.per='';break;
+ case'time':d.on[v]=d.on[v]?0:1;if(d.on[v]){d.t[v]=d.t.find((x,k)=>x&&d.on[k]&&k!=v)||(ONE.includes(d.unit)?'1':'');if(!d.t[v])foc='t'+i+'_'+v}else d.t[v]='';break;
+ case'sut':d.sut.seen=!d.sut.seen;break;
+ case'warn':d.w=d.w.includes(+v)?d.w.filter(x=>x!=v):[...d.w,+v];break;
+ case'meal':d.meal=d.meal===+v?0:+v;d.auto=false;break;
+ case'save':{const er=check(d,i);if(er.length)return toast(er[0]);const x=structuredClone(d);delete x.loaded;delete x.ok;delete x.dirty;delete x.copies;delete x.sut;delete x.tc;delete x.auto;delete x.msg;x.v21=1;x.v25=1;S.lib=S.lib.filter(l=>key(l.name)!==key(d.name)&&!(d.bar&&l.bar===d.bar)).concat(x).sort((a,b)=>a.name.localeCompare(b.name,'tr'));d.auto=false;d.ok=true;d.dirty=false;d.msg='';{const k=D.findIndex(y=>!sure(y));if(k>=0)sel=k}if(save())toast(d.name.trim()+' tarifi kaydedildi.');lib()}}
+ cards();if(foc)$(foc).focus()});
+$('bAdd').onclick=()=>{imported=false;D.push(blank());sel=D.length-1;cards();$('n'+(D.length-1)).focus()};
+$('bNew').onclick=()=>{if(D.length||$('pat').value)keep('Yeni hasta için ekran temizlendi.',()=>{D=[];$('pat').value=''});$('q').focus()};
+$('pat').oninput=out;
+function view(v){for(const x of ['vT','vL','vD','vS'])$(x).hidden=x!==v;document.querySelectorAll('nav [data-view]').forEach(b=>{b.classList.toggle('on',b.dataset.view===v);b.setAttribute('aria-pressed',b.dataset.view===v)});if(v==='vL')lib();if(v==='vD')dat();if(v==='vT'){out();$('q').focus()}}
+document.querySelectorAll('nav [data-view]').forEach(b=>b.onclick=()=>view(b.dataset.view));$('live').onclick=()=>view('vS');$('lq').oninput=()=>lib();$('dq').oninput=()=>dat();
+$('dF').onclick=e=>{const b=e.target.closest('[data-f]');if(b){dF=b.dataset.f;dat()}};
+$('bRec').onclick=()=>{S.rec=!S.rec;save();dat()};
+$('dL').addEventListener('change',e=>{const k=e.target.dataset.n;if(!k)return;const t=e.target.value.trim();if(t)S.notes[k]={t,d:new Date().toLocaleDateString('tr-TR')};else delete S.notes[k];save();toast('Not kaydedildi.')});
+const copy=(t,m)=>navigator.clipboard.writeText(t).then(()=>toast(m),()=>toast('Kopyalanamadı.'));
+$('dL').onclick=e=>{const c=e.target.closest('[data-c]');if(c)copy(c.dataset.c,'Barkod kopyalandı. TEBRP’de aramaya yapıştırın.')};
+$('bTop').onclick=()=>{const R=rows();if(!R.length)return toast('Henüz veri yok.');copy(R.slice(0,60).map(r=>[r.n+' kez',r.name,r.a,Object.entries(r.v).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([t,c])=>c+'x '+t).join(' / '),r.note?'not: '+r.note.t:''].filter(Boolean).join(' | ')).join('\n'),'En sık 60 ilaç kopyalandı. İçinde hasta bilgisi yok.')};
+$('bClr').onclick=()=>{const k=S.kay,o=S.hs;S.kay={};S.hs=[];save();dat();toast('Veriler silindi. Notlarınız duruyor.',()=>{S.kay=k;S.hs=o;save();dat()})};
+const go=i=>{sel=i;cards()};
+$('desk').onclick=e=>{const x=e.target.closest('[data-x]'),s=e.target.closest('[data-s]');if(x){const i=+x.dataset.x;keep((D[i].name||'Boş etiket')+' silindi.',()=>D.splice(i,1))}else if(s)go(+s.dataset.s)};
+$('desk').onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.tile')){e.preventDefault();const i=+e.target.dataset.s;go(i);$('view').children[i]?.focus()}};
+$('errs').onclick=e=>{const s=e.target.closest('[data-s]');if(s)go(+s.dataset.s)};
+document.addEventListener('keydown',e=>{if(e.ctrlKey&&e.key.toLowerCase()==='p'){e.preventDefault();$('bPrint').click()}});
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{S.mode=b.dataset.m;save();out()});
+$('bRot').onclick=()=>{[S.w,S.h]=[S.h,S.w];if(S.w<30){[S.w,S.h]=[S.h,S.w];return}save();fields();out()};
+$('bInf').onclick=()=>{S.info=!S.info;save();out()};
+$('bBig').onclick=()=>{S.big=!S.big;save();out()};
+const fields=()=>{for(const [id,k] of [['sName','name'],['sTel','tel'],['sAdr','adr'],['sW','w'],['sH','h'],['sX','dx'],['sY','dy']]){$(id).value=S[k];$(id).oninput=e=>{let v=e.target.value;if(k==='dx'||k==='dy'){v=parseFloat(v);if(!(v>=-10&&v<=10))return}if(k==='w'||k==='h'){v=+v;if(!(v>=(k==='w'?30:20)&&v<=150))return}S[k]=v;save();out()}}};
+$('lib').onclick=e=>{const r=e.target.closest('[data-r]'),o=e.target.closest('[data-o]');if(r){const x=S.lib.splice(+r.dataset.r,1)[0];save();lib();toast(x.name+' kaydı silindi.',()=>{S.lib.push(x);S.lib.sort((a,b)=>a.name.localeCompare(b.name,'tr'));save();lib()})}else if(o){const x=S.lib[+o.dataset.o];view('vT');pick({n:x.name,b:x.bar||''})}};
+$('bPrint').onclick=()=>{if(!D.length)return toast('Yazdırılacak etiket yok.');out();const e=errors();if(e.length)return toast(e[0]);if(window.top!==window)return toast('Yazdırmak için dosyayı indirip bilgisayarınızda Chrome veya Edge ile açın.');window.print();printed=true;tell()};
+$('bCopy').onclick=async()=>{const e=D.flatMap(check);if(e.length)return toast(e[0]);const p=$('pat').value.trim();
+ const s=[S.name,p,...D.map(d=>['',d.name.trim(),d.what.trim(),usage(d),extra(d),mealT(d),infoT(d),...warns(d).map(x=>'- '+x)].filter((x,i)=>x||!i).join('\n'))].filter(Boolean).join('\n');
+ try{await navigator.clipboard.writeText(s);toast('Tarif metni kopyalandı.')}catch{toast('Bu pencerede kopyalama izni yok.')}};
+$('bExp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:'application/json'}));a.download='ilac-tarif-yedek.json';a.click()};
+$('bImp').onclick=()=>$('fImp').click();
+$('fImp').onchange=async e=>{try{const x=JSON.parse(await e.target.files[0].text());if(!Array.isArray(x.lib)||x.lib.some(d=>typeof d.name!=='string'||!Array.isArray(d.t)||!Array.isArray(d.on)||!Array.isArray(d.w)))throw 0;S={...S,...x,lib:x.lib.map(d=>({...blank(),...d}))};save();for(const k of ['kay','notes','rap','esl'])if(typeof S[k]!=='object'||!S[k])S[k]={};if(!Array.isArray(S.hs))S.hs=[];fields();lib();cards();toast(S.lib.length+' kayıtlı tarif yüklendi.')}catch{toast('Bu dosya geçerli bir yedek değil.')}e.target.value=''};
+
+/* ATC grubundan kısa açıklama. Hassas veya çok amaçlı gruplar bilerek boş bırakılır. */
+const ATC={A02A:'Mide yanması ilacı',A02B:'Mide koruyucu',A03:'Karın krampı ilacı',A03FA:'Bulantı ilacı',A04:'Bulantı ilacı',A06:'Kabızlık ilacı',A07D:'İshal ilacı',A10A:'İnsülin, şeker ilacı',A10B:'Şeker ilacı',A11:'Vitamin',A11CC:'D vitamini',A12A:'Kalsiyum desteği',A12CC:'Magnezyum desteği',B01A:'Kan sulandırıcı',B03A:'Demir ilacı',B03BA:'B12 vitamini',B03BB:'Folik asit',C01:'Kalp ilacı',C02:'Tansiyon ilacı',C03:'İdrar söktürücü',C07:'Tansiyon ve kalp ilacı',C08:'Tansiyon ilacı',C09:'Tansiyon ilacı',C10:'Kolesterol ilacı',D01:'Mantar ilacı',D02:'Cilt nemlendirici',D06A:'Antibiyotikli krem',D07:'Kortizonlu krem',D10:'Sivilce ilacı',H02:'Kortizon',H03:'Tiroid ilacı',J01:'Antibiyotik',J02:'Mantar ilacı',J05AH:'Grip ilacı',M01A:'Ağrı kesici',M02:'Kas ve eklem ağrısı ilacı',M03:'Kas gevşetici',M04:'Gut ilacı',M05B:'Kemik erimesi ilacı',N02A:'Güçlü ağrı kesici',N02B:'Ağrı kesici, ateş düşürücü',N02BF:'Sinir ağrısı ilacı',N02C:'Migren ilacı',P02:'Parazit ilacı',R01:'Burun ilacı',R03:'Astım, nefes ilacı',R03A:'Nefes açıcı',R05C:'Balgam söktürücü',R05D:'Öksürük ilacı',R05X:'Soğuk algınlığı ilacı',R06:'Alerji ilacı',S01:'Göz ilacı',S01E:'Göz tansiyonu ilacı',S01G:'Göz alerjisi ilacı',S02:'Kulak ilacı'};
+let L=[],LB=new Map(),MB=new Map();
+/* ATC grubu | ne ilacı | bilgi. Mahrem gruplarda (psikiyatri, onkoloji, HIV gibi) etikette hastalık adı geçmez. */
+const METIN=`A01|Ağız içi ilacı|Ağız içindeki şikâyetleri giderir. Kullandıktan sonra yarım saat yiyip içmeyin.
+A01AA|Diş koruyucu|Dişleri çürüğe karşı korur. Yutmayın.
+A02X|Mide ilacı|Mide şikâyetlerini hafifletir.
+A05|Safra ilacı|Safra akışını düzenler. Düzenli kullanın.
+A05B|Karaciğer desteği|Karaciğeri destekler. Düzenli kullanın.
+A07A|Bağırsak enfeksiyonu ilacı|Bağırsaktaki enfeksiyona karşı etkilidir. Süresi dolmadan bırakmayın.
+A07B|İshal, gaz ilacı|Bağırsaktaki zararlı maddeleri tutar. Diğer ilaçlarla arasında 2 saat bırakın.
+A07C|Sıvı ve tuz desteği|İshalde kaybedilen suyu ve tuzu yerine koyar. Az az, sık sık için.
+A07E|Bağırsak iltihabı ilacı|Bağırsaktaki iltihabı azaltır. Doktora sormadan bırakmayın.
+A07F|Probiyotik|Bağırsak florasını destekler. Antibiyotikle arasında 2 saat bırakın.
+A07X|İshal ilacı|İshali azaltır. Bol sıvı alın.
+A08|Kilo kontrol ilacı|Beslenme düzeniyle birlikte kullanılır. Önerilen dozu aşmayın.
+A09|Sindirim enzimi|Sindirime yardımcı olur. Yemekle birlikte alın.
+A10BB|Şeker ilacı|Kan şekerini düşürür. Öğün atlamayın, titreme ve terleme olursa şekerli bir şey yiyin.
+A10BF|Şeker ilacı|Kan şekerinin yemekten sonra yükselmesini azaltır. Yemeğin ilk lokmasıyla alın.
+A10BJ|Şeker ilacı|Kan şekerini düzenler. Bulantı yapabilir, az az yiyin.
+A10BK|Şeker ilacı|Fazla şekeri idrarla attırır. Bol su için.
+A10X|Şeker hastalığı ilacı|Doktorun önerdiği şekilde düzenli kullanın.
+A11HA|Vitamin|Vitamin desteğidir. Önerilen miktarı aşmayın.
+A12B|Potasyum desteği|Potasyum eksikliğini giderir. Yemekle ve bol suyla alın.
+A12C|Mineral desteği|Mineral desteğidir. Önerilen miktarı aşmayın.
+A12CB|Çinko desteği|Çinko eksikliğini giderir. Mideye dokunursa yemekle alın.
+A13|Kuvvet şurubu|Destek amaçlı kullanılır. Önerilen miktarı aşmayın.
+A14|Hormon ilacı|Doktorun önerdiği dozu ve süreyi aşmayın.
+A15|İştah açıcı|İştahı artırır. Uyku yapabilir.
+A16|Metabolizma ilacı|Doktorun önerdiği şekilde düzenli kullanın.
+B01AC|Kan sulandırıcı|Kan pulcuklarının kümelenmesini önler. Doktora sormadan kesmeyin, kanama olursa başvurun.
+B01AB|Kan sulandırıcı iğne|Kanın pıhtılaşmasını önler. Her gün aynı saatte, yerini değiştirerek uygulayın.
+B02|Kanama ilacı|Kanamayı azaltır. Bacakta şişlik veya nefes darlığı olursa hemen başvurun.
+B02BA|K vitamini|Kanın pıhtılaşmasına yardımcı olur. Önerilen dozu aşmayın.
+B02BX|Kan pulcuğu artırıcı|Kan pulcuklarını artırır. Kan tahlillerinizi aksatmayın.
+B03X|Kansızlık ilacı|Kan yapımını artırır. Tansiyonunuzu ve kan tahlillerinizi takip ettirin.
+B05|Serum, solüsyon|Sağlık çalışanının önerdiği şekilde kullanılır.
+B05C|Yıkama solüsyonu|Yıkama içindir, içilmez.
+B06|Kan ve ödem ilacı|Doktorun önerdiği şekilde kullanın.
+C01AA|Kalp ilacı|Kalbi güçlendirir, ritmi düzenler. Bulantı veya görme bozukluğu olursa hemen başvurun.
+C01B|Kalp ritim ilacı|Kalp ritmini düzenler. Doktora sormadan bırakmayın.
+C01DA|Göğüs ağrısı ilacı|Kalp damarlarını genişletir. Baş dönmesi yapabilir, yavaş ayağa kalkın. Sertleşme ilaçlarıyla birlikte almayın.
+C02CA|Tansiyon ve prostat ilacı|Damarları gevşetir. Baş dönmesi yapabilir, yavaş ayağa kalkın.
+C02K|Damar tansiyonu ilacı|Damar basıncını düşürür. Doktora sormadan bırakmayın.
+C03D|İdrar söktürücü|Fazla suyu attırır, potasyumu tutar. Doktora sormadan potasyum veya tuz yerine geçen ürün kullanmayın.
+C04|Dolaşım ilacı|Kan dolaşımını artırır. Baş dönmesi yapabilir.
+C05A|Basur ilacı|Makat bölgesindeki ağrı ve kaşıntıyı azaltır. Önerilenden uzun kullanmayın.
+C05B|Varis ve morluk ilacı|Şişlik ve morluğu azaltır. Açık yaraya sürmeyin.
+C05C|Damar güçlendirici|Toplardamarları güçlendirir, bacaktaki ağrı ve şişliği azaltır.
+C05X|Damar ilacı|Doktorun önerdiği şekilde kullanın.
+C10AB|Kolesterol, yağ ilacı|Kandaki yağları düşürür. Nedensiz kas ağrısı olursa doktora başvurun.
+D01B|Mantar ilacı|Mantar enfeksiyonunu tedavi eder. Yemekle alın, süresi dolmadan bırakmayın.
+D03|Yara iyileştirici|Yaranın iyileşmesine yardımcı olur. Önce bölgeyi temizleyin.
+D04|Kaşıntı giderici|Kaşıntıyı azaltır. Geniş alana ve açık yaraya sürmeyin.
+D05|Sedef ilacı|Ciltteki kabuklanma ve kızarıklığı azaltır. Yüze sürmeyin, sonra ellerinizi yıkayın.
+D05B|Sedef ilacı|Cilt hastalığını tedavi eder. Gebelikte kullanılmaz, doktora sormadan bırakmayın.
+D06B|Cilt enfeksiyonu ilacı|Cilt enfeksiyonunu tedavi eder. Önce bölgeyi temizleyip kurulayın.
+D06BB|Uçuk ve siğil ilacı|Virüse bağlı cilt şikâyetlerini tedavi eder. Sonra ellerinizi yıkayın.
+D08|Antiseptik|Cildi mikroplardan arındırır. Haricen kullanılır, içilmez.
+D09|Yara örtüsü|Yarayı örter ve korur. Temiz yaraya uygulayın.
+D10BA|Sivilce ilacı|Sivilceyi tedavi eder. Yemekle alın, güneşten korunun. Gebelikte kesinlikle kullanılmaz.
+D11|Cilt ilacı|Cilt şikâyetlerini tedavi eder. Haricen kullanılır.
+D11AC|Tedavi edici şampuan|Saçlı deriyi tedavi eder. Birkaç dakika bekletip durulayın, göze kaçırmayın.
+D11AF|Siğil, nasır ilacı|Yalnızca siğil veya nasıra sürün, sağlam cilde değdirmeyin.
+D11AH|Egzama ilacı|Egzamayı azaltır. İlk günlerde yanma yapabilir, güneşten korunun.
+G01|Vajinal enfeksiyon ilacı|Vajinal enfeksiyonu tedavi eder. Süresi dolmadan bırakmayın.
+G02A|Rahim ilacı|Yalnızca doktorun önerdiği doz ve sürede kullanın.
+G02B|Doğum kontrol ürünü|Doktorun önerdiği şekilde kullanın.
+G02C|Kadın hastalıkları ilacı|Doktorun önerdiği şekilde kullanın.
+G02CB|Süt hormonu düşürücü|Süt hormonunu düşürür. Yemekle alın, baş dönmesi yapabilir.
+G03|Hormon ilacı|Hormon dengesini düzenler. Doktorun önerdiği günlerde, düzenli kullanın.
+G03A|Hormon ilacı|Her gün aynı saatte alın. Bacakta şişlik veya nefes darlığı olursa hemen başvurun.
+G03AD|Hormon ilacı|Mümkün olan en kısa sürede alın. 3 saat içinde kusarsanız eczanenize danışın.
+G03D|Hormon ilacı|Progesteron hormonunu destekler. Uyku ve baş dönmesi yapabilir.
+G04B|İdrar yolu ilacı|İdrar yolu şikâyetlerini hafifletir. Bol su için.
+G04BD|Mesane ilacı|Sık idrara çıkmayı ve sıkışmayı azaltır. Ağız kuruluğu yapabilir.
+G04BE|Damar genişletici|Nitrat içeren kalp ilaçlarıyla birlikte kesinlikle almayın. Önerilen dozu aşmayın.
+G04C|Prostat ilacı|Prostat büyümesinde idrar akışını rahatlatır.
+G04CA|Prostat ilacı|İdrar akışını rahatlatır. Baş dönmesi yapabilir, yavaş ayağa kalkın.
+G04CB|Prostat ilacı|Prostatı küçültür, etkisi aylar içinde görülür. Gebeler ezilmiş ilaca dokunmamalıdır.
+H01|Hormon ilacı|Hormon dengesini düzenler. Doktorun önerdiği şekilde kullanın.
+H01BA|İdrar azaltıcı hormon|İdrar miktarını azaltır. İlaçtan sonra fazla su içmeyin.
+H04|Kan şekeri yükseltici|Ağır şeker düşmesinde kullanılır. Yakınlarınıza nasıl uygulanacağını gösterin.
+H05|Kemik ve paratiroid ilacı|Kalsiyum dengesini düzenler. Kan tahlillerinizi aksatmayın.
+J01E|Antibiyotik|Bakterilere karşı etkilidir. Bol su için, döküntü olursa ilacı kesip hemen başvurun.
+J01A|Antibiyotik|Bakterilere karşı etkilidir. Süt ürünleriyle almayın, bol suyla için, güneşten korunun.
+J01M|Antibiyotik|Bakterilere karşı etkilidir. Süt ürünleriyle almayın. Tendon ağrısı olursa hemen başvurun.
+J01XD|Antibiyotik|Bakterilere karşı etkilidir. Tedavi boyunca ve bittikten sonra 3 gün alkol almayın.
+J01XE|İdrar yolu antibiyotiği|İdrar yolu enfeksiyonunu tedavi eder. Yemekle alın, idrar rengini koyulaştırabilir.
+J01XX01|İdrar yolu antibiyotiği|İdrar yolu enfeksiyonunu tedavi eder. Aç karnına, idrarınızı yaptıktan sonra için.
+J04|Mikobakteri ilacı|Her gün düzenli alın. Süresi dolmadan kesinlikle bırakmayın.
+J04AB|Özel antibiyotik|İdrarı ve teri turuncu yapabilir. Süresi dolmadan bırakmayın.
+J05|Virüs ilacı|Virüslere karşı etkilidir. Doktora sormadan bırakmayın.
+J05AB|Virüs ilacı|Virüslere karşı etkilidir. Bol su için, süresi dolmadan bırakmayın.
+J06|Bağışıklık proteini|Bağışıklığı destekler. Sağlık çalışanı uygular.
+J07|Aşı|Hastalıktan korur. Buzdolabında saklayın, dondurmayın.
+L01|Özel tedavi ilacı|Doktorun verdiği şemaya göre kullanın. Ateş olursa hemen başvurun.
+L01BA01|Özel tedavi ilacı|Yalnızca doktorun söylediği günlerde alın, her gün almayın. Ateş veya ağız yarası olursa hemen başvurun.
+L02|Hormon tedavisi ilacı|Hormonları düzenler. Her gün aynı saatte alın, doktora sormadan bırakmayın.
+L03|Bağışıklık ilacı|Bağışıklık sistemini düzenler. Doktorun verdiği şemaya uyun.
+L04|Bağışıklık düzenleyici|Bağışıklık sistemini baskılar. Ateş veya enfeksiyon belirtisi olursa hemen başvurun.
+L04AX03|Romatizma ilacı|Yalnızca doktorun söylediği günde alın, HER GÜN ALMAYIN. Ateş veya ağız yarası olursa hemen başvurun.
+M01B|Ağrı kesici|Ağrı ve iltihabı azaltır. Mideye dokunabilir, tok alın.
+M01C|Romatizma ilacı|Romatizmayı baskılar, etkisi haftalar içinde başlar. Doktora sormadan bırakmayın.
+M04AC|Gut ve FMF ilacı|Gut ve ailevi Akdeniz ateşinde atakları önler. Şiddetli ishal olursa hemen başvurun, dozu aşmayın.
+M04AA|Gut ilacı|Ürik asidi düşürür. Bol su için, döküntü olursa kesip hemen başvurun.
+M05BX|Kemik erimesi ilacı|Kemikleri güçlendirir. Doktorun önerdiği aralıkları aksatmayın.
+M05BB|Kemik erimesi ilacı|Kemikleri güçlendirir. Dik durarak bol suyla alın, yarım saat yatmayın.
+M05BC|Kemik ilacı|Kemik iyileşmesinde kullanılır. Sağlık çalışanı uygular.
+M09|Kas ve eklem ilacı|Kas ve eklem şikâyetlerinde kullanılır. Düzenli kullanın.
+N01A|Anestezi ilacı|Yalnızca sağlık çalışanı uygular.
+N01B|Uyuşturucu krem, sprey|Uygulanan bölgeyi uyuşturur. Geniş alana ve açık yaraya uygulamayın.
+N03|Sinir sistemi ilacı|Her gün aynı saatte alın, aniden bırakmayın. Uyku yapabilir.
+N03AF|Sinir sistemi ilacı|Düzenli alın, aniden bırakmayın. Döküntü veya ateş olursa hemen başvurun.
+N03AX09|Sinir sistemi ilacı|Düzenli alın, aniden bırakmayın. Döküntü olursa hemen doktora başvurun.
+N03AX12|Sinir ağrısı ilacı|Sinirleri yatıştırır. Uyku yapabilir, aniden bırakmayın.
+N03AX16|Sinir ağrısı ilacı|Sinirleri yatıştırır. Uyku yapabilir, aniden bırakmayın.
+N04|Hareket düzenleyici|Titreme ve kas katılığını azaltır. Aynı saatlerde alın, aniden bırakmayın.
+N04BC|Hareket düzenleyici|Titremeyi ve huzursuz bacağı azaltır. Ani uyku basabilir, aniden bırakmayın.
+N05A|Sinir sistemi ilacı|Düzenli alın, doktora sormadan bırakmayın. Uyku yapabilir, alkol almayın.
+N05AN|Sinir sistemi ilacı|Düzenli alın, bol su için. Kusma, ishal veya titreme olursa hemen başvurun.
+N05B|Sakinleştirici|Gerginliği azaltır. Uyku yapar, araç kullanmayın, alkol almayın. Aniden bırakmayın.
+N05BB|Kaşıntı ve gerginlik ilacı|Kaşıntıyı ve gerginliği azaltır. Uyku yapar, araç kullanmayın, alkol almayın.
+N05BE|Sakinleştirici|Gerginliği azaltır, etkisi 2 haftada başlar. Düzenli alın.
+N05C|Uyku ilacı|Uykuya geçişi kolaylaştırır. Yatmadan hemen önce alın, alkol almayın.
+N06A|Sinir sistemi ilacı|Etkisi 2-4 haftada başlar. Düzenli alın, aniden bırakmayın.
+N06AA|Sinir sistemi ilacı|Uyku ve ağız kuruluğu yapabilir. Düzenli alın, aniden bırakmayın.
+N06AX|Sinir sistemi ilacı|Etkisi 2-4 haftada başlar. Düzenli alın, aniden bırakmayın.
+N06B|Sinir sistemi ilacı|Doktorun önerdiği şekilde kullanın. Uykuyu kaçırabilir, akşam almayın.
+N06BA|Dikkat ilacı|Dikkati artırır. Sabah alın, uykuyu kaçırabilir ve iştahı azaltabilir.
+N06C|Sinir sistemi ilacı|Düzenli alın, aniden bırakmayın. Uyku yapabilir.
+N06D|Hafıza ilacı|Hafıza kaybını yavaşlatır. Düzenli alın, doktora sormadan bırakmayın.
+N07A|Kas ve sinir ilacı|Sinir iletimini düzenler. Terleme, karın krampı olursa doktora danışın.
+N07B|Bağımlılık tedavisi ilacı|Doktorun önerdiği şemaya uyun.
+N07BA|Sigara bırakma ilacı|Sigara isteğini azaltır. Sigarayla birlikte kullanmayın, şemaya uyun.
+N07BB|Özel tedavi ilacı|Doktorun önerdiği şemaya uyun. Alkol almayın.
+N07BC|Özel tedavi ilacı|Doktorun önerdiği şemaya uyun. Uyku yapabilir, alkol almayın.
+N07C|Baş dönmesi ilacı|Baş dönmesini azaltır.
+N07X|Sinir sistemi ilacı|Doktorun önerdiği şekilde düzenli kullanın.
+P01|Parazit ilacı|Parazitlere karşı etkilidir. Süresi dolmadan bırakmayın.
+P01AB|Antibiyotik, parazit ilacı|Enfeksiyonu tedavi eder. Tedavi boyunca ve bittikten sonra 3 gün alkol almayın.
+P01B|Sıtma ilacı|Doktorun önerdiği doz ve sürede kullanın.
+P01BA02|Romatizma ilacı|Romatizmayı baskılar, etkisi haftalar içinde başlar. Yemekle alın, göz kontrolünü aksatmayın.
+P03|Uyuz ve bit ilacı|Uyuz veya biti tedavi eder. Göze kaçırmayın, çamaşırları sıcak suda yıkayın.
+P03B|Böcek kovucu|Böcek ve sinekleri uzaklaştırır. Göze ve açık yaraya sürmeyin.
+R02|Boğaz ağrısı ilacı|Boğaz ağrısını hafifletir. Sonra yarım saat yiyip içmeyin.
+R03BB|Nefes açıcı|Nefes yollarını açık tutar. Düzenli kullanın, göze kaçırmayın.
+R03AL|Nefes açıcı|Nefes yollarını açar. Göze kaçırmayın, düzenli kullanın.
+R03C|Nefes açıcı|Nefes yollarını açar. Çarpıntı ve titreme yapabilir.
+R03DA|Nefes açıcı|Nefes yollarını açar. Çarpıntı veya kusma olursa doktora başvurun.
+R03DC|Astım ve alerji ilacı|Nefes darlığını ve alerjiyi önler. Düzenli alın. Davranış veya uyku değişikliği olursa doktora başvurun.
+R05F|Öksürük ve balgam ilacı|Öksürüğü azaltır, balgamı yumuşatır. Uyku yapabilir.
+R06AA|Alerji ilacı|Alerji ve kaşıntıyı azaltır. Uyku yapar, araç kullanmayın.
+R06AD|Alerji ilacı|Alerji ve kaşıntıyı azaltır. Uyku yapar, araç kullanmayın.
+R06AX17|Alerji ilacı|Alerjiyi önler. Uyku yapabilir, düzenli kullanın.
+R07|Solunum ilacı|Doktorun önerdiği şekilde kullanın.
+S01A|Göz enfeksiyonu ilacı|Göz enfeksiyonunu tedavi eder. Ucunu göze değdirmeyin, süresi dolmadan bırakmayın.
+S01B|Göz iltihabı ilacı|Gözdeki kızarıklık ve iltihabı azaltır. Önerilenden uzun kullanmayın.
+S01C|Göz iltihabı ilacı|Gözdeki iltihap ve enfeksiyonu tedavi eder. Önerilenden uzun kullanmayın.
+S01F|Göz bebeği büyütücü|Görmeyi geçici bulandırır, araç kullanmayın. Güneş gözlüğü takın.
+S01X|Göz damlası|Göz kuruluğu ve tahrişini azaltır. Ucunu göze değdirmeyin.
+S03|Göz ve kulak ilacı|Enfeksiyon ve iltihabı tedavi eder. Ucunu değdirmeyin.
+V01|Alerji aşısı|Alerjiye karşı bağışıklık geliştirir. Doktorun verdiği şemaya uyun.
+V03|Özel tedavi ilacı|Doktorun önerdiği şekilde kullanın.
+V03AC|Demir bağlayıcı|Vücuttaki fazla demiri attırır. Kan tahlillerinizi aksatmayın.
+V03AE|Potasyum, fosfor düşürücü|Kandaki fazla potasyum veya fosforu düşürür. Diğer ilaçlarla arasını eczacınıza sorun.
+V03AE02|Fosfor düşürücü|Kandaki fosforu düşürür. Yemekle birlikte alın, çiğnemeyin.
+V03AE03|Fosfor düşürücü|Kandaki fosforu düşürür. Yemekle birlikte, çiğneyerek alın.
+V04|Tanı testi ürünü|Yalnızca test içindir. Sağlık çalışanının önerdiği şekilde kullanın.
+V06|Beslenme ürünü|Beslenmeyi destekler. Açtıktan sonra buzdolabında saklayın, 24 saatte tüketin.
+V07|Yardımcı ürün|Önerildiği şekilde kullanın.
+V08|Görüntüleme ilacı|Çekim için kullanılır. Merkezin verdiği talimata uyun.
+V09|Görüntüleme ilacı|Çekim için kullanılır. Merkezin verdiği talimata uyun.
+V10|Özel tedavi ilacı|Yalnızca sağlık çalışanı uygular.
+A04|Bulantı ilacı|Bulantı ve kusmayı azaltır.
+H03C|Tiroid ilacı|Tiroid için iyot desteğidir. Önerilen miktarı aşmayın.
+M01AX05|Eklem desteği|Eklem kıkırdağını destekler. Etkisi haftalar içinde görülür.
+M01AX21|Eklem ilacı|Eklem ağrısını azaltır, etkisi haftalar içinde başlar. İdrarı koyulaştırabilir.
+M01AX25|Eklem desteği|Eklem kıkırdağını destekler. Etkisi haftalar içinde görülür.
+M03BX01|Kas gevşetici|Kas kasılmasını çözer. Uyku yapabilir, aniden bırakmayın.
+A03AX13|Gaz giderici|Karındaki gazı ve şişkinliği azaltır.
+N02BA|Ağrı kesici, ateş düşürücü|Ağrıyı ve ateşi azaltır. Mideye dokunabilir, doktora sormadan çocuklara vermeyin.
+B01AA|Kan sulandırıcı|Kanın pıhtılaşmasını önler. INR kontrolünü aksatmayın, kanama olursa hemen başvurun.
+D11AX01|Saç dökülmesi ilacı|Saç dökülmesini azaltır. Yalnızca saçlı deriye uygulayın, sonra ellerinizi yıkayın.`.split('\n').map(x=>x.split('|'));
+const atcOf=d=>/^(OCURIN|RESTASIS)(?![A-Z])/.test(norm(d.name||''))?'S01XA18':((LB.get(d.bar)||{}).a||''),byAtc=a=>{for(let i=Math.min(7,a.length);i>2;i--)if(ATC[a.slice(0,i)])return ATC[a.slice(0,i)];return''};
+/* barkod listede yoksa aynı markanın listedeki diğer kutularından grup (yalnızca açıklama için) */
+/* liste yokken sık markalar (yalnızca açıklama için) */
+const SIKM=new Map(`ATARAX:N05BB01,CIPRALEX:N06AB10,LUSTRAL:N06AB06,SELECTRA:N06AB06,PROZAC:N06AB03,PAXIL:N06AB05,EFFEXOR:N06AX16,CYMBALTA:N06AX21,DUXET:N06AX21,REMERON:N06AX11,DESYREL:N06AX05,LAROXYL:N06AA09,SEROQUEL:N05AH04,ZYPREXA:N05AH03,RISPERDAL:N05AX08,ABILIFY:N05AX12,XANAX:N05BA12,DIAZEM:N05BA01,ATIVAN:N05BA06,RIVOTRIL:N03AE01,TEGRETOL:N03AF01,DEPAKIN:N03AG01,KEPPRA:N03AX14,LAMICTAL:N03AX09,TOPAMAX:N03AX11,LYRICA:N03AX16,NEURONTIN:N03AX12,MADOPAR:N04BA02,STALEVO:N04BA03,AKINETON:N04AA02,ARICEPT:N06DA02,EXELON:N06DA03,EBIXA:N06DX01,BETASERC:N07CA01,VASTAREL:C01EB15,NOOTROPIL:N06BX03,CONCERTA:N06BA04,COLCHICUM:M04AC01,COLCHICINE:M04AC01,URIKOLIZ:M04AA01,PLAQUENIL:P01BA02,TREXAN:L04AX03,SALAZOPYRIN:A07EC01,SALOFALK:A07EC02,ASACOL:A07EC02,ARAVA:L04AK01,IMURAN:L04AX01,PREDNOL:H02AB04,DELTACORTRIL:H02AB06,DEKORT:H02AB02,DEXA-SINE:S01CA01,FOSAMAX:M05BA04,BONVIVA:M05BA06,ACTONEL:M05BA07,PROLIA:M05BX04,SINGULAIR:R03DC03,ONCEAIR:R03DC03,ZESPIRA:R03DC03,NOTTA:R03DC03,VENTOLIN:R03AC02,SERETIDE:R03AK06,SYMBICORT:R03AK07,FOSTER:R03AK08,SPIRIVA:R03BB04,PULMICORT:R03BA02,FLIXOTIDE:R03BA05,COMBIVENT:R03AL02,IPRAVENT:R03AL02,NASONEX:R01AD09,AVAMYS:R01AD12,OTRIVINE:R01AA07,ILIADIN:R01AA05,ZYRTEC:R06AE07,XYZAL:R06AE09,AERIUS:R06AX27,ALLEGRA:R06AX26,RUPAFIN:R06AX28,CLARITINE:R06AX13,AVIL:R06AB05,MUCINAC:R05CB01,ASIST:R05CB01,NAC:R05CB01,MUCOSOLVAN:R05CB06,BISOLVON:R05CB02,LEVOPRONT:R05DB27,STREPSILS:R02AA03,TANTUM:A01AD02,TANFLEX:A01AD02,KLOROBEN:A01AB03,ANDOREX:A01AB03,KLORHEX:A01AB03,ORACURE:A01AD11,NEXIUM:A02BC05,LANSOR:A02BC03,PANTPAS:A02BC02,PULCET:A02BC02,PARIET:A02BC04,OMEPROL:A02BC01,FAMODIN:A02BA03,GAVISCON:A02BX13,RENNIE:A02AD01,TALCID:A02AD04,METPAMID:A03FA01,MOTILIUM:A03FA03,ZOFRAN:A04AA01,BUSCOPAN:A03BB01,DUSPATALIN:A03AA04,SPAZMOTEK:A03AX12,METSIL:A03AX13,DUPHALAC:A06AD11,LAXOLAC:A06AD11,DULCOLAX:A06AB02,BEKUNIS:A06AB06,REFLOR:A07FA02,ENTEROGERMINA:A07FA,SMECTA:A07BC05,LOPERMID:A07DA03,URSOFALK:A05AA02,KREON:A09AA02,PANKREOFLAT:A09AA02,LEGALON:A05BA03,GLIFOR:A10BA02,MATOFIN:A10BA02,GLUCOPHAGE:A10BA02,DIAFORMIN:A10BA02,DIAMICRON:A10BB09,BETANORM:A10BB09,AMARYL:A10BB12,NOVONORM:A10BX02,JANUVIA:A10BH01,GALVUS:A10BH02,TRAJENTA:A10BH05,JANUMET:A10BD07,JARDIANCE:A10BK03,FORZIGA:A10BK01,LANTUS:A10AE04,TOUJEO:A10AE04,LEVEMIR:A10AE05,NOVORAPID:A10AB05,HUMALOG:A10AB04,APIDRA:A10AB06,NOVOMIX:A10AD05,VICTOZA:A10BJ02,LEVOTIRON:H03AA01,EUTHYROX:H03AA01,TEFOR:H03AA01,THYROMAZOL:H03BB02,PROPYCIL:H03BA02,BELOC:C07AB02,CONCOR:C07AB07,VASOXEN:C07AB12,DIDERAL:C07AA05,DILATREND:C07AG02,NORVASC:C08CA01,AMLODIS:C08CA01,ADALAT:C08CA05,NIDILAT:C08CA05,ISOPTIN:C08DA01,DILTIZEM:C08DB01,COVERSYL:C09AA04,DELIX:C09AA05,RAMIPRIL:C09AA05,ENAPRIL:C09AA02,DIOVAN:C09CA03,MICARDIS:C09CA07,ATACAND:C09CA06,OLMETEC:C09CA08,CO-DIOVAN:C09DA03,EXFORGE:C09DB01,ENTRESTO:C09DX04,LASIX:C03CA01,ALDACTONE:C03DA01,ALDACTONE-A:C03DA01,ALDACTAZIDE:C03EA,DESAL:C03CA01,FLUDEX:C03BA11,LIPITOR:C10AA05,ATOR:C10AA05,CRESTOR:C10AA07,LIPANTHYL:C10AB05,FENOGAL:C10AB05,EZETROL:C10AX09,CORASPIN:B01AC06,ECOPIRIN:B01AC06,ASPIRIN:N02BA01,PLAVIX:B01AC04,KARUM:B01AC04,BRILINTA:B01AC24,COUMADIN:B01AA03,ELIQUIS:B01AF02,XARELTO:B01AF01,PRADAXA:B01AE07,LIXIANA:B01AF03,CLEXANE:B01AB05,OKSAPAR:B01AB05,DIGOXIN:C01AA05,CORDARONE:C01BD01,ISORDIL:C01DA08,MONOKET:C01DA14,CORALAN:C01EB17,TRENTAL:C04AD03,TRANSAMINE:B02AA02,DAFLON:C05CA53,VENORUTON:C05CA51,HIRUDOID:C05BA01,PROCTOLOG:C05AX03,KORTOS:C05AA01,FLOMAX:G04CA02,XATRAL:G04CA01,CARDURA:C02CA04,AVODART:G04CB02,PROSCAR:G04CB01,DETRUSITOL:G04BD07,KINZY:G04BD08,VESICARE:G04BD08,BETMIGA:G04BD12,VIAGRA:G04BE03,CIALIS:G04BE08,LEVITRA:G04BE09,MINIRIN:H01BA02,DOSTINEX:G02CB03,PARLODEL:G02CB01,YASMIN:G03AA12,DIANE:G03HB01,PROGESTAN:G03DA04,CRINONE:G03DA04,DUPHASTON:G03DB01,TARLUSAL:G03DB01,KLOMEN:G03GB02,AUGMENTIN:J01CR02,KLAMOKS:J01CR02,AMOKLAVIN:J01CR02,CROXILEX:J01CR02,LARGOPEN:J01CA04,ALFOXIL:J01CA04,ZINNAT:J01DC02,CEFAKS:J01DC02,SUPRAX:J01DD08,KLACID:J01FA09,MACROL:J01FA09,ZITROMAX:J01FA10,AZITRO:J01FA10,CIPRO:J01MA02,TAVANIC:J01MA12,AVELOX:J01MA14,BACTRIM:J01EE01,TETRADOX:J01AA02,MONODOKS:J01AA02,MONUROL:J01XX01,PIYELOSEPTYL:J01XE01,FLAGYL:P01AB01,BITERAL:P01AB03,ORNISID:P01AB03,TAMIFLU:J05AH02,ACYL:J05AB01,AKLOVIR:J05AB01,ZOVIRAX:J05AB01,VALTREX:J05AB11,FLUZOLE:J02AC01,TRIFLUCAN:J02AC01,LAMISIL:D01BA02,TERBISIL:D01BA02,ANDAZOL:P02CA03,VERMAZOL:P02CA01,KWELLADA:P03AC04,ARVELES:M01AE17,DEKSALGIN:M01AE17,MAJEZIK:M01AE09,APRANAX:M01AE02,APROL:M01AE02,DIKLORON:M01AB05,VOLTAREN:M01AB05,CATAFLAM:M01AB05,DOLOREX:M01AB05,ETOL:M01AB08,MELOX:M01AC06,EXEN:M01AC06,TILCOTIL:M01AC02,NUROFEN:M01AE01,BRUFEN:M01AE01,DOLVEN:M01AE01,IBUFEN:M01AE01,PEDIFEN:M01AE01,ARCOXIA:M01AH05,CELEBREX:M01AH01,MUSCORIL:M03BX05,MUSCOFLEX:M03BX05,SIRDALUD:M03BX02,LIORESAL:M03BX01,PAROL:N02BE01,MINOSET:N02BE01,CALPOL:N02BE01,TAMOL:N02BE01,TYLOL:N02BE01,VERMIDON:N02BE51,NOVALGIN:N02BB02,CONTRAMAL:N02AX02,ULTRAMEX:N02AX02,RELPAX:N02CC06,TYLOLHOT:R05X,THERAFLU:R05X,GRIPIN:N02BE51,KATARIN:R05X,NUROFEN-COLD:R05X,A-FERIN:R05X,MADECASSOL:D03AX02,BEPANTHEN:D03AX03,BEPANTHENE:D03AX03,FUCIDIN:D06AX01,BACTROBAN:D06AX09,TERRAMYCIN:D06AA03,FURACIN:D08AF01,BATICON:D08AG02,TRAVOGEN:D01AC05,TRAVAZOL:D07XC,ELIDEL:D11AH02,PROTOPIC:D11AH01,ADVANTAN:D07AC14,DERMOVATE:D07AD01,LOCOID:D07AB02,PSODERM:D07AD01,ROACCUTANE:D10BA01,ZORETANIN:D10BA01,DIFFERIN:D10AD03,CLINDOXYL:D10AF51,DUAC:D10AF51,VERRUTOL:D11AF,DUOFILM:D11AF,MINOXIL:D11AX01,EMLA:N01BB20,GYNOFERIX:G01AF,GYNO-FERIX:G01AF,TOBREX:S01AA12,TOBRADEX:S01CA01,REFRESH:S01XA20,TEARS:S01XA20,SYSTANE:S01XA20,ARTELAC:S01XA20,OCURIN:S01XA18,NOVAQUA:S01XA20,PATANOL:S01GX09,XALATAN:S01EE01,COSOPT:S01ED51,LUMIGAN:S01EE03,ALPHAGAN:S01EA05,VIGAMOX:S01AE07,EXOCIN:S01AE01,DEVIT-3:A11CC05,DEVIT:A11CC05,D-VIT:A11CC05,DEKRISTOL:A11CC05,BENEXOL:A11DB,BEMIKS:A11EA,APIKOBAL:A11DB,DODEX:B03BA01,FOLBIOL:B03BB01,FERRO:B03AA,MALTOFER:B03AB05,GYNO-TARDYFERON:B03AD03,TARDYFERON:B03AA07,FERIFER:B03AB05,CAL-D-VITA:A12AX,CALCIMAX:A12AX,MAGNORM:A12CC,MAGNEZINC:A12CB,ZINCO:A12CB01,SUPRADYN:A11AA,KALINOR:A12BA`.split(',').map(x=>x.split(':')));
+const atcTemiz=a=>{let s=norm(String(a||'')).replace(/[^A-Z0-9]/g,'');s=s.slice(0,1)+s.slice(1,3).replace(/O/g,'0')+s.slice(3,5)+s.slice(5,7).replace(/O/g,'0');return(s.match(/^[A-Z]\d\d(?:[A-Z](?:[A-Z](?:\d\d)?)?)?/)||[''])[0]};
+const marka=n=>norm(n).split(/[^A-Z0-9-]/)[0],txtAtc=d=>atcOf(d)||MB.get(marka(d.name))||SIKM.get(marka(d.name))||'';
+const savedFor=(bar,name)=>S.lib.find(x=>bar&&x.bar===bar)||S.lib.find(x=>key(x.name)===key(name)&&(!x.bar||!bar||x.bar===bar));
+/* reçete metnini ayrıştırma: emin olunamayan alan boş bırakılır */
+const DOSE=/(?<![\d.,])(\d{1,2})(?:[.,]0+)?\s*[x×*]\s*(\d+(?:[.,]\d+)?)(?![\d.,]*\s*(?:mg|ml|mcg|gr?|iu)\b)/gi,BAR=/(?<!\d)0?86\d{11}(?!\d)/;
+function formOf(n){const u=' '+norm(n)+' ',h=x=>new RegExp('[^A-Z](?:'+x+')').test(u),top=h('KREM|MERHEM|POMAD|JEL|LOSYON')||/EMULGEL|EMULJEL|HIDROJEL/.test(u)||h('GEL[^A-Z]|CREAM');
+ if(h('SAMPUAN'))return['Şampuan','uygulama'];if(h('GARGARA'))return['Gargara','ölçek'];if(h('OVUL'))return['Ovül','ovül'];if(h('FITIL|SUPOZ'))return['Fitil','fitil'];if(h('FLASTER|YAKI[^A-Z]|BANT|TTS'))return['Bant','adet'];
+ if(h('NEBUL'))return['Nebül','nebül'];if(h('INHAL|AEROSOL|DISKUS|TURBUHALER'))return['İnhaler','puf'];
+ if(h('GOZ|OFTAL'))return top?['Göz merhemi','uygulama']:['Göz damlası','damla'];if(h('KULAK'))return['Kulak damlası','damla'];
+ if(h('SPREY'))return h('BURUN|NAZAL|NASAL')?['Burun spreyi','puf']:['Sprey','puf'];if(h('BURUN|NAZAL'))return['Burun spreyi','puf'];
+ if(top)return['Krem / merhem','uygulama'];if(h('SASE'))return['Saşe','saşe'];if(h('DAMLA'))return['Ağızdan damla','damla'];if(h('SURUP|SUSP|SOLUSYON'))return['Şurup','ölçek'];
+ if(h('AMPUL|AMP[^A-Z]'))return['İğne','ampul'];if(h('FLAKON|FLK'))return['İğne','flakon'];if(h('ENJ|KALEM|KARTUS'))return['İğne',''];
+ if(h('KAPSUL|KAPS|KAP[^A-Z]'))return['Kapsül','kapsül'];if(h('TABLET|DRAJE|PASTIL|EFERV|FTB|TB[^A-Z]|TAB[^A-Z]'))return['Tablet','tablet'];return['Tablet','']}
+/* adından anlaşılmayan şekli ATC grubundan bul */
+const resolve=d=>{if(d.unit)return d;const a=atcOf(d),f=/^(M02|D)/.test(a)?'Krem / merhem':/^S01/.test(a)?'Göz damlası':/^S02/.test(a)?'Kulak damlası':/^R01/.test(a)?'Burun spreyi':'';if(f&&d.form==='Tablet'){d.form=f;d.unit=FORM[f]}return d};
+/* bir iki cümlelik genel bilgi; doz ve tanı içermez, eczacı düzenleyebilir */
+const INFO={A02A:'Mide yanmasını hafifletir. Diğer ilaçlarla arasında 2 saat bırakın.',A02B:'Mide asidini azaltır.',A02BC:'Mide asidini azaltır, mideyi korur. Yemekten yarım saat önce alın.',A03:'Karın ağrısı ve krampları hafifletir.',A03F:'Bulantı ve kusmayı azaltır.',A06:'Kabızlığı giderir. Gün içinde bol su için.',A07D:'İshali azaltır. Bol sıvı alın.',A10A:'Kan şekerini düşürür. Titreme, terleme olursa şekerli bir şey yiyin.',A10B:'Kan şekerini düzenler. Öğün atlamayın.',A10BA:'Kan şekerini düzenler. Yemekle almak mide rahatsızlığını azaltır.',A11:'Vitamin desteğidir. Önerilen miktarı aşmayın.',A11CC:'D vitamini eksikliğini giderir. Önerilen miktarı aşmayın.',A12A:'Kalsiyum desteğidir.',A12CC:'Magnezyum desteğidir.',
+B01A:'Kanın pıhtılaşmasını önler. Doktora sormadan kesmeyin, kanama olursa hemen başvurun.',B03A:'Kansızlığı tedavi eder. Dışkıyı koyulaştırabilir, çay ve sütle almayın.',B03B:'Vitamin eksikliğini giderir.',C01:'Kalp için kullanılır. Doktora sormadan bırakmayın.',C02:'Tansiyonu düşürür. Doktora sormadan bırakmayın.',C03:'Vücuttaki fazla suyu attırır. Sık idrara çıkarabilir.',C07:'Tansiyonu ve kalp hızını düzenler. Aniden bırakmayın.',C08:'Tansiyonu düşürür. İyi hissetseniz de doktora sormadan bırakmayın.',C09:'Tansiyonu düşürür. İyi hissetseniz de doktora sormadan bırakmayın.',C10:'Kolesterolü düşürür. Doktora sormadan bırakmayın.',C10AA:'Kolesterolü düşürür. Nedensiz kas ağrısı olursa doktora başvurun.',
+D01:'Mantar enfeksiyonunu tedavi eder. Süresi dolmadan bırakmayın.',D02:'Cildi nemlendirir ve korur.',D06:'Cilt enfeksiyonunu tedavi eder. Önce bölgeyi temizleyip kurulayın.',D07:'Kızarıklık ve kaşıntıyı azaltır. Önerilenden uzun kullanmayın.',D10:'Sivilceyi tedavi eder. Güneşten korunun.',H02:'İltihabı ve alerjiyi baskılar. Doktora sormadan aniden kesmeyin.',H03A:'Eksik tiroid hormonunu tamamlar. Kahvaltıdan en az yarım saat önce alın.',H03B:'Tiroid hormonunu azaltır. Ateş veya boğaz ağrısı olursa hemen doktora başvurun.',
+J01:'Bakterilere karşı etkilidir. İyileşseniz de süresi dolmadan bırakmayın.',J02:'Mantar enfeksiyonunu tedavi eder. Süresi dolmadan bırakmayın.',J05AH:'Grip virüsüne karşı etkilidir. Süresi dolmadan bırakmayın.',M01A:'Ağrı ve iltihabı azaltır. Mideye dokunabilir, başka ağrı kesiciyle birlikte almayın.',M02:'Ağrı ve şişliği azaltır. Açık yaraya sürmeyin, sonra ellerinizi yıkayın.',M03:'Kas kasılmasını çözer. Uyku yapabilir, araç kullanırken dikkat edin.',M04:'Gut hastalığında kullanılır. Gün içinde bol su için.',M05BA:'Kemikleri güçlendirir. Dik durarak bol suyla alın, yarım saat yatmayın.',
+N02A:'Güçlü ağrı kesicidir. Uyku yapabilir, alkol almayın ve araç kullanmayın.',N02B:'Ağrıyı ve ateşi azaltır.',N02BE:'Ağrıyı ve ateşi azaltır. Parasetamol içeren başka ilaçla birlikte almayın.',N02BF:'Sinir ağrısını azaltır. Uyku yapabilir, aniden bırakmayın.',N02C:'Migren ağrısını hafifletir.',P02:'Bağırsak parazitlerini tedavi eder.',R01:'Burun şikâyetlerini hafifletir.',R01AA:'Burun tıkanıklığını açar. 5 günden uzun kullanmayın.',R01AD:'Burundaki alerjiyi azaltır. Etkisi birkaç günde başlar, düzenli kullanın.',R02:'Boğaz ağrısını hafifletir.',R03:'Nefes darlığını önler. Düzenli kullanın.',R03AC:'Nefes yollarını açar. Çarpıntı ve titreme yapabilir.',R03AK:'Nefes yollarını açar ve iltihabı azaltır. Sonra ağzınızı çalkalayın.',R03BA:'Nefes yollarındaki iltihabı azaltır. Sonra ağzınızı çalkalayın.',R05C:'Balgamı yumuşatır. Gün içinde bol su için.',R05D:'Öksürüğü azaltır.',R05X:'Grip ve soğuk algınlığı belirtilerini hafifletir.',R06:'Alerji ve kaşıntıyı azaltır. Uyku yapabilir.',S01:'Yalnızca göz içindir. Şişenin ucunu göze değdirmeyin.',S01E:'Göz tansiyonunu düşürür. Doktora sormadan bırakmayın.',S02:'Yalnızca kulak içindir. Damlattıktan sonra birkaç dakika yan yatın.',G04C:'Prostat büyümesinde idrar akışını rahatlatır.'};
+const BRAND={VOLTAREN:'M01A',ARVELES:'M01A',MAJEZIK:'M01A',APRANAX:'M01A',DOLOREX:'M01A',DIKLORON:'M01A',MELOX:'M01A',ETOL:'M01A',NUROFEN:'M01A',PAROL:'N02BE',MINOSET:'N02BE',CALPOL:'N02BE',TAMOL:'N02BE',AUGMENTIN:'J01',KLAMOKS:'J01',AMOKLAVIN:'J01',NEXIUM:'A02BC',LANSOR:'A02BC'};
+for(const [k,x,y] of METIN){ATC[k]=x;INFO[k]=y}
+/* yaygın ilaçlara daha ayrıntılı metinler; önceki hazır metinlerle kaydedilmiş tarifler bir kez yenilenir */
+const ESKI=new Set(Object.values(INFO));
+const METIN2=`A02BA|Mide koruyucu|Mide asidini azaltır, yanma ve ekşimeyi hafifletir.
+A02BC|Mide koruyucu|Mide asidini azaltır, mideyi korur. Sabah aç karnına, kahvaltıdan yarım saat önce alın.
+A02BX13|Reflü ilacı|Midenin üstünde koruyucu tabaka oluşturur, reflüyü önler. Yemeklerden sonra ve yatarken alın.
+A02BX02|Mide koruyucu|Mide yarasını örterek korur. Aç karnına alın, diğer ilaçlarla arasında 2 saat bırakın.
+A03AA04|Bağırsak rahatlatıcı|Bağırsak kasılmasını ve karın ağrısını azaltır. Yemekten 20 dakika önce alın.
+A03AX12|Karın krampı ilacı|Karın ağrısı ve krampları rahatlatır.
+A03FA|Bulantı ilacı|Bulantıyı azaltır, mideyi çalıştırır. Yemekten 15-30 dakika önce alın.
+A06AB|Kabızlık ilacı|Bağırsağı çalıştırır. Gece yatarken alın, uzun süre sürekli kullanmayın.
+A06AD|Kabızlık ilacı|Dışkıyı yumuşatır, etkisi 1-2 günde başlar. Gün içinde bol su için.
+A07DA|İshal ilacı|İshali yavaşlatır. Ateş veya kanlı ishal varsa kullanmayın, doktora başvurun.
+A07FA02|Probiyotik|Bağırsak florasını düzenler, ishalde destek olur. Sıcak içecekle karıştırmayın.
+A10AB|Yemek insülini|Yemekteki şekeri düşürür. Öğünle birlikte yapın, yemek yemeyecekseniz yapmayın.
+A10AC|İnsülin|Kan şekerini düşürür. Yavaşça çevirerek karıştırın. Titreme, terleme olursa şekerli bir şey yiyin.
+A10AD|Karışım insülin|Kan şekerini düşürür. Yavaşça çevirerek karıştırın, öğünle birlikte yapın, öğün atlamayın.
+A10AE|Uzun etkili insülin|Gün boyu kan şekerini dengeler. Her gün aynı saatte yapın, yerini değiştirin.
+A10BA02|Şeker ilacı|Vücudun insülini daha iyi kullanmasını sağlar. Yemekle alın, mideyi rahatlatır.
+A10BB|Şeker ilacı|Pankreastan insülin salgısını artırır. Yemekten hemen önce alın, öğün atlamayın.
+A10BD|Kombine şeker ilacı|İki etkiyle kan şekerini düşürür. Yemekle birlikte alın.
+A10BG03|Şeker ilacı|İnsülin direncini azaltır. Ayakta şişme veya nefes darlığı olursa doktora başvurun.
+A10BH|Şeker ilacı|Yemekten sonra yükselen şekeri dengeler. Aç veya tok alınabilir.
+A10BK|Şeker, kalp koruyucu|Fazla şekeri idrarla attırır. Bol su için, genital temizliğe dikkat edin.
+A10BX02|Şeker ilacı|Yemekten sonra yükselen şekeri düşürür. Yemekten hemen önce alın, öğün yoksa almayın.
+A11CC|D vitamini|Kemikleri ve bağışıklığı destekler. Yağlı bir öğünle alın, önerilen miktarı aşmayın.
+A11DB|B vitamini|Sinirleri destekler, uyuşma ve karıncalanmada kullanılır. İdrarı sarartabilir.
+A11E|B vitamini|Sinirleri ve enerjiyi destekler. İdrarı sarartabilir.
+A11A|Multivitamin|Günlük vitamin ve mineral desteğidir. Yemekle birlikte alın.
+A11G|C vitamini|Bağışıklığı destekler. Önerilen miktarı aşmayın.
+A12AX|Kalsiyum ve D vitamini|Kemikleri güçlendirir. Yemekle alın, tiroid ilacıyla arasında 4 saat bırakın.
+A12CC|Magnezyum desteği|Kas kramplarında ve halsizlikte destek olur. İshal yapabilir.
+B01AC06|Kan sulandırıcı|Damar tıkanmasını önler. Tok karnına alın, doktora sormadan kesmeyin.
+B01AC04|Kan sulandırıcı|Damar ve stent tıkanmasını önler. Bir gün bile aksatmayın, doktora sormadan kesmeyin.
+B01AC22|Kan sulandırıcı|Damar ve stent tıkanmasını önler. Bir gün bile aksatmayın, doktora sormadan kesmeyin.
+B01AC24|Kan sulandırıcı|Damar ve stent tıkanmasını önler. Günde iki kez, doz atlamadan alın.
+B01AC23|Bacak damarı ilacı|Bacak damarlarını genişletir, yürürken olan ağrıyı azaltır. Aç karnına alın.
+B01AE07|Kan sulandırıcı|Pıhtı ve inmeyi önler. Kapsülü açmayın, bol suyla yutun. Dozu atlamayın.
+B01AF|Kan sulandırıcı|Pıhtı ve inmeyi önler. Dozu atlamayın, kanama veya siyah dışkı olursa hemen başvurun.
+B01AF01|Kan sulandırıcı|Pıhtı ve inmeyi önler. Yemekle alın, dozu atlamayın. Kanama olursa hemen başvurun.
+B02AA|Kanama azaltıcı|Kanamayı azaltır. Bacakta ağrı, şişlik veya nefes darlığı olursa hemen başvurun.
+B03A|Demir ilacı|Kansızlığı düzeltir. Çay, kahve ve sütle almayın. Dışkıyı siyaha boyayabilir.
+B03BA|B12 vitamini|B12 eksikliğini giderir, kan yapımına ve sinirlere iyi gelir.
+B03BB|Folik asit|Kan yapımını destekler, gebelikte bebeğin gelişimi için gereklidir.
+C01DA|Göğüs ağrısı ilacı|Kalp damarlarını genişletir, göğüs ağrısını önler. Baş ağrısı yapabilir. Sertleşme ilacıyla almayın.
+C01EB15|Göğüs ağrısı ilacı|Kalbin oksijeni daha iyi kullanmasını sağlar. Yemekle alın.
+C01EB17|Kalp hızı ilacı|Nabzı yavaşlatarak kalbi rahatlatır. Yemekle alın, greyfurt suyu içmeyin.
+C01EB18|Göğüs ağrısı ilacı|Göğüs ağrısı ataklarını azaltır. Bütün yutun, greyfurt suyu içmeyin.
+C02AC|Tansiyon ilacı|Tansiyonu düşürür. Ağız kuruluğu ve uyku yapabilir, aniden bırakmayın.
+C03AA|Tansiyon, ödem ilacı|Fazla suyu attırıp tansiyonu düşürür. Sabah alın, güneşten korunun.
+C03BA|Tansiyon, ödem ilacı|Fazla suyu attırıp tansiyonu düşürür. Sabah alın.
+C03C|İdrar söktürücü|Vücuttaki fazla suyu ve şişliği attırır. Sabah alın ki gece uyandırmasın.
+C03DA|Kalp ve ödem ilacı|Ödemi attırır, kalbi korur, potasyumu tutar. Doktora sormadan potasyum veya diyet tuzu kullanmayın.
+C07A|Tansiyon ve kalp ilacı|Nabzı ve tansiyonu düşürür, kalbi korur. Aniden bırakmayın.
+C07AG|Tansiyon ve kalp ilacı|Nabzı ve tansiyonu düşürür, kalbi korur. Yemekle alın, aniden bırakmayın.
+C07B|Kombine tansiyon ilacı|Nabzı ve tansiyonu düşürür, fazla suyu attırır. Sabah alın, aniden bırakmayın.
+C07F|Kombine tansiyon ilacı|İki etkiyle tansiyonu düşürür, kalbi korur. Aniden bırakmayın.
+C08C|Tansiyon ilacı|Damarları gevşetip tansiyonu düşürür. Ayak bileğinde şişme yapabilir. Greyfurt suyu içmeyin.
+C08D|Tansiyon ve kalp ilacı|Nabzı ve tansiyonu düşürür. Greyfurt suyu içmeyin, doktora sormadan bırakmayın.
+C09A|Tansiyon ve kalp ilacı|Tansiyonu düşürür, kalbi ve böbreği korur. Kuru öksürük yapabilir. Gebelikte kullanılmaz.
+C09BA|Kombine tansiyon ilacı|Damarları gevşetir, fazla suyu attırır. Sabah alın. Gebelikte kullanılmaz.
+C09BB|Kombine tansiyon ilacı|İki etkiyle damarları gevşetip tansiyonu düşürür. Her gün aynı saatte alın. Gebelikte kullanılmaz.
+C09BX01|Üçlü tansiyon ilacı|Üç etkiyle tansiyonu düşürür. Sabah kahvaltıdan önce alın, iyi hissetseniz de bırakmayın.
+C09BX|Kombine tansiyon ilacı|Tansiyonu düşürür, kalbi korur. Aniden bırakmayın. Gebelikte kullanılmaz.
+C09C|Tansiyon ilacı|Damarları gevşetip tansiyonu düşürür, böbreği korur. Her gün aynı saatte alın. Gebelikte kullanılmaz.
+C09DA|Kombine tansiyon ilacı|Damarları gevşetir, fazla suyu attırır. Sabah alın. Gebelikte kullanılmaz.
+C09DB|Kombine tansiyon ilacı|İki etkiyle damarları gevşetip tansiyonu düşürür. Her gün aynı saatte alın. Gebelikte kullanılmaz.
+C09DX|Üçlü tansiyon ilacı|Üç etkiyle tansiyonu düşürür. Sabah alın, iyi hissetseniz de bırakmayın. Gebelikte kullanılmaz.
+C09DX04|Kalp yetmezliği ilacı|Kalbin yükünü azaltır, kalbi güçlendirir. Doz atlamayın. Baş dönmesi olursa doktora danışın.
+C10AA|Kolesterol ilacı|Kötü kolesterolü düşürür, damarları korur. Açıklanamayan kas ağrısı olursa doktora başvurun.
+C10AA01|Kolesterol ilacı|Kötü kolesterolü düşürür, damarları korur. Akşam alın, greyfurt suyu içmeyin.
+C10AB|Kan yağı ilacı|Kandaki yağları (trigliserid) düşürür. Yemekle alın, kas ağrısı olursa doktora başvurun.
+C10AX09|Kolesterol ilacı|Kolesterolün bağırsaktan emilmesini azaltır. Aç veya tok alınabilir.
+C10B|Kombine kolesterol ilacı|Kötü kolesterolü düşürür, damarları korur. Kas ağrısı olursa doktora başvurun.
+D01A|Mantar kremi|Cilt mantarını tedavi eder. Geçse de önerilen süre boyunca sürün, bölgeyi kuru tutun.
+D02|Cilt bakım kremi|Cildi nemlendirir, kuruluk ve tahrişi azaltır.
+D03AX03|Cilt onarıcı krem|Cildi onarır, tahriş ve pişiği yatıştırır.
+D06A|Antibiyotikli krem|Cilt enfeksiyonunu tedavi eder. Önce bölgeyi temizleyip kurulayın, ince sürün.
+D06AX01|Antibiyotikli krem|Cilt enfeksiyonunu tedavi eder. Önce bölgeyi temizleyip kurulayın, ince sürün.
+D07A|Kortizonlu krem|Kızarıklık, kaşıntı ve egzamayı yatıştırır. İnce sürün, önerilenden uzun kullanmayın.
+D07C|Kortizonlu, antibiyotikli krem|İltihaplı kızarıklık ve kaşıntıyı yatıştırır. İnce sürün, uzun süre kullanmayın.
+D07X|Kortizonlu krem|Kızarıklık ve kaşıntıyı yatıştırır. İnce sürün, önerilenden uzun kullanmayın.
+D10A|Sivilce ilacı|Sivilceyi azaltır, etkisi haftalar içinde görülür. Akşam ince sürün, güneşten korunun.
+G01A|Vajinal enfeksiyon ilacı|Vajinal mantar ve enfeksiyonu tedavi eder. Gece yatarken uygulayın, süresini tamamlayın.
+G03DA04|Progesteron hormonu|Rahmi ve gebeliği destekler. Uyku yapabilir. Doktora sormadan bırakmayın.
+G03DB01|Progesteron benzeri hormon|Adet düzenini ve gebeliği destekler. Doktorun önerdiği günlerde alın.
+G04BD08|Mesane ilacı|Sık idrara çıkmayı ve ani sıkışmayı azaltır. Ağız kuruluğu ve kabızlık yapabilir.
+G04BD12|Mesane ilacı|Mesaneyi gevşetir, ani sıkışmayı azaltır. Bütün yutun, tansiyonunuzu takip edin.
+G04CA|Prostat ilacı|İdrar yolunu gevşetir, idrar yapmayı kolaylaştırır. Yavaş ayağa kalkın, baş döndürebilir.
+G04CA52|Prostat ilacı|Prostatı küçültür, idrarı rahatlatır. Yemekten sonra alın, bütün yutun. Gebeler kapsüle dokunmasın.
+H02A|Kortizon|İltihabı ve alerjiyi güçlü şekilde baskılar. Sabah tok alın, aniden kesmeyin.
+H03AA|Tiroid ilacı|Eksik tiroid hormonunu tamamlar. Sabah aç karnına suyla alın, yarım saat bir şey yemeyin.
+H03B|Tiroid ilacı|Fazla çalışan tiroidi yavaşlatır. Ateş veya boğaz ağrısı olursa hemen doktora başvurun.
+J01CA|Antibiyotik|Bakteriyel enfeksiyonu tedavi eder. İyileşseniz de kutuyu tamamlayın. Döküntü olursa hemen başvurun.
+J01CR02|Antibiyotik|Bakteriyel enfeksiyonu tedavi eder. Yemeğin başında alın, süresini tamamlayın. Döküntü olursa başvurun.
+J01D|Antibiyotik|Bakteriyel enfeksiyonu tedavi eder. İyileşseniz de süresini tamamlayın. Döküntü olursa başvurun.
+J01DC02|Antibiyotik|Bakteriyel enfeksiyonu tedavi eder. Yemekle alın, iyileşseniz de süresini tamamlayın.
+J01FA|Antibiyotik|Bakteriyel enfeksiyonu tedavi eder. İyileşseniz de süresini tamamlayın.
+J02AC|Mantar ilacı|Mantar enfeksiyonunu tedavi eder. Kullandığınız diğer ilaçları eczacınıza söyleyin.
+J05AB|Uçuk, zona ilacı|Uçuk, zona ve suçiçeği virüsünü baskılar. Bol su için, süresini tamamlayın.
+J05AH|Grip ilacı|Gribin süresini kısaltır. Yemekle alın, 5 günlük tedaviyi tamamlayın.
+M01A|Ağrı kesici|Ağrı, ateş ve iltihabı azaltır. Tok karnına alın, başka ağrı kesiciyle birlikte almayın.
+M01AE01|Ağrı kesici, ateş düşürücü|Ağrı, ateş ve iltihabı azaltır. Tok karnına alın, başka ağrı kesiciyle birlikte almayın.
+M02A|Ağrı kesici krem|Kas ve eklem ağrısını azaltır. Ovarak sürün, açık yaraya değdirmeyin, sonra elinizi yıkayın.
+M03B|Kas gevşetici|Kas tutulmasını ve spazmı çözer. Uyku yapabilir, araç kullanırken dikkat edin.
+M04AA|Gut ilacı|Ürik asidi düşürür, gut atağını önler. Bol su için. Döküntü olursa kesip hemen başvurun.
+M05BA|Kemik erimesi ilacı|Kemikleri güçlendirir. Sabah aç karnına, dik durarak bol suyla alın, yarım saat yatmayın.
+N02A|Güçlü ağrı kesici|Şiddetli ağrıyı azaltır. Uyku ve kabızlık yapabilir. Alkol almayın, araç kullanmayın.
+N02BB|Ağrı kesici, ateş düşürücü|Ağrıyı ve yüksek ateşi düşürür. Boğaz ağrısı veya ağız yarası olursa kesip hemen başvurun.
+N02BE|Ağrı kesici, ateş düşürücü|Ağrıyı ve ateşi azaltır, mideye dokunmaz. Parasetamol içeren başka ilaçla birlikte almayın.
+N02BE51|Ağrı kesici, ateş düşürücü|Ağrıyı ve ateşi azaltır. Parasetamol içeren başka ilaçla birlikte almayın.
+N02BF|Sinir ağrısı ilacı|Sinir ağrısı, yanma ve uyuşmayı azaltır. Uyku yapabilir, aniden bırakmayın.
+N03AX12|Sinir ağrısı ilacı|Sinir ağrısı, yanma ve uyuşmayı azaltır. Uyku yapabilir, aniden bırakmayın.
+N03AX16|Sinir ağrısı ilacı|Sinir ağrısı, yanma ve uyuşmayı azaltır. Uyku yapabilir, aniden bırakmayın.
+N02CC|Migren ilacı|Migren atağını durdurur. Ağrı başlar başlamaz alın. Göğüste sıkışma olursa hemen başvurun.
+N06DA|Hafıza ilacı|Hafıza ve günlük yaşam becerilerini destekler. Her gün aynı saatte, düzenli alın.
+N06DX01|Hafıza ilacı|Hafıza ve günlük yaşam becerilerini destekler. Her gün aynı saatte, düzenli alın.
+N07CA|Baş dönmesi ilacı|Baş dönmesi ve kulak çınlamasını azaltır. Yemekle birlikte alın.
+R01AA|Burun açıcı|Tıkalı burnu açar. En fazla 5 gün kullanın, uzun kullanım tıkanıklığı artırır.
+R01AD|Alerji burun spreyi|Burun akıntısı, kaşıntı ve tıkanıklığı azaltır. Etkisi günler içinde artar, düzenli kullanın.
+R01AX|Burun spreyi|Burnu temizler ve rahatlatır.
+R02A|Boğaz ağrısı ilacı|Boğaz ağrısını ve tahrişi yatıştırır. Kullandıktan sonra yarım saat yiyip içmeyin.
+R03AC|Nefes açıcı|Daralan nefes yollarını dakikalar içinde açar. Çarpıntı ve titreme yapabilir.
+R03AC18|Uzun etkili nefes açıcı|Nefes yollarını gün boyu açık tutar. Her gün aynı saatte kullanın, ani darlıkta kullanılmaz.
+R03AC13|Uzun etkili nefes açıcı|Nefes yollarını uzun süre açık tutar. Düzenli kullanın.
+R03AC12|Uzun etkili nefes açıcı|Nefes yollarını uzun süre açık tutar. Düzenli kullanın, ani darlıkta kullanılmaz.
+R03AK|Astım ve KOAH ilacı|Nefes yollarını açar ve iltihabı azaltır. İyi olsanız da kullanın, sonra ağzınızı çalkalayın.
+R03AL|KOAH nefes açıcı|Nefes yollarını uzun süre açık tutar. Düzenli kullanın, göze kaçırmayın.
+R03AL08|KOAH üçlü nefes ilacı|Nefes yollarını açar, iltihabı azaltır. Her gün aynı saatte kullanın, sonra ağzınızı çalkalayın.
+R03AL09|KOAH üçlü nefes ilacı|Nefes yollarını açar, iltihabı azaltır. Düzenli kullanın, sonra ağzınızı çalkalayın.
+R03AL02|Nefes açıcı|Daralan nefes yollarını açar. Göze kaçırmayın, çarpıntı yapabilir.
+R03BA|Astım koruyucu|Nefes yollarındaki iltihabı azaltır. Her gün düzenli kullanın, sonra ağzınızı çalkalayın.
+R03BB|KOAH nefes açıcı|Nefes yollarını uzun süre açık tutar. Düzenli kullanın, göze kaçırmayın.
+R05CB|Balgam söktürücü|Balgamı sulandırır, atılmasını kolaylaştırır. Bol su için, gece geç saatte almayın.
+R05DB|Öksürük ilacı|Kuru öksürüğü yatıştırır.
+R05X|Soğuk algınlığı ilacı|Ateş, akıntı ve kırgınlığı hafifletir. İçinde parasetamol olabilir, başka ağrı kesiciyle almadan sorun.
+R06AE|Alerji ilacı|Hapşırık, akıntı ve kaşıntıyı azaltır. Uyku yapabilir, akşam alabilirsiniz.
+R06AX|Alerji ilacı|Hapşırık, akıntı ve kaşıntıyı azaltır. Günde tek doz yeterlidir.
+S01AA|Göz antibiyotiği|Göz enfeksiyonunu tedavi eder. Ucunu göze değdirmeyin, süresini tamamlayın. Lens takmayın.
+S01AE|Göz antibiyotiği|Göz enfeksiyonunu tedavi eder. Ucunu göze değdirmeyin, süresini tamamlayın. Lens takmayın.
+S01EE|Göz tansiyonu ilacı|Göz tansiyonunu düşürür, görmeyi korur. Akşam damlatın, bir gün bile atlamayın.
+S01E|Göz tansiyonu ilacı|Göz tansiyonunu düşürür, görmeyi korur. Bir gün bile atlamayın, doktora sormadan bırakmayın.
+S01GX|Göz alerjisi damlası|Gözdeki kaşıntı, sulanma ve kızarıklığı azaltır. Ucunu göze değdirmeyin.
+S01XA20|Suni gözyaşı|Göz kuruluğu, yanma ve batmayı giderir. Ucunu göze değdirmeyin.
+S01XA18|Göz kuruluğu ilacı|Gözyaşı üretimini artırır, etkisi haftalar içinde başlar. Yanma yapabilir, düzenli kullanın.`.split('\n').map(x=>x.split('|'));for(const [k,x,y] of METIN2){ATC[k]=x;INFO[k]=y}
+/* listede grubu olmayan ürünlerde addaki sözcükten */
+const KEL=[[/SERUM FIZYO|IZOTONIK|DENIZ SUYU|OKYANUS/,'Burun ve göz temizleme','Burnu yumuşatır ve temizler. Günde birkaç kez kullanılabilir.'],[/PROBIYO|PROBIO|LACTOBAC|LAKTOBAS/,'Probiyotik','Bağırsak florasını destekler. Antibiyotikle arasında 2 saat bırakın.'],[/OMEGA|BALIK YAG/,'Omega 3 desteği','Kalp ve beyin sağlığını destekler. Yemekle birlikte alın.'],[/MAGNEZ/,'Magnezyum desteği','Kas kramplarında ve halsizlikte destek olur. İshal yapabilir.'],[/CINKO|ZINC/,'Çinko desteği','Bağışıklığı destekler. Mideye dokunursa yemekle alın.'],[/KALSIYUM|CALCIUM/,'Kalsiyum desteği','Kemikleri destekler. Yemekle alın.'],[/D ?-?VIT|VITAMIN ?D|D3/,'D vitamini','Kemikleri ve bağışıklığı destekler. Önerilen miktarı aşmayın.'],[/(?<![A-Z])B ?12(?!\d)/,'B12 vitamini','Kan yapımını ve sinirleri destekler.'],[/VITAMIN|VITAL|MULTIVIT/,'Vitamin','Günlük vitamin desteğidir. Önerilen miktarı aşmayın.'],[/GLUKOZAMIN|KOLLAJEN|COLLAGEN|KONDROITIN/,'Eklem desteği','Eklem ve kıkırdağı destekler. Etkisi haftalar içinde görülür.'],[/DEMIR|FERRO|FERRUM/,'Demir desteği','Kansızlıkta destek olur. Çay, kahve ve sütle almayın.'],[/PROPOLIS|EKINEZYA|ECHINACEA|SAMBUCUS|KARA MURVER|PELARGONIUM|UMCKA/,'Bağışıklık desteği','Bağışıklığı destekler. Önerilen miktarı aşmayın.'],[/PISIK/,'Pişik kremi','Pişiği yatıştırır ve cildi korur. Temiz, kuru cilde ince sürün.'],[/OKSURUK/,'Öksürük şurubu','Öksürüğü yatıştırır.']],
+SEKIL={'Göz damlası':'Göz damlası','Göz merhemi':'Göz merhemi','Kulak damlası':'Kulak damlası','Burun spreyi':'Burun spreyi','Krem / merhem':'Cilt kremi','Gargara':'Ağız gargarası','Şampuan':'Saç derisi şampuanı','İnhaler':'Nefes açıcı','Nebül':'Nefes ilacı'},
+kelime=d=>{const u=norm(d.name);return KEL.find(x=>x[0].test(u))};
+/* aç/tok önerisi: MEAL sırası */
+const AC={A02BC:1,A02BX02:1,A03AA04:1,A03FA:1,H03AA:1,M05BA:1,B01AC23:1,C09BX01:1,A10BB:1,A10BX02:1,M01A:2,B01AC06:2,H02A:2,M01AE:2,A10BA:3,A10BD07:3,A10BD08:3,A10BD15:3,A10BD20:3,A10BF:3,J01CR02:3,J01DC02:3,J01XE:3,J05AH:3,B01AF01:3,C07AG:3,C01EB15:3,C01EB17:3,C10AB:3,N07CA:3,A11CC:3,A12AX:3,A09:3,G02CB:3,P01BA02:3,V03AE02:3,V03AE03:3,G04CA52:2};
+const acTok=d=>{const a=txtAtc(d);for(let i=Math.min(7,a.length);i>2;i--)if(AC[a.slice(0,i)])return AC[a.slice(0,i)];return 0};
+const IGNE={A10A:INFO.A10A,A10AB:INFO.A10AB,A10AC:INFO.A10AC,A10AD:INFO.A10AD,A10AE:INFO.A10AE,B03BA:INFO.B03BA,A10BJ:INFO.A10BJ,B01AB:INFO.B01AB,B03X:INFO.B03X,H01:INFO.H01,H04:INFO.H04,J06:INFO.J06,J07:INFO.J07,L01BA01:INFO.L01BA01,L03:INFO.L03,L04:INFO.L04,L04AX03:INFO.L04AX03,M05BX:INFO.M05BX,N01:INFO.N01A};
+function infoOf(d){let a=txtAtc(d)||BRAND[norm(d.name).split(/[^A-Z]/)[0]]||'';const f=d.form,ara=m=>{for(let i=Math.min(7,a.length);i>2;i--)if(m[a.slice(0,i)])return m[a.slice(0,i)];return''};
+ if(f==='Krem / merhem'||f==='Bant'||f==='Sprey'){if(/^M0/.test(a))a='M02';else if(f==='Krem / merhem'&&!/^(D|G01|C05|A01|N01B|P03)/.test(a))return'Temiz ve kuru cilde sürün. Sonra ellerinizi yıkayın.'}
+ else if(f==='İğne')return ara(IGNE)||'Enjeksiyonla uygulanır. Sağlık çalışanının gösterdiği şekilde kullanın.';else if(/^S01/.test(a)&&f==='Göz merhemi')return'Yalnızca göz içindir. Tüpün ucunu göze değdirmeyin.';
+ else if(!a&&/^Göz/.test(f))a='S01';else if(!a&&f==='Kulak damlası')a='S02';return ara(INFO)||(kelime(d)||[])[2]||''}
+/* eski kayıtlardaki yanlış şekil ve eksik bilgi */
+function repair(d){const f=formOf(d.name);if(d.form==='Tablet'&&f[0]!=='Tablet'){d.form=f[0];d.unit=f[1]||d.unit}if(d.form==='Burun spreyi'&&f[0]==='Sprey')d.form='Sprey';if(!ORAL.includes(d.form))d.meal=0;return d}
+const fromLib=l=>{const d=repair({...blank(),...structuredClone(l)});if(l.info===undefined)d.info=infoOf(d);if(!l.v25){const n=infoOf(d),w=byAtc(txtAtc(d))||(kelime(d)||[])[1]||'',bos=!l.v21,eski=ESKI.has((d.info||'').trim())&&n&&n!==d.info.trim();let y='';if(eski||bos&&!(d.info||'').trim()&&n){d.info=n;y=1;if(w&&(eski||!d.what))d.what=w}else if(bos&&!d.what&&w){d.what=w;y=1}d.yeni=!!y}return d},yeniMi=d=>{if(d.yeni){d.loaded=false;d.auto=true;d.msg=((d.msg||'')+' Kayıtlı tarifin açıklaması yenilendi. Kontrol edip bir kez kaydedin.').trim()}delete d.yeni;return d};
+/* ---- SUT hatırlatmaları ----
+   Yalnızca eczacının onayladığı gruplar tanımlıdır. Kural yoksa “uygun” denmez. */
+const BAK='29.12.2026',KUR=BAK+' 6',mgOf=n=>+((norm(n).match(/(\d+(?:[.,]\d+)?)\s*(?:MG|\/)/)||[])[1]||'0').replace(',','.');
+const SUT=[
+{madde:'EK-4/F madde 51',has:a=>/^(C09C|C09D|C02AC0[56])/.test(a)&&a!=='C09DX04',f(s,a,d,add){
+ if(!s.rap)add(s.box>1?'bad':'ask','Raporu görünmüyor. Raporsuz ayda en fazla 1 kutu, uzman hekim yazabilir (19.12.2026’dan önceki reçetede yalnızca aile hekimi).'+(s.box>1?' Reçetede '+s.box+' kutu var.':''));
+ if(/^C09D/.test(a))add(s.rap?'see':'ask','Raporda tek ilaçla (monoterapi) kan basıncının yeterli kontrol altına alınamadığı yazıyor mu?')}},
+{madde:'4.2.15.D',has:a=>/^(B01AE07|B01AF0[123])$/.test(a),f(s,a,d,add){
+ if(!s.rap)add('bad','Raporu görünmüyor. Bu ilaç sağlık kurulu raporu ister.');
+ add('see','Rapor 1 yıllık sağlık kurulu raporu mu, üç uzman var mı? Atriyal fibrilasyonda en az biri kardiyoloji veya nöroloji olmalı. 24 aydan sonra uzman hekim raporu yeter.');
+ add('see','Atriyal fibrilasyon raporunda şunlardan en az biri yazıyor mu: inme veya geçici iskemik atak, 75 yaş ve üstü, kalp yetmezliği (NYHA 2 ve üstü), diyabet, hipertansiyon?');
+ add('ask','İlk 24 ay kuruldaki branşların uzmanları yazar, sonra aile hekimi de yazabilir. Varfarin ve INR şartı 19.12.2026’da kalktı, önceki reçetelerde eski kurala bakın.')}},
+{madde:'4.2.15.A',has:a=>/^(B01AC04)/.test(a),f(s,a,d,add){
+ if(!s.rap)add('see','Raporu görünmüyor. Raporsuz yalnızca stent, akut koroner sendrom veya damar girişimi sonrası en fazla 4 haftalık yazılır.');
+ else add('see','Rapor en fazla 12 aylık mı ve tanı uygun mu (koroner, periferik arter hastalığı, iskemik inme, biyoprotez kapak, stent)?')}},
+{madde:'4.2.28.A',has:a=>/^C10AA/.test(a),f(s,a,d,add){
+ if(!s.rap)add('bad','Raporu görünmüyor. Statinler uzman hekim raporu ister.');
+ const hi=mgOf(d.name)>=(a==='C10AA07'?20:40)&&/^C10AA0[1357]$/.test(a);
+ if(hi)add('see','Yüksek doz. Raporu kardiyoloji, kalp damar cerrahisi, endokrinoloji, geriatri, nöroloji veya iç hastalıkları uzmanı mı yazmış?');
+ add('ask','İlk raporda son 6 ayın LDL sonucu aranır: 190 üstü, 160 üstü ve 2 ek risk, 130 üstü ve 3 ek risk, ya da 70 üstü ve diyabet veya damar hastalığı. Yenilemede yeni tetkik istenmez.')}},
+{madde:'4.2.38',has:a=>/^(A10BH|A10BK|A10BD(07|08|10|11|13|15|16|19|20|21|23|25))/.test(a),f(s,a,d,add){
+ if(!s.rap)add('see','Raporu görünmüyor. Raporsuz yalnızca endokrinoloji veya iç hastalıkları uzmanı yazabilir.');
+ else add('see','Raporda metformin ve/veya sülfonilürenin en yüksek dozunda yeterli şeker kontrolü sağlanamadığı yazıyor mu?');
+ if(/^A10B(K|D(15|16|19|20|21|23|25))/.test(a))add('see','Tanı tip 2 diyabet mi? Kalp yetmezliği veya böbrek hastalığı için yazıldıysa ayrı kurala bakın.');
+ if(a==='A10BD19')add('ask','Başka DPP-4, SGLT2 veya GLP-1 ilacıyla birlikte ödenmez.');else if(/^A10BH/.test(a))add('ask','GLP-1 ilacıyla birlikte ödenmez.')}}];
+const yalniz=(madde,re,t,k)=>SUT.push({madde,has:a=>re.test(a),f(s,a,d,add){if(!s.rap)add(k,'Raporu görünmüyor. '+t)}});
+yalniz('4.2.28.B',/^C10AB0[45]$/,'Bu ilaç uzman hekim raporu ister.','bad');yalniz('4.2.28.C',/^(C10AX09|C10BA0[256])$/,'Bu ilaç uzman hekim raporu ister.','bad');yalniz('4.2.34',/^(L04AA31|L04AK02|L04AX07|L03AX13)$/,'Bu ilaç nöroloji raporu ister, reçeteyi de nöroloji yazar.','bad');
+yalniz('EK-4/E madde 3',/^G04CA0[124]$/,'Raporsuz yalnızca üroloji uzmanı yazabilir.','see');yalniz('4.2.35',/^(N03AX16|N02BF02)$/,'Bu ilaç sağlık kurulu raporu ister.','bad');yalniz('donepezil',/^N06DA02$/,'Raporsuz yalnızca nöroloji, geriatri veya psikiyatri uzmanı yazabilir.','see');yalniz('4.2.15.C',/^C01EB17$/,'Bu ilaç kardiyoloji raporu ister.','bad');
+yalniz('4.2.24',/^R03DC03$/,'Raporsuz yalnızca iç hastalıkları, çocuk sağlığı, göğüs hastalıkları veya alerji uzmanı yazabilir.','see');yalniz('4.2.17.A',/^M05BA0[467]$/,'Bu ilaç rapor ister.','bad');yalniz('4.2.2',/^N06AB(03|04|05|06|10)$/,'Raporsuz da ödenir.','ask');
+const RB='Raporsuz yalnızca ',yz=' uzmanı yazabilir.';
+yalniz('4.2.2',/^N05A(H0[234]|L05|X08|X12|X13|X15|E04|E05)$/,RB+'psikiyatri'+yz+' Demansta nöroloji ve geriatri de yazabilir.','see');yalniz('4.2.2',/^N06AX(12|22|26)$/,RB+'psikiyatri'+yz,'see');yalniz('4.2.2',/^N06AX(11|16|17|21)$/,RB+'psikiyatri, nöroloji veya geriatri'+yz,'see');
+yalniz('4.2.25',/^N03AX(09|11|14)$|^N03AG04$/,RB+'nöroloji veya beyin cerrahisi'+yz,'see');yalniz('4.2.25',/^N03AX15$/,RB+'nöroloji'+yz,'see');yalniz('4.2.25',/^N03AX18$/,'Bu ilaç nöroloji raporu ister.','bad');yalniz('4.2.35',/^(N03AX12|N02BF01)$/,'Bu ilaç sağlık kurulu raporu ister.','bad');
+yalniz('4.2.36',/^N04B(C0[45]|D0[23]|B01)$|^N04BA03$/,RB+'nöroloji veya geriatri'+yz,'see');yalniz('4.2.52',/^M04AA03$/,'Bu ilaç uzman hekim raporu ister.','bad');yalniz('4.2.1.A',/^(L04AA13|L04AK01)$/,'Bu ilaç uzman hekim raporu ister.','bad');
+yalniz('4.2.15',/^B01AC2[24]$/,'Raporsuz yalnızca kardiyoloji veya kalp damar cerrahisi 4 haftalık yazabilir.','see');yalniz('4.2.15.F',/^C01EB18$/,'Bu ilaç kardiyoloji raporu ister.','bad');yalniz('4.2.15.B',/^B01AC23$/,'Bu ilaç sağlık kurulu raporu ister.','bad');
+yalniz('4.2.38',/^A10A(B0[456]|D0[45]|E0[456])$|^A10BG03$/,RB+'endokrinoloji, iç hastalıkları, çocuk sağlığı veya kardiyoloji'+yz,'see');yalniz('4.2.11',/^S01E/,RB+'göz hastalıkları'+yz,'see');yalniz('4.2.17.A',/^(M05BX04|G03XC01)$/,'Bu ilaç sağlık kurulu raporu ister.','bad');yalniz('4.2.9',/^(V03AE0[23]|H05BX0[12])$/,'Bu ilaç rapor ister.','bad');
+yalniz('4.2.33.D',/^S01XA18$/,'Bu ilaç göz hastalıkları uzmanının 1 yıllık raporunu ister, reçeteyi de göz hastalıkları uzmanı yazar.','bad');
+SUT.push({madde:'4.2.33.D',has:a=>a==='S01XA20',f(s,a,d,add){if(!s.rap)add('see','Raporsuz göz hastalıkları uzmanı yazabilir. Aile hekimi 1 yıl süreyle, ayda en fazla 1 kutu yazabilir.');if(s.day>14)add('bad','Günde '+say(s.day)+' damla. Etkilenen göze günde en fazla 7 damla ödenir.');else if(s.day>7)add('see','Günde '+say(s.day)+' damla. Bir göze en fazla 7 damla ödenir, iki göz içinse uygundur.')}});
+yalniz('4.2.24',/^R03(AK|AL0[34689]|AC1[238]|BB0[46])/,RB+'göğüs hastalıkları, göğüs cerrahisi, alerji, iç hastalıkları, çocuk sağlığı veya (KOAH’ta) kardiyoloji'+yz,'see');yalniz('4.2.34',/^(L04AA27|L04AE01)$/,'Bu ilaç nöroloji raporu ister, reçeteyi de nöroloji yazar.','bad');
+const packOf=n=>{const m=[...norm(n).matchAll(/(\d{1,3})\s*(?:FILM|FTB|F\.?TB|TB|TAB|TABLET|KAPSUL|KAPS|KAP|DRAJE)(?![A-Z])/g)].pop();return m?+m[1]:0};
+function sutRow(g){const m=g.match(/(?:^|\t)(\d+)\t\/\t(\d+)\t(Günde|Haftada|Ayda|Yılda)\t\/\t(\d{1,2})\tx\t(\d+(?:[.,]\d+)?)\t(.*)$/i);if(!m)return null;
+ const c=m[6].split('\t'),days=+m[2]*({g:1,h:7,a:30,y:365}[m[3][0].toLocaleLowerCase('tr')]||1);
+ return{box:+m[1],day:+m[4]*+m[5].replace(',','.')/days,pack:packOf(c[0]||''),rap:c.slice(1).find(x=>/^\d{2}\.\d{2}(\.\d+)?$/.test(x.trim()))||'',seen:false}}
+function sutOf(d){const s=d.sut,a=atcOf(d);if(!s)return null;const r=SUT.find(x=>a&&x.has(a));const rq=N&&d.tc?repFor(d):null;if(!r&&!s.rap&&!rq)return null;const L=[],add=(k,t)=>L.push([k==='see'&&s.seen?'ok':k,t]);
+ if(s.rap){add('ok','Rapor kodu: '+s.rap);
+  if(!r&&!(s.pack&&ORAL.includes(d.form))){}else if(s.pack&&s.day>0){const lim=Math.ceil(90*s.day/s.pack),g=Math.floor(s.pack*s.box/s.day);add(s.box>lim?'bad':'ok',s.box+' kutu, '+g+' gün yeter. Üç aylık için en fazla '+lim+' kutu.')}else add('ask','Kutu içindeki adet okunamadı, üç aylık sınırı kendiniz hesaplayın.')}
+ if(r){r.f(s,a,d,add);if(s.rap)add('ask','İlk kez yazılıyorsa en fazla bir aylık verilir.')}
+ else add('ask','Bu ilaca özel kural tanımlı değil. Yalnızca kutu ve doz hesabına bakılır.');
+ if(r&&s.rap&&N){const q=repFor(d);if(!q)add('see','Bu hastanın raporuna henüz bakılmadı. Medula’da raporu bir kez açın, sonra program hatırlar.');
+  else{const e=q.e,dt=DT(new Date(q.o.t));for(let i=L.length;i-->2;)if(L[i][0]==='see'||L[i][0]==='ok')L.splice(i,1);let bad=false;const no=t=>{bad=true;add('bad',t)};
+   if(e.en&&e.en<today())no('RAPOR UYGUN DEĞİL. Bakılan raporun süresi '+DT(new Date(e.en))+' tarihinde bitmiş. Yeni rapor varsa bir kez açın.');
+   const z=dozBak(D.filter(x=>x===d||x.sut?.rap&&etkOf(x,e.ad)),q.o.et.filter(x=>x===e||etkOf(d,x.ad)));if(z[0]==='bad')no('RAPOR UYGUN DEĞİL. '+z[1]);else add(z[0]==='ok'?'ok':'see',z[1]);
+   if(e.v==='bad'||e.v==='err')no((e.v==='err'?'RAPORDA HATA VAR. ':'RAPOR UYGUN DEĞİL. ')+e.L.join(' '));
+   if(q.o.bak!==KUR||e.v==='na')add('see','Rapora eski kurallarla bakılmıştı ('+dt+'). Raporu bir kez daha açın.');
+   else if(e.v==='unk')add('see','Raporda kendiniz bakın: '+e.L.join(' '));
+   else if(!bad)add('ok','RAPOR UYGUN. '+dt+' tarihinde bakıldı'+(e.en?', '+DT(new Date(e.en))+' tarihine kadar geçerli.':'.'))}}
+ if(!r&&s.rap&&N){const q=repFor(d);if(!q)add('ask',ETK[a]?'Doz raporla karşılaştırılmadı. Medula’da raporu bir kez açın.':'Program bu ilacın etken maddesini tanımıyor. Raporu açın, hangi ilaç olduğunu bir kez seçin.');
+  else{const e=q.e,z=dozBak(D.filter(x=>x===d||x.sut?.rap&&etkOf(x,e.ad)),q.o.et.filter(x=>x===e||etkOf(d,x.ad)));if(e.en&&e.en<today())add('bad','RAPOR UYGUN DEĞİL. Bakılan raporun süresi '+DT(new Date(e.en))+' tarihinde bitmiş. Yeni rapor varsa bir kez açın.');add(z[0]==='unk'?'see':z[0],z[0]==='bad'?'RAPOR UYGUN DEĞİL. '+z[1]:z[1])}}
+ if(rq?.e.en>=today()){if(!s.rap)add('see','Hastanın bu ilaç için '+DT(new Date(rq.e.en))+' tarihine kadar geçerli raporu var ama reçete satırında rapor kodu yok.');else if(rq.e.en-today()<=30*864e5)add('ask','Raporun bitmesine '+Math.round((rq.e.en-today())/864e5)+' gün kaldı ('+DT(new Date(rq.e.en))+'). Hastaya yenilemesini hatırlatın.')}
+ const [g,m,y]=BAK.split('.'),old=r&&Date.now()-new Date(y,m-1,g)>60*864e5;if(old)add('ask','Bu kurala '+BAK+' tarihinde bakıldı. SUT değişmiş olabilir, doğrulayın.');
+ return{r,L,bad:L.some(x=>x[0]==='bad'),see:L.some(x=>x[0]==='see')}}
+/* Çocuk şurup ve damlalarında aynı “2x1” her çocukta aynı miktar değildir: kayıtlı olsa da her seferinde onay istenir. */
+const LIQ=['Şurup','Ağızdan damla'],liq=d=>{if(LIQ.includes(d.form)){d.loaded=false;d.msg=(d.msg?d.msg+' ':'')+'Miktar “'+(d.amt||'?')+' '+d.unit+'” olarak yazıldı. Çocuklarda doz kiloya göre değişir, reçeteyle karşılaştırın.'}return d};
+const perakende=g=>BAR.test(g)&&!/\t\/\t\d+\t(Günde|Haftada|Ayda|Yılda)\t/i.test(g)&&!g.match(DOSE);
+function parse(txt){const L0=LB.size>0;const L=txt.replace(/\u00a0/g,' ').replace(/ \| /g,'\t').split(/\r?\n/).map(x=>x.trim()).filter(Boolean),hasBar=L.some(x=>BAR.test(x));let seg=[];
+ if(hasBar){for(const l of L){if(BAR.test(l))seg.push(l);else if(seg.length&&seg.at(-1).match(DOSE)){if(l.match(DOSE))seg.push(l)}else if(seg.length)seg[seg.length-1]+='\t'+l}}
+ else seg=L.filter(l=>l.match(DOSE));
+ const UI=/^(seçili( değil)?|işaretli( değil)?|seçilmemiş|evet|hayır|true|false|var|yok|adet|kutu|peşin|nakit|kredi.*|perakende.*|satır.*|(ürün|ilaç) ad[ıi]|barkod.*)$|\s(satır|row)\s-?\d+$/i,ILAC=/\d\s*(MG|MCG|IU|GR|G|ML|TB|FTB)(?![A-Z])|TABLET|KAPSUL|DRAJE|SURUP|DAMLA|SASE|AMPUL|FLAKON|FITIL|OVUL|KREM|MERHEM|POMAD|JEL|SPREY|SUSP/;
+ const puan=c=>{const u=norm(c);return(ILAC.test(u)?100:0)+Math.min(60,(u.match(/[A-Z]/g)||[]).length)};
+ const one=g=>{const cells=g.replace(new RegExp(BAR.source,'g'),'\t').split(/\t+| {2,}/).map(x=>x.trim()).filter(Boolean),doses=[...cells.join('\t').matchAll(DOSE)];
+  /* Medula: “1 | Günde | 3 | 1,0” gibi x işareti olmayan hücreler */
+  if(!doses.length){const m=cells.join('\t').match(/(?:günde|haftada|ayda)\t(\d{1,2})\t(\d+[.,]\d+)(?=\t|$)/i);if(m)doses.push(m)}
+  let name=cells.find(c=>/\p{L}{3,}/u.test(c)&&!/^(günde|haftada|ayda|ağızdan|oral|haricen)/i.test(c))||'';
+  const per0=perakende(g),B0=(g.match(BAR)||[''])[0].replace(/^0/,'');if(per0){const x=LB.get(B0),y=savedFor(B0,'');name=x?x.n:y?y.name:cells.filter(c=>/\p{L}{3,}/u.test(c)&&!UI.test(c)).sort((a,b)=>puan(b)-puan(a))[0]||'';if(!x&&!y&&(L0&&!ILAC.test(norm(name))||/SAMPUAN|SABUN|MACUN|DEODORANT|PARFUM|SPF|GUNES|MASKE|BEBEK BEZI|MENDIL|PREZERVATIF/.test(norm(name))))name=''}
+  const k=name.search(new RegExp(DOSE.source,'i'));if(k>0)name=name.slice(0,k).replace(/(\s+(\d+\s+)?(günde|kutu|adet|haftada|ayda))+\s*$/i,'').trim();
+  /* Medula satırı: adet / periyot birim / n x doz */
+  const M=cells.join('\t').match(/(?:^|\t)(\d+)\t\/\t(\d+)\t(Günde|Haftada|Ayda|Yılda)\t\/\t(\d{1,2})\tx\t(\d+(?:[.,]\d+)?)(?=\t|$)/i);
+  const d=blank(),[form,unit]=formOf(name);Object.assign(d,{name,form,unit,how:'daily'});
+  const rest=g.replace(name,' '),odd=/hafta|\bay(da)?\b/i.test(rest)||/(?<!\d)([2-9]|\d{2,})\s*gün/i.test(rest);
+  if(M){const per=+M[2],day=/^g/i.test(M[3]),wk=/^h/i.test(M[3]),amt=M[5].replace(/[.,]0+$/,'');
+   if(per===1&&(day||wk)&&+M[4]>0&&okAmt(amt)){d.how=wk?'week':'daily';d.n=M[4];d.amt=amt;d.rx=(wk?'hafta ':'')+d.n+'x'+amt;if(wk)d.msg='Reçetede haftalık yazıyor: haftada '+d.n+' x '+amt+'. Hastaya her gün almaması gerektiğini söyleyin.'}
+   else if(per>=1&&+M[4]>0&&okAmt(amt)&&/^(g|h|a|y)/i.test(M[3])){d.how='week';d.per=(per>1?per+' ':'')+M[3].toLocaleUpperCase('tr');d.n=M[4];d.amt=amt;const z=d.per.toLocaleLowerCase('tr');d.rx=z+' '+d.n+'x'+amt;d.msg='Reçetede '+z+' '+d.n+' x '+amt+' yazıyor. Hastaya her gün almaması gerektiğini söyleyin.'}
+   else d.msg='Reçetedeki doz: '+M[2]+' '+M[3].toLocaleLowerCase('tr')+' '+M[4]+' x '+M[5]+'. Etikete kendiniz yazın.'}
+  else if(doses.length===1&&!odd){d.n=doses[0][1];d.amt=doses[0][2].replace(/[.,]0+$/,'');d.rx=d.n+'x'+d.amt}
+  else if(per0)d.msg='Perakende satış. Dozu siz girin, sonra kaydedin. Aynı ilaç bir daha satılınca hazır gelir.';
+  else{if(/hafta/i.test(rest))d.how='week';d.msg=odd?'Kullanım günlük değil gibi görünüyor. Dozu reçeteden kendiniz girin.':'Doz okunamadı. Reçeteden kendiniz girin.'}
+  d.bar=(g.match(BAR)||[''])[0].replace(/^0/,'');const l=savedFor(d.bar,name);
+  if(l&&per0){const z=yeniMi({...fromLib(l),bar:d.bar||l.bar||'',loaded:true,msg:''});z.msg=(z.msg+' Kayıtlı tarifiniz yüklendi. Bu hastaya uygun mu, bakın.').trim();return z}
+  if(l&&!d.rx&&!M&&!doses.length&&!odd)return yeniMi({...fromLib(l),bar:d.bar||l.bar||'',msg:'Ekranda doz görünmüyor. Kayıtlı tarifiniz yüklendi, kontrol edin.'});
+  if(l&&d.rx){if(l.rx===d.rx||(!l.rx&&(l.per||'')===d.per&&l.how===d.how&&l.n===d.n&&fmt(l.amt)===fmt(d.amt)))return yeniMi({...fromLib(l),rx:d.rx,bar:d.bar||l.bar||'',loaded:true,msg:d.how==='week'?d.msg:''});
+   d.msg='Reçetedeki doz ('+d.rx+') kayıtlı tarifinizden farklı. Reçetedeki doz yazıldı, kontrol edin.'}
+  return hint(d)};const gor=new Set();return seg.filter(g=>{if(!perakende(g))return true;const b=g.match(BAR)[0].replace(/^0/,'');return!gor.has(b)&&gor.add(b)}).map(g=>Object.assign(one(g),{sut:sutRow(g)})).filter(d=>d.name).map(d=>{if(!d.unit&&/^A10A/.test(atcOf(d))&&+String(d.amt).replace(',','.')>=4)d.unit='ünite';return d.rx?liq(d):d})}
+function take(txt,go,who=''){let tc='',t8='';[who,tc='',t8='']=who.split('\x01');curTc=tc=tc.slice(1);cur8=t8.slice(1);if(who!==$('pat').value){$('rep').hidden=true;repV=0}printed=false;const a=parse(txt);if(!a.length)return toast('Bu metinde ilaç satırı bulunamadı. Satırlarda ilaç adı ve doz (örneğin 2 x 1) olmalı.');
+ for(const d of a)d.tc=tc;D=a;imported=true;$('inc').hidden=true;$('pat').value=who;if(S.mode!=='label'){S.mode='label';save()}sel=Math.max(0,a.findIndex(d=>!d.loaded));view('vT');cards();if(lastP){const R=repParse(lastP);if(R&&repSame(R)==='ayni')showRep(lastP)}
+ const e=errors(),fresh=a.filter(d=>!d.loaded).length;
+ if(go&&!e.length&&!fresh){$('bPrint').click();return true}
+ toast(a.length+' ilaç alındı. '+(e.length?e.length+' eksik var, tamamlayın.':fresh?'Kontrol edip Yazdır’a basın.':'Hepsi kayıtlı tarifinizle aynı.'))}
+$('bClip').onclick=async()=>{let t;if(N){try{t=await(await post('/clip')).text()}catch{return toast('Programla bağlantı koptu. Yeniden açın.')}return take(t,true)}try{t=await navigator.clipboard.readText()}catch{return toast('Tarayıcı panoyu okuyamadı. Ctrl+V ile yapıştırın.')}take(t,true)};
+document.addEventListener('paste',e=>{const g=e.target;if(/INPUT|TEXTAREA/.test(g.tagName)&&!(g.id==='q'&&parse(e.clipboardData.getData('text')).length))return;e.preventDefault();take(e.clipboardData.getData('text'),false)});
+if(N){const C=N.cfg,hkBad=()=>toast(C.hotkey+' başka bir programda kullanılıyor. Ayarlardan başka kısayol seçin.');
+ const nat=()=>{$('hk').value=C.hotkey;swt('bSil',C.silent);swt('bWatch',C.watch);swt('bBtn',C.button);swt('bUpd',C.update);$('live').hidden=false;$('live').classList.toggle('act',C.watch);$('live').lastElementChild.textContent=(C.watch?'İzleme açık':'İzleme kapalı')+', sürüm '+N.surum;document.querySelector('.hkT').textContent=C.watch?'veya Medula’da reçeteyi açabilirsiniz. Etiketler hazırlanır, siz yazdırırsınız.':'veya Botanik’te satırları seçip '+C.hotkey+' tuşuna basabilirsiniz.'};
+ const put=async()=>{try{const x=await(await post('/config',JSON.stringify(C))).json();nat();if(!x.hotOK)hkBad();if(x.restart){toast('Program yeniden açılıyor. Açılmazsa bu pencereyi kapatın.');await Q;setTimeout(()=>window.close(),1200)}}catch{toast('Ayar kaydedilemedi.')}};
+ $('nat').hidden=$('rSil').hidden=$('gIns').hidden=false;$('ver').textContent='Sürüm '+N.surum;$('rUp').hidden=!N.repo;$('bUpd').onclick=()=>{C.update=!C.update;put()};$('bUpNow').onclick=async()=>{const b=$('bUpNow');b.disabled=true;try{const x=await fetch('/update',{method:'POST',headers:{'X-Token':N.token}}).then(r=>r.json());toast(x.error?'Güncellenemedi: '+x.error+'.':x.n?'Sürüm '+x.n+' indirildi. Programı kapatıp açınca yenilenir.':'En yeni sürümü kullanıyorsunuz.')}catch{toast('Güncelleme denetlenemedi.')}b.disabled=false};if(N.guncel){N.done=true;setTimeout(()=>toast('Program güncellendi, sürüm '+N.surum+'. Masaüstündeki kısayoldan açmaya devam edin.'),600)}$('bBtn').onclick=()=>{C.button=!C.button;put()};
+ const ins=()=>{const x=N.inst;$('insT').textContent=x==='bu'?'Program kurulu. Kısayolu sildiyseniz yeniden ekleyebilirsiniz.':x==='eski'?'Bilgisayarda kurulu bir sürüm var. Açık olan bu sürümle güncelleyin.':'Programı bilgisayara kurar ve masaüstüne “EczaKalfa” kısayolu koyar.';$('bIns').textContent=x==='bu'?'Kısayol ekle':x==='eski'?'Güncelle':'Kur';$('bIns2').hidden=x==='bu'||N.done;$('bIns2').textContent=x==='eski'?'Kurulu programı güncelle':'Masaüstüne kısayol ekle';swt('bAut',N.auto)};
+ const call=async(p,b,ok,f)=>{try{const r=await(await post(p,b)).json();if(r.error)return toast('Yapılamadı: '+r.error);f();ins();toast(ok)}catch{toast('Programla bağlantı koptu. Yeniden açın.')}};
+ $('bIns').onclick=$('bIns2').onclick=()=>call('/install','','Hazır. Bundan sonra masaüstündeki “EczaKalfa” kısayolundan açın.',()=>{N.done=true;if(N.inst==='yok')N.inst='eski'});
+ $('bAut').onclick=()=>call('/autostart',N.auto?'0':'1',N.auto?'Kendiliğinden başlatma kapatıldı.':'Windows açılınca program da açılacak.',()=>{N.auto=!N.auto});ins();$('bWatch').onclick=()=>{C.watch=!C.watch;put()};$('bProbe').onclick=()=>{$('bProbe').disabled=true;toast('6 saniye içinde Medula veya Botanik penceresine geçin.');post('/probe').catch(()=>{$('bProbe').disabled=false})};$('bPb').onclick=()=>navigator.clipboard.writeText($('pb').textContent).then(()=>toast('Sonuç kopyalandı.'),()=>toast('Kopyalanamadı. Metni seçip Ctrl+C yapın.'));nat();if(!N.hotOK)hkBad();
+ $('hk').onchange=e=>{C.hotkey=e.target.value;put()};$('bSil').onclick=()=>{C.silent=!C.silent;put()};
+ const E=new EventSource('/events?t='+N.token);E.onerror=()=>toast('Programla bağlantı koptu. Pencereyi kapatıp yeniden açın.');
+  E.onmessage=e=>{const m=JSON.parse(e.data);
+  if(m.type==='probe'){$('pb').textContent=m.text;$('pb').hidden=$('bPb').hidden=false;$('bProbe').disabled=false;view('vS');$('pb').scrollIntoView({block:'center'});return}
+  if(m.type==='rapor'){view('vT');showRep(JSON.parse(m.text));$('desk').scrollTop=0;return}
+  if(m.type==='guncelleme'){toast('Sürüm '+m.text+' indirildi. Programı kapatıp açınca yenilenir.');return}
+  if(m.type==='raporson'){repV=0;lastP=null;tell();return}
+  const pr=(m.type==='auto'||m.type==='rx')&&m.text.split('\n').every(perakende);if((m.type==='auto'||m.type==='rx')&&!pr)record(m.text,(q=>q[1]||q[0])((m.who||'').split('\x01')));
+  if(m.type==='auto'){const a=parse(m.text);if(!a.length||(m.text+m.who===lastAuto&&D.length))return;lastAuto=m.text+m.who;
+   if(pr&&imported&&D.length&&D.every(d=>!d.tc)){/* satışa ürün eklendikçe yazılan dozlar korunur */
+    const yb=new Set(a.map(d=>d.bar)),ort=D.filter(d=>yb.has(d.bar));if(ort.length){const es=new Set(ort.map(d=>d.bar)),yeni=a.filter(d=>!es.has(d.bar));if(!yeni.length&&ort.length===D.length)return;D=[...ort,...yeni];printed=false;if(yeni.length)sel=ort.length;view('vT');cards();if(yeni.length)toast(yeni.length+' ürün eklendi.');return}}
+   /* elle başlanmış veya değiştirilmiş işin üstüne yazma; kalıcı bildirim göster */
+   if(D.length&&(!imported||D.some(d=>d.dirty))){$('incT').textContent='Ekranda yeni reçete var: '+a.length+' ilaç';$('inc').hidden=false;$('incB').onclick=()=>take(m.text,false,m.who);return}
+   take(m.text,false,m.who);return}if(m.type==='rx'){const p=take(m.text,true,m.who);if(!(p===true&&C.silent))post('/front').catch(()=>{})}else toast('Seçili satır kopyalanamadı. Botanik’te ilaç satırlarını seçip yeniden deneyin.')}}
+/* arama ve okutma */
+let R=[],cur=0;
+function scan(v){const t=v.replace(/[\x00-\x1f]/g,'').replace(/^\]d2/i,'').trim(),m=t.match(/^\(?01\)?(\d{14})/)||t.match(/^0?(\d{13})$/);return m?m[1].replace(/^0/,''):''}
+function find(v){const w=norm(v).split(/\s+/).filter(Boolean);if(!w.length||w.join('').length<2)return[];const hit=n=>w.every(x=>n.includes(x)),sc=n=>n.startsWith(w[0])?0:n.includes(' '+w[0])?1:2;
+ const a=S.lib.filter(x=>hit(norm(x.name))).map(x=>({n:x.name,b:x.bar||'',saved:true})),have=new Set(a.map(x=>x.b).filter(Boolean)),b=[];
+ for(const x of L)if(!have.has(x.b)&&hit(x.k))b.push(x);
+ return [...a,...b.sort((p,q)=>sc(p.k)-sc(q.k)||p.n.localeCompare(q.n,'tr'))].slice(0,40)}
+function show(){$('res').hidden=!R.length;$('q').setAttribute('aria-expanded',!!R.length);$('res').innerHTML=R.map((x,i)=>`<button role="option" data-k="${i}" aria-selected="${i===cur}" class="${i===cur?'cur':''}"><span>${esc(x.n)}</span><small>${x.saved?'Kayıtlı tarif':esc(byAtc(x.a||''))} ${esc(x.b)}</small></button>`).join('');$('res').children[cur]?.scrollIntoView({block:'nearest'})}
+function pick(x){printed=false;imported=false;R=[];show();$('q').value='';$('q').focus();
+ {const k=x.b?D.findIndex(d=>d.bar===x.b):-1;if(k>=0){go(k);return toast((x.n||'Bu ilaç')+' zaten listede.')}}
+ const l=savedFor(x.b,x.n),d=l?yeniMi({...fromLib(l),bar:x.b||l.bar||'',loaded:true}):(()=>{const d=blank(),[form,unit]=formOf(x.n);return hint(Object.assign(d,{name:x.n,bar:x.b,form,unit}))})();
+ const i=D.findIndex(d=>!d.name.trim()&&!d.on.some(Boolean)&&!d.amt&&!d.bar);if(i<0){D.push(d);sel=D.length-1}else{D[i]=d;sel=i}cards();
+ toast(l?l.name+' kayıtlı tarifiyle eklendi.':x.n?x.n+' eklendi. Dozunu girin.':'Bu barkod listede yok. İlaç adını yazıp tarifi kaydedin, sonra okutunca tanınır.')}
+$('q').oninput=()=>{cur=0;R=scan($('q').value)||/^\(?01\)?\d{6,}/.test($('q').value)?[]:find($('q').value);show()};
+$('q').onkeydown=e=>{if(e.ctrlKey&&!/^[acvxz]$/i.test(e.key)){e.preventDefault();return}
+ if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(R.length){cur=(cur+(e.key==='ArrowDown'?1:R.length-1))%R.length;show()}}
+ else if(e.key==='Escape'){R=[];show()}
+ else if(e.key==='Enter'){e.preventDefault();const v=$('q').value,b=scan(v);
+  if(b){const x=LB.get(b),l=savedFor(b,'');pick({n:x?x.n:l?l.name:'',b})}
+  else if(/^\W*\d{8,}/.test(v)){$('q').select();toast('Kod okunamadı. Yeniden okutun.')}
+  else if(R[cur])pick(R[cur]);else if(v.trim())toast(L.length?'Bu adla ilaç bulunamadı.':'İlaç bulunamadı. Önce ilaç listesini indirin.')}};
+$('res').onclick=e=>{const b=e.target.closest('[data-k]');if(b)pick(R[+b.dataset.k])};
+document.addEventListener('click',e=>{if(!e.target.closest('#find')){R=[];show()}});
+/* odak bir alanda değilken okutulan kod arama kutusuna gider */
+document.addEventListener('keydown',e=>{if(e.key.length===1&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&e.key!==' '&&!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)){view('vT');$('q').focus()}});
+function setList(x){setTimeout(()=>{if(L.length)for(const d of D)if(d.name&&!d.loaded&&!d.ok&&!d.dirty&&(!d.what||!d.info)){const m=d.meal;hint(d);d.meal=d.meal||m}if(D.length)cards()});L=(x.items||[]).map(d=>({...d,a:atcTemiz(d.a),k:norm(d.n)}));LB=new Map(L.map(d=>[d.b,d]));MB=new Map();{const g=new Map();for(const d of L)if(d.a){const m=marka(d.n);if(m.length>3)(g.get(m)||g.set(m,new Set).get(m)).add(d.a)}for(const [m,s] of g){const a=[...s];let k=a[0];while(k.length>2&&!a.every(x=>x.startsWith(k)))k=k.slice(0,-1);if(k.length>=4||a.length===1&&k.length===3)MB.set(m,k)}}
+ const bos=L.filter(d=>!byAtc(txtAtc({bar:d.b,name:d.n}))&&!kelime({name:d.n}));$('eks').hidden=!L.length;$('eks').textContent=bos.length?'Açıklaması olmayan '+bos.length+' ilaç var: '+[...new Set(bos.map(d=>d.n))].slice(0,30).join(', ')+(bos.length>30?' …':''):'Listedeki bütün ilaçların açıklaması var.';$('lst').textContent=L.length?L.length.toLocaleString('tr-TR')+' ilaç yüklü (TİTCK listesi, '+x.date+' tarihinde alındı).':N?'İlaç listesi henüz yok. Bir kez indirin, sonra isim, barkod ve karekodla arayabilirsiniz.':'Kayıtlı tariflerinizde arar.';$('bDl2').hidden=!N||!!L.length;$('bDl').textContent=L.length?'Listeyi güncelle':'İlaç listesini indir'}
+setList({});
+if(N){$('lstB').hidden=false;
+ const load=async(p,b)=>{$('bDl').disabled=$('bUp').disabled=true;$('lst').textContent='Liste alınıyor, bir iki dakika sürebilir…';let er='';try{const x=await(await post(p,b)).json();if(x.error)er=x.error;else{setList(x);toast(L.length+' ilaç yüklendi.')}}catch{er='programla bağlantı koptu'}
+  if(er){$('lst').innerHTML='Liste alınamadı: '+esc(er)+'. <a href="https://www.titck.gov.tr/dinamikmodul/43" target="_blank" rel="noopener">TİTCK sayfasından</a> en üstteki XLSX dosyasını indirip “Dosyadan yükle”ye basın.'}$('bDl').disabled=$('bUp').disabled=false;return er};
+ fetch('/list?t='+N.token).then(r=>r.json()).then(async x=>{setList(x);const m=String(x.date||'').match(/^(\d\d)\.(\d\d)\.(\d{4})/),eski=m&&Date.now()-new Date(m[3],m[2]-1,m[1])>30*864e5;if(L.length&&!eski)return;const var0=L.length;if(!var0)toast('İlaç listesi indiriliyor, bir iki dakika sürebilir.');
+  const er=await load('/list/download','');if(er){if(var0)setList(x);else toast('İlaç listesi indirilemedi. Ayarlar’dan yeniden deneyin.')}else if(D.length)lastAuto=''}).catch(()=>toast('İlaç listesi okunamadı.'));
+ $('bDl').onclick=()=>load('/list/download','');$('bDl2').onclick=()=>{view('vS');$('lst').scrollIntoView({block:'center'});$('bDl').click()};$('bUp').onclick=()=>$('fUp').click();$('fUp').onchange=e=>{const f=e.target.files[0];if(f)load('/list/upload',f);e.target.value=''}}
+$('wl').innerHTML=[...new Set(Object.values(KNOW).map(x=>x[0]))].map(x=>`<option value="${x}">`).join('');
+if(!S.name.trim()){$('ilk').hidden=false;$('ilkA').focus();$('ilk').firstElementChild.onsubmit=e=>{e.preventDefault();const a=$('ilkA').value.trim();if(!a)return;S.name=a;S.tel=$('ilkT').value.trim();save();fields();cards();$('ilk').hidden=true;$('q').focus()}}
+fields();lib();cards();view('vT');
+}</script></body></html>

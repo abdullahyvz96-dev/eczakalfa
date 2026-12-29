@@ -1,0 +1,19 @@
+1 ICON "app.ico"
+1 VERSIONINFO
+FILEVERSION 31,0,0,0
+PRODUCTVERSION 31,0,0,0
+BEGIN
+ BLOCK "StringFileInfo"
+ BEGIN
+  BLOCK "041F04B0"
+  BEGIN
+   VALUE "FileDescription", "EczaKalfa - eczane etiket programi"
+   VALUE "ProductName", "EczaKalfa"
+   VALUE "FileVersion", "31"
+  END
+ END
+ BLOCK "VarFileInfo"
+ BEGIN
+  VALUE "Translation", 0x041F, 1200
+ END
+END
