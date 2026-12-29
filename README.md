@@ -9,7 +9,7 @@ Eczaneler için ücretsiz, açık kaynak ilaç kullanım etiketi programı (Wind
 
 ## Kurulum
 
-1. [EczaKalfa.exe dosyasını indirin](https://github.com/abdullahyvz96-dev/eczakalfa/releases/download/s36/EczaKalfa.exe) ve açın.
+1. [EczaKalfa.exe dosyasını indirin](https://github.com/abdullahyvz96-dev/eczakalfa/releases/latest/download/EczaKalfa.exe) ve açın.
 2. Eczanenizin adını yazın.
 3. **Ayarlar > Kur** ile bilgisayara kurun. Yeni sürümler bundan sonra kendiliğinden iner.
 
@@ -42,7 +42,7 @@ Go ile yazılmıştır, dış bağımlılığı yoktur.
 1. Değişikliği yapın ve `main.go` içindeki `surum` sayısını bir artırın.
 2. GitHub testleri çalıştırır ve programı **ön sürüm** (Pre-release) olarak yayımlar. Bu aşamada kimseye inmez.
 3. Ön sürümü kendi eczanenizde deneyin.
-4. Releases sayfasında sürümü düzenleyip **Set as the latest release** seçin. Bütün eczanelere en geç 6 saatte iner, program bir sonraki açılışta yenilenir.
+4. Releases sayfasında sürümü düzenleyin, **Release label** altında **None** (veya **Latest**) seçip **Update release** düğmesine basın. Bütün eczanelere en geç 6 saatte iner, program bir sonraki açılışta yenilenir.
 
 Hata bildirirken hasta adı, T.C. kimlik numarası veya bunların göründüğü ekran görüntüsü eklemeyin.
 
