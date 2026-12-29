@@ -1,7 +1,7 @@
 1 ICON "app.ico"
 1 VERSIONINFO
-FILEVERSION 37,0,0,0
-PRODUCTVERSION 37,0,0,0
+FILEVERSION 38,0,0,0
+PRODUCTVERSION 38,0,0,0
 BEGIN
  BLOCK "StringFileInfo"
  BEGIN
@@ -9,8 +9,8 @@ BEGIN
   BEGIN
    VALUE "FileDescription", "EczaKalfa - eczane etiket programi"
    VALUE "ProductName", "EczaKalfa"
-   VALUE "FileVersion", "37"
-   VALUE "ProductVersion", "37"
+   VALUE "FileVersion", "38"
+   VALUE "ProductVersion", "38"
   END
  END
  BLOCK "VarFileInfo"
