@@ -9,15 +9,15 @@ Eczaneler için ücretsiz, açık kaynak ilaç kullanım etiketi programı (Wind
 
 ## Kurulum
 
-1. Bu sayfanın sağındaki **Releases** bölümünden son sürümün `EczaKalfa.exe` dosyasını indirip açın.
+1. [EczaKalfa.exe dosyasını indirin](https://github.com/abdullahyvz96-dev/eczakalfa/releases/latest/download/EczaKalfa.exe) ve açın.
 2. Eczanenizin adını yazın.
 3. **Ayarlar > Kur** ile bilgisayara kurun. Yeni sürümler bundan sonra kendiliğinden iner.
 
-Program henüz dijital imzalı değildir. Windows ilk açılışta "Windows kişisel bilgisayarınızı korudu" uyarısı gösterebilir. Dosyayı yalnızca bu sayfadan indirin.
+Program henüz dijital imzalı değildir. Windows ilk açılışta "Windows kişisel bilgisayarınızı korudu" uyarısı gösterebilir: **Ek bilgi > Yine de çalıştır**. Dosyayı yalnızca bu sayfadan indirin.
 
 ## Sorumluluk
 
-Program yardımcı bir araçtır, tıbbi cihaz değildir. Doz, açıklama ve SUT sonucu her reçetede eczacı tarafından kontrol edilmelidir. "Uygun" sonucu ödeme garantisi değildir. Açıklama metinleri prospektüsün yerini tutmaz. Programın SGK, Medula, TİTCK, TEB veya Botanik ile bağlantısı yoktur.
+Program yardımcı bir araçtır, tıbbi cihaz değildir. Doz, açıklama ve SUT sonucu her reçetede eczacı tarafından kontrol edilmelidir. "Uygun" sonucu ödeme garantisi değildir. EK-4/D, E ve F listelerindeki şartlar denetlenmez. Azami doz tablosu yetişkinler içindir ve genel bilgiyle hazırlanmıştır, çocuk hastada geçerli değildir. Açıklama metinleri prospektüsün yerini tutmaz. Programın SGK, Medula, TİTCK, TEB veya Botanik ile bağlantısı yoktur.
 
 ## Gizlilik
 
