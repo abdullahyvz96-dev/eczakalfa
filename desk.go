@@ -293,7 +293,12 @@ var (
 	iidFile   = syscall.GUID{Data1: 0x0000010B, Data4: [8]byte{0xC0, 0, 0, 0, 0, 0, 0, 0x46}}
 )
 
+var testKlasor string // testler gerçek masaüstüne dokunmasın
+
 func folder(id *syscall.GUID) string {
+	if testKlasor != "" {
+		return testKlasor
+	}
 	var p uintptr
 	r, _, _ := pKnown.Call(uintptr(unsafe.Pointer(id)), 0, 0, uintptr(unsafe.Pointer(&p)))
 	if failed(r) || p == 0 {
@@ -376,6 +381,9 @@ func makeLink(at, target string) error {
 }
 
 func install() error {
+	if deneme {
+		return errDeneme
+	}
 	me, err := os.Executable()
 	if err != nil {
 		return err
@@ -413,6 +421,9 @@ var wipe bool // kaldırırken kayıtların da silinmesi istendi
 
 // uninstall: kurulu kopyayı ve kısayolları kaldırır. Kayıtlara dokunmaz.
 func uninstall() error {
+	if deneme {
+		return errDeneme
+	}
 	to := installedPath()
 	if !filepath.IsAbs(to) || !fileExists(to) {
 		return errors.New("program bilgisayara kurulu değil")
@@ -461,6 +472,9 @@ func autoUpdate() bool {
 }
 
 func setAutostart(on bool) error {
+	if deneme {
+		return errDeneme
+	}
 	if !on {
 		if err := os.Remove(startLink()); err != nil && !os.IsNotExist(err) {
 			return err

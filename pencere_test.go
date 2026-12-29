@@ -23,7 +23,7 @@ func TestSatisPenceresi(t *testing.T) {
 			r, _, _ := pMkWin.Call(0, uintptr(unsafe.Pointer(u16(cls))), uintptr(unsafe.Pointer(u16(txt))), st, uintptr(x), uintptr(y), uintptr(w), uintptr(h), par, 0, 0, 0)
 			return r
 		}
-		top := mk("Static", "Botanik deneme", 0, 50, 50, 800, 500)
+		top := mk("Static", "Pencere testi", 0, 50, 50, 800, 500)
 		form := func(bar, ad string) uintptr {
 			f := mk("Static", "", top, 0, 0, 780, 440)
 			g := mk("Static", "", f, 10, 60, 700, 300)

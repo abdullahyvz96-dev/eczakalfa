@@ -176,6 +176,9 @@ func TestSatisHizi(t *testing.T) {
 
 func TestKaldir(t *testing.T) {
 	l, a := t.TempDir(), t.TempDir()
+	testKlasor = t.TempDir()
+	defer func() { testKlasor = "" }()
+	os.WriteFile(deskLink(), nil, 0o644)
 	t.Setenv("LOCALAPPDATA", l)
 	t.Setenv("APPDATA", a)
 	if uninstall() == nil {
@@ -186,7 +189,7 @@ func TestKaldir(t *testing.T) {
 	os.WriteFile(filepath.Join(l, "baska.txt"), nil, 0o644)
 	d := filepath.Join(a, "EczaKalfa")
 	os.MkdirAll(d, 0o700)
-	if err := uninstall(); err != nil || fileExists(filepath.Dir(installedPath())) || !fileExists(d) || !fileExists(filepath.Join(l, "baska.txt")) {
+	if err := uninstall(); err != nil || fileExists(deskLink()) || fileExists(filepath.Dir(installedPath())) || !fileExists(d) || !fileExists(filepath.Join(l, "baska.txt")) {
 		t.Fatal("kaldırma", err)
 	}
 	wipeData(a) // kendi klasörü dışında hiçbir şeyi silmemeli

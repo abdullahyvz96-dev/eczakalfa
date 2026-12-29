@@ -14,6 +14,7 @@ import (
 	"os/exec"
 	"path/filepath"
 	"runtime"
+	"slices"
 	"strconv"
 	"strings"
 	"sync"
@@ -22,8 +23,8 @@ import (
 	"unsafe"
 )
 
-const addr = "127.0.0.1:48317"
-const title = "EczaKalfa"
+var addr = "127.0.0.1:48317"
+var title = "EczaKalfa"
 
 // eskiBaslik: pencere başlığı önceki sürümlerden birine mi ait.
 func eskiBaslik(t string) bool { return t == "tarifEt" || t == "İlaç tarif programı" }
@@ -351,7 +352,10 @@ func dataDir(base string) string {
 }
 
 func main() {
-	noBrowser := len(os.Args) > 1 && os.Args[1] == "-penceresiz" // yalnızca deneme için
+	noBrowser := slices.Contains(os.Args[1:], "-penceresiz") // yalnızca deneme için
+	if slices.Contains(os.Args[1:], "-gelistir") {
+		denemeModu()
+	}
 	ln, err := net.Listen("tcp", addr)
 	if err != nil {
 		v := running()
@@ -376,12 +380,14 @@ func main() {
 		msgBox("Program açılamadı. Bilgisayarı yeniden başlatıp tekrar deneyin.\n\n" + err.Error())
 		return
 	}
-	dir = dataDir(os.Getenv("APPDATA"))
+	if !deneme {
+		dir = dataDir(os.Getenv("APPDATA"))
+	}
 	if err := os.MkdirAll(dir, 0o700); err != nil {
 		msgBox("Kayıt klasörü açılamadı: " + err.Error())
 		return
 	}
-	updated := autoUpdate()
+	updated := !deneme && autoUpdate()
 	json.Unmarshal(readJSON("ayar.json"), &cfg)
 	if _, ok := hotkeys[cfg.Hotkey]; !ok {
 		cfg.Hotkey = "Ctrl+Shift+E"
@@ -416,7 +422,7 @@ func main() {
 		w.Header().Set("Content-Type", "text/html; charset=utf-8")
 		w.Header().Set("Cache-Control", "no-store")
 		w.Header().Set("X-Frame-Options", "DENY")
-		io.WriteString(w, strings.Replace(page, "<!--NATIVE-->", "<script>window.NATIVE="+string(j)+"</script>", 1))
+		io.WriteString(w, strings.Replace(sayfa(), "<!--NATIVE-->", "<script>window.NATIVE="+string(j)+"</script>", 1))
 	})
 	mux.HandleFunc("GET /events", func(w http.ResponseWriter, r *http.Request) {
 		if r.URL.Query().Get("t") != token {
@@ -608,7 +614,9 @@ func main() {
 		w.Header().Set("Content-Type", "application/json")
 		json.NewEncoder(w).Encode(o)
 	})
-	go updateLoop()
+	if !deneme {
+		go updateLoop()
+	}
 	go watchLoop()
 	go buttonLoop()
 	go http.Serve(ln, http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
