@@ -32,7 +32,7 @@ Go ile yazılmıştır, dış bağımlılığı yoktur.
 | Dosya | İçerik |
 |---|---|
 | `index.html` | Arayüz, açıklama metinleri (`METIN`, `METIN2`), SUT kuralları (`SUT`, `RK`) |
-| `watch.go`, `ie.go` | Medula ve Botanik ekranını okuma |
+| `watch.go`, `ie.go`, `hizli.go` | Medula ve Botanik ekranını okuma |
 | `list.go` | TİTCK ilaç listesi |
 | `guncel.go` | Otomatik güncelleme |
 | `desk.go`, `main.go` | Pencere, kısayol, kayıtlar |

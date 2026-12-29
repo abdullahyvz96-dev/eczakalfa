@@ -205,6 +205,9 @@ type reader struct {
 	tail           []string // etkin madde başlığından sonraki metinler (ilaç adları, hasta bilgisi yok)
 	html           int
 	head           []string // görülen sabit Medula başlıkları (hasta bilgisi değil)
+	bars           []cell   // okunan barkodların yerleri
+	grids          map[uintptr]*grid
+	full           bool // bu turda ızgara kısayolu kullanma
 }
 
 func newReader() (*reader, error) {
@@ -223,12 +226,12 @@ func newReader() (*reader, error) {
 	for _, p := range []uintptr{30001, 30003, 30005, 30045} { // konum, tür, ad, değer
 		q.call(3, p)
 	}
-	return &reader{uia: u, cond: c, req: q}, nil
+	return &reader{uia: u, cond: c, req: q, grids: map[uintptr]*grid{}}, nil
 }
 
 // rows: penceredeki metinleri ekrandaki satırlarına göre birleştirir.
 func (d *reader) rows(h uintptr) ([]string, int, error) {
-	d.who, d.rep = "", ""
+	d.who, d.rep, d.bars = "", "", nil
 	var el, arr com
 	if r := d.uia.call(6, h, uintptr(unsafe.Pointer(&el))); failed(r) || el == 0 {
 		return nil, 0, fmt.Errorf("pencere okunamadı (%08x)", uint32(r))
@@ -287,6 +290,9 @@ func (d *reader) rows(h uintptr) ([]string, int, error) {
 			continue
 		}
 		cs = append(cs, cell{rc[0], rc[1], rc[2], rc[3], s})
+		if ht <= 60 && rowBar.MatchString(s) {
+			d.bars = append(d.bars, cs[len(cs)-1])
+		}
 	}
 	doc = leaves(doc)
 	d.who, d.rep = patientDoc(doc), reportDoc(doc)
@@ -724,10 +730,20 @@ func report(d *reader) string {
 	if strings.HasPrefix(t, title) || eskiBaslik(t) {
 		return "Etkin pencere bu programdı. Düğmeye bastıktan sonra 6 saniye içinde Medula veya Botanik penceresine geçin."
 	}
+	t0 := time.Now()
+	d.full = true
 	rows, n, err := d.deep(h)
+	d.full = false
+	t1 := time.Now()
 	hit := drugRows(rows)
+	kisa := 0
+	if x, _ := d.quick(h); len(x) > 0 {
+		kisa = len(x)
+	}
+	t2 := time.Now()
 	var s strings.Builder
 	fmt.Fprintf(&s, "Program: %s\nİzlenen pencere: %v\nOkunan öğe: %d, barkodlu satır: %d, hasta bulundu: %v, rapor ekranı: %v\n", exe, watched(t, exe), n, len(hit), d.who != "", d.rep != "")
+	fmt.Fprintf(&s, "Tam okuma: %d ms, yalnızca satış tablosu: %d ms (%d satır)\n", t1.Sub(t0).Milliseconds(), t2.Sub(t1).Milliseconds(), kisa)
 	fmt.Fprintf(&s, "Gömülü tarayıcı: %v, doğrudan okunan: %d\nÖğe türleri: %v\nBaşlıklar: %s\n", kidClass, d.html, d.kind, strings.Join(d.head, ", "))
 	if d.rep != "" {
 		t := strings.Join(d.tail, " | ")
@@ -788,6 +804,9 @@ func browserClass(c string) bool {
 
 // deep: pencereyi, bir şey bulunamazsa içine gömülü tarayıcıyı doğrudan okur.
 func (d *reader) deep(h uintptr) ([]string, int, error) {
+	if x, n := d.quick(h); len(x) > 0 {
+		return x, n, nil
+	}
 	kids, kidClass = nil, map[string]int{}
 	pEnumChild.Call(h, kidCB, 0)
 	ks := kids
@@ -812,8 +831,16 @@ func (d *reader) deep(h uintptr) ([]string, int, error) {
 	}
 	rows, n, err := d.rows(h)
 	d.html = seen
-	if err != nil || d.rep != "" || len(drugRows(rows)) > 0 {
+	if err != nil || d.rep != "" {
 		return rows, n, err
+	}
+	if x := drugRows(rows); len(x) > 0 {
+		if !medRow.MatchString(x[0]) {
+			if y := d.learn(h); len(y) > 0 {
+				return y, n, nil
+			}
+		}
+		return rows, n, nil
 	}
 	who, kind, head := d.who, d.kind, d.head
 	for i, k := range ks {
@@ -855,6 +882,7 @@ func readDrugs(d *reader) string {
 	d.seenRep = ""
 	found = nil
 	pEnumWin.Call(findCB, 0) // üstteki pencereden alttakine doğru gelir
+	var bos []uintptr        // okunan ama ilaç satırı olmayan üst pencereler
 	for i, h := range found {
 		if i == 10 {
 			break
@@ -867,9 +895,13 @@ func readDrugs(d *reader) string {
 			if d.seenRep != "" && len(x) > 0 && !medRow.MatchString(x[0]) {
 				continue
 			}
+			if len(x) > 0 && isSale(x) && hiddenBy(h, bos) {
+				continue // altta kalmış eski satış penceresi
+			}
 			if len(x) > 0 {
 				return d.who + "\x00" + strings.Join(x, "\n")
 			}
+			bos = append(bos, h)
 		}
 	}
 	return ""
@@ -896,6 +928,8 @@ func watchLoop() {
 	d, err := newReader()
 	last, pend := "", ""
 	lastRep, pendRep := "", ""
+	sale := false
+	var gate pace
 	for {
 		select {
 		case c := <-ask:
@@ -914,16 +948,26 @@ func watchLoop() {
 			}
 			front()
 			continue
-		case <-time.After(900 * time.Millisecond):
+		case <-time.After(250 * time.Millisecond):
 		}
 		mu.Lock()
 		on := cfg.Watch && len(clients) > 0
 		mu.Unlock()
 		if !on || err != nil {
-			last, pend = "", ""
+			last, pend, sale = "", "", false
+			gate = pace{}
 			continue
 		}
+		fp := look()
+		now := time.Now()
+		go1, full := gate.due(now, fp)
+		if !go1 {
+			continue
+		}
+		d.full = full
 		s := readDrugs(d)
+		d.full = false
+		gate.done(now, time.Now(), fp)
 		if p := d.seenRep; p != "" && p == pendRep && p != lastRep {
 			lastRep = p
 			send("rapor", p)
@@ -931,14 +975,20 @@ func watchLoop() {
 			lastRep = ""
 			send("raporson", "")
 		}
+		gate.again = d.seenRep != pendRep || s != pend // değişikliği hemen bir kez daha oku
 		pendRep = d.seenRep
-		// Ekran iki okumada aynı kalınca gönder; yarım yüklenen reçete alınmasın.
-		if s != "" && s == pend && s != last {
-			last = s
+		_, body, _ := strings.Cut(s, "\x00")
+		isS := s != "" && isSale(strings.Split(body, "\n"))
+		// Reçete, ekran iki okumada aynı kalınca gider; yarım yüklenen reçete alınmasın. Satış satır satır büyür, beklemez.
+		if s != "" && (s == pend || isS) && s != last {
+			last, sale = s, isS
 			send("auto", s)
 		}
 		if s == "" && pend == "" {
-			last = ""
+			if sale {
+				send("satisson", "")
+			}
+			last, sale = "", false
 		}
 		pend = s
 	}

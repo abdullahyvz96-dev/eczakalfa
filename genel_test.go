@@ -11,6 +11,7 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+	"time"
 )
 
 // Örnekler uydurmadır, gerçek hasta bilgisi içermez.
@@ -129,5 +130,46 @@ func TestAdDegisikligi(t *testing.T) {
 		if b, _ := os.ReadFile(filepath.Join(g, "kayitlar.json")); g != filepath.Join(d, "EczaKalfa") || string(b) != `{"name":"X"}` || fileExists(filepath.Join(d, a[0])) {
 			t.Fatal(a, g, string(b))
 		}
+	}
+}
+
+func TestSatisHizi(t *testing.T) {
+	if !isSale([]string{"8699543010021\tÖRNEK 25 MG\t1\t45,90"}) || isSale([]string{"8699543010021\tÖRNEK\t2 x 1"}) || isSale([]string{"8699543010021\t1\t/\t1\tGünde\t/\t2\tx\t1"}) {
+		t.Fatal("satış ayrımı")
+	}
+	w, h := 640, 160
+	px := make([]uint32, w*h)
+	a := tiles(px, w, h)
+	for y := 20; y < 34; y++ {
+		px[y*w+100] = 0xffffff // imleç
+	}
+	if changed(a, tiles(px, w, h)) {
+		t.Fatal("imleç değişiklik sayıldı")
+	}
+	for x := 0; x < w; x += 3 {
+		px[50*w+x] = 0xffffff // yeni satır
+	}
+	if !changed(a, tiles(px, w, h)) || !changed(a, nil) || !changed(nil, a) {
+		t.Fatal("yeni satır görülmedi")
+	}
+	var p pace
+	t0 := time.Unix(1000, 0)
+	if r, f := p.due(t0, a); !r || !f {
+		t.Fatal("ilk okuma")
+	}
+	p.done(t0, t0.Add(400*time.Millisecond), a)
+	at := func(ms int, fp []uint32) string {
+		r, f := p.due(p.end.Add(time.Duration(ms)*time.Millisecond), fp)
+		return fmt.Sprint(r, f)
+	}
+	b := tiles(px, w, h)
+	if at(1500, a) != "false false" || at(300, b) != "false false" || at(900, b) != "true false" || at(5000, a) != "true true" {
+		t.Fatal(at(1500, a), at(300, b), at(900, b), at(5000, a))
+	}
+	if !covers([4]int32{0, 0, 100, 100}, [4]int32{0, 0, 100, 150}) || covers([4]int32{0, 0, 40, 100}, [4]int32{0, 0, 100, 100}) {
+		t.Fatal("örtme")
+	}
+	if x := shot(0, 0, 200, 100); len(x) != 4*7 {
+		t.Fatal("ekran özeti alınamadı", len(x))
 	}
 }

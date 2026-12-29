@@ -23,7 +23,7 @@ jobs:
       - name: Denetle ve test et
         run: |
           go vet -unsafeptr=false .
-          go test ./...
+          go test -v ./...
       - name: Derle ve yayımla
         env:
           GH_TOKEN: ${{ github.token }}

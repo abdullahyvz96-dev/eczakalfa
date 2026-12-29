@@ -959,7 +959,8 @@ function parse(txt){const L0=LB.size>0;const L=txt.replace(/\u00a0/g,' ').replac
   if(l&&d.rx){if(l.rx===d.rx||(!l.rx&&(l.per||'')===d.per&&l.how===d.how&&l.n===d.n&&fmt(l.amt)===fmt(d.amt)))return yeniMi({...fromLib(l),rx:d.rx,bar:d.bar||l.bar||'',loaded:true,msg:d.how==='week'?d.msg:''});
    d.msg='Reçetedeki doz ('+d.rx+') kayıtlı tarifinizden farklı. Reçetedeki doz yazıldı, kontrol edin.'}
   return hint(d)};const gor=new Set();return seg.filter(g=>{if(!perakende(g))return true;const b=g.match(BAR)[0].replace(/^0/,'');return!gor.has(b)&&gor.add(b)}).map(g=>Object.assign(one(g),{sut:sutRow(g)})).filter(d=>d.name).map(d=>{if(!d.unit&&/^A10A/.test(atcOf(d))&&+String(d.amt).replace(',','.')>=4)d.unit='ünite';return d.rx?liq(d):d})}
-function take(txt,go,who=''){let tc='',t8='';[who,tc='',t8='']=who.split('\x01');curTc=tc=tc.slice(1);cur8=t8.slice(1);if(who!==$('pat').value){$('rep').hidden=true;repV=0}printed=false;const a=parse(txt);if(!a.length)return toast('Bu metinde ilaç satırı bulunamadı. Satırlarda ilaç adı ve doz (örneğin 2 x 1) olmalı.');
+let satis=false,satisBit=false;
+function take(txt,go,who=''){satis=false;let tc='',t8='';[who,tc='',t8='']=who.split('\x01');curTc=tc=tc.slice(1);cur8=t8.slice(1);if(who!==$('pat').value){$('rep').hidden=true;repV=0}printed=false;const a=parse(txt);if(!a.length)return toast('Bu metinde ilaç satırı bulunamadı. Satırlarda ilaç adı ve doz (örneğin 2 x 1) olmalı.');
  for(const d of a)d.tc=tc;D=a;imported=true;$('inc').hidden=true;$('pat').value=who;if(S.mode!=='label'){S.mode='label';save()}sel=Math.max(0,a.findIndex(d=>!d.loaded));view('vT');cards();if(lastP){const R=repParse(lastP);if(R&&repSame(R)==='ayni')showRep(lastP)}
  const e=errors(),fresh=a.filter(d=>!d.loaded).length;
  if(go&&!e.length&&!fresh){$('bPrint').click();return true}
@@ -981,13 +982,14 @@ if(N){const C=N.cfg,hkBad=()=>toast(C.hotkey+' başka bir programda kullanılıy
   if(m.type==='rapor'){view('vT');showRep(JSON.parse(m.text));$('desk').scrollTop=0;return}
   if(m.type==='guncelleme'){toast('Sürüm '+m.text+' indirildi. Programı kapatıp açınca yenilenir.');return}
   if(m.type==='raporson'){repV=0;lastP=null;tell();return}
+  if(m.type==='satisson'){satisBit=true;return}
   const pr=(m.type==='auto'||m.type==='rx')&&m.text.split('\n').every(perakende);if((m.type==='auto'||m.type==='rx')&&!pr)record(m.text,(q=>q[1]||q[0])((m.who||'').split('\x01')));
-  if(m.type==='auto'){const a=parse(m.text);if(!a.length||(m.text+m.who===lastAuto&&D.length))return;lastAuto=m.text+m.who;
-   if(pr&&imported&&D.length&&D.every(d=>!d.tc)){/* satışa ürün eklendikçe yazılan dozlar korunur */
-    const yb=new Set(a.map(d=>d.bar)),ort=D.filter(d=>yb.has(d.bar));if(ort.length){const es=new Set(ort.map(d=>d.bar)),yeni=a.filter(d=>!es.has(d.bar));if(!yeni.length&&ort.length===D.length)return;D=[...ort,...yeni];printed=false;if(yeni.length)sel=ort.length;view('vT');cards();if(yeni.length)toast(yeni.length+' ürün eklendi.');return}}
+  if(m.type==='auto'){const a=parse(m.text),bit=satisBit;satisBit=false;if(!a.length||(m.text+m.who===lastAuto&&D.length&&!bit))return;lastAuto=m.text+m.who;
+   if(pr&&imported&&satis&&D.length&&!(bit&&printed)){/* aynı satışa ürün eklendikçe veya çıkarıldıkça yazılan dozlar korunur. Satış kapandıysa ya da hem eksilen hem eklenen varsa yeni satıştır. */
+    const yb=new Set(a.map(d=>d.bar)),ort=D.filter(d=>yb.has(d.bar));if(ort.length){const es=new Set(ort.map(d=>d.bar)),yeni=a.filter(d=>!es.has(d.bar)),ayni=!yeni.length&&ort.length===D.length;if(ayni){if(bit)toast('Aynı ürünler yeniden açıldı, yazdığınız dozlar duruyor. Kontrol edin.');return}if(!bit&&!(yeni.length&&ort.length<D.length)){D=[...ort,...yeni];printed=false;if(yeni.length)sel=ort.length;view('vT');cards();if(yeni.length)toast(yeni.length+' ürün eklendi.');return}}}
    /* elle başlanmış veya değiştirilmiş işin üstüne yazma; kalıcı bildirim göster */
-   if(D.length&&(!imported||D.some(d=>d.dirty))){$('incT').textContent='Ekranda yeni reçete var: '+a.length+' ilaç';$('inc').hidden=false;$('incB').onclick=()=>take(m.text,false,m.who);return}
-   take(m.text,false,m.who);return}if(m.type==='rx'){const p=take(m.text,true,m.who);if(!(p===true&&C.silent))post('/front').catch(()=>{})}else toast('Seçili satır kopyalanamadı. Botanik’te ilaç satırlarını seçip yeniden deneyin.')}}
+   const yarim=D.length&&!printed&&(!imported||D.some(d=>d.dirty));if(yarim&&!(satis&&imported)){$('incT').textContent='Ekranda yeni reçete var: '+a.length+' ilaç';$('inc').hidden=false;$('incB').onclick=()=>take(m.text,false,m.who);return}
+   if(yarim)keep('Yeni satış geldi, önceki etiketler kaldırıldı.',()=>{take(m.text,false,m.who);satis=pr});else{take(m.text,false,m.who);satis=pr}return}if(m.type==='rx'){const p=take(m.text,true,m.who);satis=pr;if(!(p===true&&C.silent))post('/front').catch(()=>{})}else toast('Seçili satır kopyalanamadı. Botanik’te ilaç satırlarını seçip yeniden deneyin.')}}
 /* arama ve okutma */
 let R=[],cur=0;
 function scan(v){const t=v.replace(/[\x00-\x1f]/g,'').replace(/^\]d2/i,'').trim(),m=t.match(/^\(?01\)?(\d{14})/)||t.match(/^0?(\d{13})$/);return m?m[1].replace(/^0/,''):''}
