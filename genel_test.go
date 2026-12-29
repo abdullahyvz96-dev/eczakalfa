@@ -173,3 +173,29 @@ func TestSatisHizi(t *testing.T) {
 		t.Fatal("ekran özeti alınamadı", len(x))
 	}
 }
+
+func TestKaldir(t *testing.T) {
+	l, a := t.TempDir(), t.TempDir()
+	t.Setenv("LOCALAPPDATA", l)
+	t.Setenv("APPDATA", a)
+	if uninstall() == nil {
+		t.Fatal("kurulu değilken hata vermeli")
+	}
+	os.MkdirAll(filepath.Dir(installedPath()), 0o755)
+	os.WriteFile(installedPath(), []byte("MZ"), 0o755)
+	os.WriteFile(filepath.Join(l, "baska.txt"), nil, 0o644)
+	d := filepath.Join(a, "EczaKalfa")
+	os.MkdirAll(d, 0o700)
+	if err := uninstall(); err != nil || fileExists(filepath.Dir(installedPath())) || !fileExists(d) || !fileExists(filepath.Join(l, "baska.txt")) {
+		t.Fatal("kaldırma", err)
+	}
+	wipeData(a) // kendi klasörü dışında hiçbir şeyi silmemeli
+	wipeData("")
+	if !fileExists(d) {
+		t.Fatal("üst klasör silindi")
+	}
+	wipeData(d)
+	if fileExists(d) || !fileExists(a) {
+		t.Fatal("kayıtlar silinmedi")
+	}
+}

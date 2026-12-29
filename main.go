@@ -29,7 +29,7 @@ const title = "EczaKalfa"
 func eskiBaslik(t string) bool { return t == "tarifEt" || t == "İlaç tarif programı" }
 
 // surum: her gönderilen sürümde artar.
-const surum = 36
+const surum = 37
 
 //go:embed index.html
 var page string
@@ -556,6 +556,15 @@ func main() {
 		refreshButton(max(0, min(n, 99)))
 	})
 	post("/install", func(w http.ResponseWriter, _ []byte) { result(w, install()) })
+	post("/uninstall", func(w http.ResponseWriter, b []byte) {
+		err := uninstall()
+		if err == nil && string(b) == "1" {
+			mu.Lock()
+			wipe = true // kayıtlar, pencere kapanınca silinir
+			mu.Unlock()
+		}
+		result(w, err)
+	})
 	post("/autostart", func(w http.ResponseWriter, b []byte) { result(w, setAutostart(string(b) == "1")) })
 	post("/update", func(w http.ResponseWriter, _ []byte) {
 		n, err := guncelle()
@@ -624,6 +633,18 @@ func main() {
 				return
 			}
 		} else if !rs && idle >= 8 {
+			mu.Lock()
+			w := wipe
+			mu.Unlock()
+			if w {
+				if done != nil {
+					select {
+					case <-done:
+					case <-time.After(10 * time.Second):
+					}
+				}
+				wipeData(dir)
+			}
 			return
 		}
 	}

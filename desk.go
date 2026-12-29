@@ -4,6 +4,7 @@ package main
 import (
 	"encoding/json"
 	"errors"
+	"fmt"
 	"io"
 	"os"
 	"path/filepath"
@@ -12,6 +13,7 @@ import (
 	"strings"
 	"sync"
 	"syscall"
+	"time"
 	"unsafe"
 )
 
@@ -405,6 +407,42 @@ func install() error {
 	}
 	os.WriteFile(versionFile(), []byte(strconv.Itoa(surum)), 0o644)
 	return makeLink(deskLink(), to)
+}
+
+var wipe bool // kaldırırken kayıtların da silinmesi istendi
+
+// uninstall: kurulu kopyayı ve kısayolları kaldırır. Kayıtlara dokunmaz.
+func uninstall() error {
+	to := installedPath()
+	if !filepath.IsAbs(to) || !fileExists(to) {
+		return errors.New("program bilgisayara kurulu değil")
+	}
+	if err := setAutostart(false); err != nil {
+		return err
+	}
+	if l := deskLink(); fileExists(l) {
+		os.Remove(l)
+	}
+	if installState() == "bu" { // çalışan dosya silinemez, geçici klasöre taşınır
+		if err := os.Rename(to, filepath.Join(os.TempDir(), fmt.Sprintf("EczaKalfa-kaldirilan-%d.exe", os.Getpid()))); err != nil {
+			return errors.New("program dosyası kaldırılamadı")
+		}
+	}
+	if err := os.RemoveAll(filepath.Dir(to)); err != nil {
+		return errors.New("program klasörü silinemedi, programı kapatıp yeniden deneyin")
+	}
+	return nil
+}
+
+// wipeData: yalnızca programın kendi kayıt klasörünü siler.
+func wipeData(d string) {
+	base := os.Getenv("APPDATA")
+	if base == "" || !filepath.IsAbs(d) || filepath.Dir(d) != filepath.Clean(base) {
+		return
+	}
+	for i := 0; i < 10 && os.RemoveAll(d) != nil; i++ {
+		time.Sleep(500 * time.Millisecond)
+	}
 }
 
 func versionFile() string { return filepath.Join(filepath.Dir(installedPath()), "surum.txt") }

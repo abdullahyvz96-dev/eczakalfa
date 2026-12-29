@@ -1,5 +1,7 @@
 # EczaKalfa
 
+*Free, open source Windows application for pharmacies in Türkiye. It reads the prescription shown on the screen, prepares medication instruction labels for thermal printers and checks medical reports against reimbursement rules. [English summary](#english)*
+
 Eczaneler için ücretsiz, açık kaynak ilaç kullanım etiketi programı (Windows).
 
 - Medula reçetesini ve Botanik perakende satışını ekrandan okur, etiketleri hazırlar.
@@ -15,6 +17,8 @@ Eczaneler için ücretsiz, açık kaynak ilaç kullanım etiketi programı (Wind
 
 Program henüz dijital imzalı değildir. Windows ilk açılışta "Windows kişisel bilgisayarınızı korudu" uyarısı gösterebilir: **Ek bilgi > Yine de çalıştır**. Dosyayı yalnızca bu sayfadan indirin.
 
+**Kaldırma:** Ayarlar > Programı kaldır. İsterseniz kayıtlarınızı da siler.
+
 ## Sorumluluk
 
 Program yardımcı bir araçtır, tıbbi cihaz değildir. Doz, açıklama ve SUT sonucu her reçetede eczacı tarafından kontrol edilmelidir. "Uygun" sonucu ödeme garantisi değildir. EK-4/D, E ve F listelerindeki şartlar denetlenmez. Azami doz tablosu yetişkinler içindir ve genel bilgiyle hazırlanmıştır, çocuk hastada geçerli değildir. Açıklama metinleri prospektüsün yerini tutmaz. Programın SGK, Medula, TİTCK, TEB veya Botanik ile bağlantısı yoktur.
@@ -22,6 +26,10 @@ Program yardımcı bir araçtır, tıbbi cihaz değildir. Doz, açıklama ve SUT
 ## Gizlilik
 
 Bkz. [GIZLILIK.md](GIZLILIK.md).
+
+## Code signing policy
+
+EczaKalfa, [SignPath Foundation](https://signpath.org/) açık kaynak imza programına başvuru hazırlığındadır. Sürümler henüz imzalı değildir. Ayrıntılar: [Code signing policy](CODE_SIGNING_POLICY.md).
 
 ## Geliştirme
 
@@ -45,5 +53,13 @@ Go ile yazılmıştır, dış bağımlılığı yoktur.
 4. Releases sayfasında sürümü düzenleyin, **Release label** altında **None** (veya **Latest**) seçip **Update release** düğmesine basın. Bütün eczanelere en geç 6 saatte iner, program bir sonraki açılışta yenilenir.
 
 Hata bildirirken hasta adı, T.C. kimlik numarası veya bunların göründüğü ekran görüntüsü eklemeyin.
+
+## English
+
+EczaKalfa helps community pharmacies in Türkiye. It reads prescription lines from the Medula and Botanik windows on the same computer, prepares 40x60 mm labels with the medicine name, purpose, dose and a short warning, and checks the expiry date, physician specialty and dose of the patient's medical report. The pharmacist reviews and prints every label. It is a support tool, not a medical device.
+
+- **Download:** [EczaKalfa.exe](https://github.com/abdullahyvz96-dev/eczakalfa/releases/latest/download/EczaKalfa.exe) (Windows 10 or later, 64-bit, free)
+- **Install / uninstall:** Ayarlar > Kur / Ayarlar > Programı kaldır
+- [Code signing policy](CODE_SIGNING_POLICY.md) · [Privacy policy](GIZLILIK.md#privacy-policy-english) · [MIT license](LICENSE)
 
 Lisans: [MIT](LICENSE)
