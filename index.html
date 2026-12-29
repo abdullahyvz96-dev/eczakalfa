@@ -930,6 +930,11 @@ function sutOf(d){const s=d.sut,a=atcOf(d);if(!s)return null;const r=SUT.find(x=
  return{r,L,bad:L.some(x=>x[0]==='bad'),see:L.some(x=>x[0]==='see')}}
 /* Çocuk şurup ve damlalarında aynı “2x1” her çocukta aynı miktar değildir: kayıtlı olsa da her seferinde onay istenir. */
 const LIQ=['Şurup','Ağızdan damla'],liq=d=>{if(LIQ.includes(d.form)){d.loaded=false;d.msg=(d.msg?d.msg+' ':'')+'Miktar “'+(d.amt||'?')+' '+d.unit+'” olarak yazıldı. Çocuklarda doz kiloya göre değişir, reçeteyle karşılaştırın.'}return d};
+/* perakende satışta kayıtlı tarifi olmayan ürüne “günde 1 defa” yazılır. Günlük kullanılmayan veya tek dozluk ilaçlarda ve iğnelerde boş bırakılır. */
+const GUNLUK_DEGIL=/^(M05B|L01BA01|L04AX03|G03AD|G04BE|J01XX01|J02AC01|P02|A10BJ)/;
+function sablon(d){const a=atcOf(d)||'',n=norm(d.name);
+ if(d.form==='İğne'||GUNLUK_DEGIL.test(a)||/METOTREKSAT|METHOTREX|TREXAN|HAFTALIK|ERTESI GUN|NORLEVO|^ELLA |FOSAMAX|FOSAVANCE|ACTONEL|BONVIVA|OSTEOMAX|VIAGRA|CIALIS|LEVITRA|DEGRA|SILDENAFIL|TADALAFIL|VARDENAFIL|MONUROL|FLUZOLE|ZOLAX/.test(n)||/(^|\D)(20|25|30|50|100|150|200|300|600)[.,]?000(\D|$)/.test(n)&&/^A11|DEVIT|D3|D VIT/.test(a+' '+n)){d.msg='Perakende satış. Bu ürün her gün kullanılmayabilir, “günde 1” yazılmadı. Dozu siz girin.';return d}
+ if(!d.unit)d.unit='adet';d.how='daily';d.n='1';d.amt='1';d.msg='Hazır şablon yazıldı: günde 1 defa. Bu ürüne uygun mu, bakın. Değiştirip kaydederseniz bir daha satılınca sizin tarifiniz gelir.';return d}
 const perakende=g=>BAR.test(g)&&!/\t\/\t\d+\t(Günde|Haftada|Ayda|Yılda)\t/i.test(g)&&!g.match(DOSE);
 function parse(txt){const L0=LB.size>0;const L=txt.replace(/\u00a0/g,' ').replace(/ \| /g,'\t').split(/\r?\n/).map(x=>x.trim()).filter(Boolean),hasBar=L.some(x=>BAR.test(x));let seg=[];
  if(hasBar){for(const l of L){if(BAR.test(l))seg.push(l);else if(seg.length&&seg.at(-1).match(DOSE)){if(l.match(DOSE))seg.push(l)}else if(seg.length)seg[seg.length-1]+='\t'+l}}
@@ -951,14 +956,14 @@ function parse(txt){const L0=LB.size>0;const L=txt.replace(/\u00a0/g,' ').replac
    else if(per>=1&&+M[4]>0&&okAmt(amt)&&/^(g|h|a|y)/i.test(M[3])){d.how='week';d.per=(per>1?per+' ':'')+M[3].toLocaleUpperCase('tr');d.n=M[4];d.amt=amt;const z=d.per.toLocaleLowerCase('tr');d.rx=z+' '+d.n+'x'+amt;d.msg='Reçetede '+z+' '+d.n+' x '+amt+' yazıyor. Hastaya her gün almaması gerektiğini söyleyin.'}
    else d.msg='Reçetedeki doz: '+M[2]+' '+M[3].toLocaleLowerCase('tr')+' '+M[4]+' x '+M[5]+'. Etikete kendiniz yazın.'}
   else if(doses.length===1&&!odd){d.n=doses[0][1];d.amt=doses[0][2].replace(/[.,]0+$/,'');d.rx=d.n+'x'+d.amt}
-  else if(per0)d.msg='Perakende satış. Dozu siz girin, sonra kaydedin. Aynı ilaç bir daha satılınca hazır gelir.';
+  else if(per0)d.msg='Perakende satış.';
   else{if(/hafta/i.test(rest))d.how='week';d.msg=odd?'Kullanım günlük değil gibi görünüyor. Dozu reçeteden kendiniz girin.':'Doz okunamadı. Reçeteden kendiniz girin.'}
   d.bar=(g.match(BAR)||[''])[0].replace(/^0/,'');const l=savedFor(d.bar,name);
   if(l&&per0){const z=yeniMi({...fromLib(l),bar:d.bar||l.bar||'',loaded:true,msg:''});z.msg=(z.msg+' Kayıtlı tarifiniz yüklendi. Bu hastaya uygun mu, bakın.').trim();return z}
   if(l&&!d.rx&&!M&&!doses.length&&!odd)return yeniMi({...fromLib(l),bar:d.bar||l.bar||'',msg:'Ekranda doz görünmüyor. Kayıtlı tarifiniz yüklendi, kontrol edin.'});
   if(l&&d.rx){if(l.rx===d.rx||(!l.rx&&(l.per||'')===d.per&&l.how===d.how&&l.n===d.n&&fmt(l.amt)===fmt(d.amt)))return yeniMi({...fromLib(l),rx:d.rx,bar:d.bar||l.bar||'',loaded:true,msg:d.how==='week'?d.msg:''});
    d.msg='Reçetedeki doz ('+d.rx+') kayıtlı tarifinizden farklı. Reçetedeki doz yazıldı, kontrol edin.'}
-  return hint(d)};const gor=new Set();return seg.filter(g=>{if(!perakende(g))return true;const b=g.match(BAR)[0].replace(/^0/,'');return!gor.has(b)&&gor.add(b)}).map(g=>Object.assign(one(g),{sut:sutRow(g)})).filter(d=>d.name).map(d=>{if(!d.unit&&/^A10A/.test(atcOf(d))&&+String(d.amt).replace(',','.')>=4)d.unit='ünite';return d.rx?liq(d):d})}
+  hint(d);if(per0)sablon(d);return d};const gor=new Set();return seg.filter(g=>{if(!perakende(g))return true;const b=g.match(BAR)[0].replace(/^0/,'');return!gor.has(b)&&gor.add(b)}).map(g=>Object.assign(one(g),{sut:sutRow(g)})).filter(d=>d.name).map(d=>{if(!d.unit&&/^A10A/.test(atcOf(d))&&+String(d.amt).replace(',','.')>=4)d.unit='ünite';return d.rx?liq(d):d})}
 let satis=false,satisBit=false;
 function take(txt,go,who=''){satis=false;let tc='',t8='';[who,tc='',t8='']=who.split('\x01');curTc=tc=tc.slice(1);cur8=t8.slice(1);if(who!==$('pat').value){$('rep').hidden=true;repV=0}printed=false;const a=parse(txt);if(!a.length)return toast('Bu metinde ilaç satırı bulunamadı. Satırlarda ilaç adı ve doz (örneğin 2 x 1) olmalı.');
  for(const d of a)d.tc=tc;D=a;imported=true;$('inc').hidden=true;$('pat').value=who;if(S.mode!=='label'){S.mode='label';save()}sel=Math.max(0,a.findIndex(d=>!d.loaded));view('vT');cards();if(lastP){const R=repParse(lastP);if(R&&repSame(R)==='ayni')showRep(lastP)}
