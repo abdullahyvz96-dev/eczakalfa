@@ -11,8 +11,11 @@ import (
 	"path/filepath"
 	"regexp"
 	"runtime"
+	"slices"
 	"sort"
+	"strconv"
 	"strings"
+	"sync"
 	"syscall"
 	"time"
 	"unicode"
@@ -198,9 +201,16 @@ func joinRows(cs []cell) []string {
 
 type reader struct {
 	uia, cond, req com
-	who            string // son okunan pencerenin hastası
-	rep            string // rapor detay ekranıysa metin öğeleri (JSON)
-	seenRep        string // bu turda herhangi bir pencerede görülen rapor
+	who            string   // son okunan pencerenin hastası
+	rep            string   // rapor detay ekranıysa metin öğeleri (JSON)
+	seenRep        string   // bu turda herhangi bir pencerede görülen rapor
+	docs           [][]leaf // bu pencerede okunan sayfalar
+	tam            bool     // son okunan sayfa sonuna kadar yüklenmiş
+	tani           bool     // düğmeleri de topla
+	btn            []dugme  // sayfadaki düğme ve bağlantılar
+	sayfa          cell     // sayfanın yeri
+	seenHasta      string   // bu turda görülen hasta bilgisi ekranı
+	sonAd          string   // son gönderilen reçetenin hastası
 	kind           map[int32]int
 	tail           []string // etkin madde başlığından sonraki metinler (ilaç adları, hasta bilgisi yok)
 	html           int
@@ -273,6 +283,22 @@ func (d *reader) rows(h uintptr) ([]string, int, error) {
 			}
 			pVarClr.Call(uintptr(unsafe.Pointer(&v)))
 		}
+		if d.tani && (typ == 50000 || typ == 50005 || typ == 50030) {
+			var v [3]uintptr
+			u := ""
+			if typ == 50005 && !failed(e.call(12, 30045, uintptr(unsafe.Pointer(&v)))) && uint16(v[0]) == 8 {
+				u = bstr(v[1])
+			}
+			pVarClr.Call(uintptr(unsafe.Pointer(&v)))
+			c := cell{rc[0], rc[1], rc[2], rc[3], ""}
+			if typ == 50030 {
+				if d.sayfa.x2 <= d.sayfa.x1 {
+					d.sayfa = c
+				}
+			} else {
+				d.btn = append(d.btn, dugme{typ, s, u, c})
+			}
+		}
 		e.release()
 		ht := rc[3] - rc[1]
 		s = strings.Join(strings.Fields(s), " ")
@@ -295,6 +321,11 @@ func (d *reader) rows(h uintptr) ([]string, int, error) {
 		}
 	}
 	doc = leaves(doc)
+	d.docs = append(d.docs, doc)
+	d.tam = false
+	for _, l := range doc[max(0, len(doc)-4):] {
+		d.tam = d.tam || sayfaSonu.MatchString(l.s) // sayfanın sonu da gelmiş, yarım değil
+	}
 	d.who, d.rep = patientDoc(doc), reportDoc(doc)
 	d.head, d.tail = heads(all), drugTail(all)
 	if d.rep == "" || !strings.Contains(d.who, "\x01f") { // Botanik içindeki tarayıcı metinleri başka türde verebilir
@@ -422,6 +453,7 @@ func (d *reader) ie(k uintptr) ([]string, int, bool) {
 	if len(doc) == 0 {
 		return nil, 0, false
 	}
+	d.docs = append(d.docs, doc)
 	rows, rep := rowsDoc(doc), reportDoc(doc)
 	ok := len(rows) > 0
 	for _, x := range rows {
@@ -638,7 +670,115 @@ func patientDoc(doc []leaf) string {
 	if m := tcRe.FindStringSubmatch(after(doc, "recete sahibi t.c")); m != nil {
 		n += "\x01f" + tcKey(m[1]) + "\x01k" + tcKey(m[1][:8])
 	}
+	no, gun := receteNo(doc)
+	if no != "" {
+		n += "\x01r" + no
+	}
+	if gun != "" {
+		n += "\x01t" + gun
+	}
+	var ek []string // e-reçete numarasının yanında Medula'nın kendi numarası da olabilir
+	for _, x := range receteNolar(doc) {
+		if x != no {
+			ek = append(ek, x)
+		}
+	}
+	if len(ek) > 0 {
+		n += "\x01m" + strings.Join(ek, ",")
+	}
+	if o := olcum(doc); o != "" {
+		n += "\x01o" + o
+	}
+	if b := hekimDali(doc); b != "" {
+		n += "\x01b" + b
+	}
+	if y := hastaYasi(doc, time.Now()); y >= 0 {
+		n += "\x01y" + strconv.Itoa(y)
+	}
 	return n
+}
+
+var dalRe = regexp.MustCompile(`(?i)^(uroloji|noroloji|ic hastalik|cocuk|genel cerrah|ruh |psikiyatri|goz |deri |dermato|gogus|kardiyoloji|kalp|kadin|endokrin|geriatri|fizik|anestezi|beyin|norosirurji|romatoloji|immunoloji|alerji|ortopedi|enfeksiyon|acil|aile|nefroloji|hematoloji|gastro|tibbi onkoloji|radyasyon|kulak|plastik|algoloji|pratisyen|dis |nukleer|radyoloji|spor |tibbi genetik|klinik|yogun|halk sag|agiz|ortodonti|periodon|endodon|pedodon|protetik|sualti|cerrahi onkoloji|gelisimsel|perinatoloji|jinekolojik|neonatoloji|is ve meslek)`)
+
+// hekimDali: reçeteyi yazan hekimin branşı. Yalnızca bilinen bir branş adıysa döner.
+func hekimDali(doc []leaf) string {
+	for _, l := range []string{"doktor brans", "hekim brans", "doktorun brans", "hekimin brans", "doktor uzmanlik", "hekim uzmanlik", "brans"} {
+		v := after(doc, l)
+		if i := strings.LastIndexAny(v, "-:"); i >= 0 && i < 8 { // "1700 - Üroloji"
+			v = v[i+1:]
+		}
+		v = strings.Trim(v, " 0123456789-:.()")
+		if len([]rune(v)) <= 70 && dalRe.MatchString(strings.ToLower(plain(v))+" ") {
+			return v
+		}
+	}
+	return ""
+}
+
+// hastaYasi: doğum tarihinin kendisi bu işlevden çıkmaz, yalnızca yaş döner. Bulunamazsa -1.
+func hastaYasi(doc []leaf, now time.Time) int {
+	y := -1
+	if m := yilRe.FindStringSubmatch(after(doc, "dogum tar")); m != nil {
+		g, _ := strconv.Atoi(m[1])
+		a, _ := strconv.Atoi(m[2])
+		yil, _ := strconv.Atoi(m[3])
+		y = now.Year() - yil
+		if int(now.Month()) < a || int(now.Month()) == a && now.Day() < g {
+			y--
+		}
+	} else {
+		for _, l := range []string{"hasta yasi", "yasi", "yas:"} {
+			if m := yasRe.FindStringSubmatch(after(doc, l)); m != nil {
+				y, _ = strconv.Atoi(m[1])
+				break
+			}
+		}
+	}
+	if y > 120 {
+		return -1
+	}
+	return y
+}
+
+var (
+	noRe  = regexp.MustCompile(`^[A-Z0-9]{5,12}$`)
+	yilRe = regexp.MustCompile(`^(\d{2})[/.](\d{2})[/.]((?:19|20)\d{2})`)
+	yasRe = regexp.MustCompile(`^(\d{1,3})(?:\D|$)`)
+	gunRe = regexp.MustCompile(`^(\d{2})[/.](\d{2})[/.](20\d{2})`)
+)
+
+// receteNo: aylık kontrolde reçeteyi yeniden bulmak için reçete numarası ve tarihi. Bulunamazsa boş döner.
+func receteNo(doc []leaf) (no, gun string) {
+	for _, l := range []string{"e-recete no", "e-recete numarasi", "erecete no", "recete no", "recete numarasi"} {
+		if v := strings.TrimSpace(after(doc, l)); noRe.MatchString(v) && strings.ContainsAny(v, "0123456789") {
+			no = v
+			break
+		}
+	}
+	if m := gunRe.FindStringSubmatch(after(doc, "recete tarihi")); m != nil {
+		gun = m[3] + "-" + m[2] + "-" + m[1]
+	}
+	return
+}
+
+// receteNolar: sayfada bir reçete numarası etiketinin yanında yazan bütün numaralar. Medula'nın listesindeki
+// numara, sayfada önce gelen e-reçete numarasından farklı olabilir.
+func receteNolar(doc []leaf) []string {
+	var o []string
+	for i, l := range doc {
+		p := strings.ToLower(plain(l.s))
+		for _, b := range []string{"e-recete no", "e-recete numarasi", "erecete no", "recete no", "recete numarasi", "medula recete no", "sgk recete no", "takip no"} {
+			if !strings.HasPrefix(p, b) {
+				continue
+			}
+			v := strings.TrimSpace(after(doc[i:min(len(doc), i+4)], b))
+			if noRe.MatchString(v) && strings.ContainsAny(v, "0123456789") && !slices.Contains(o, v) {
+				o = append(o, v)
+			}
+			break
+		}
+	}
+	return o
 }
 
 var tcSecret []byte
@@ -681,12 +821,28 @@ func reportDoc(doc []leaf) string {
 	return string(b)
 }
 
+type exeKayit struct {
+	ad string
+	at time.Time
+}
+
+// exeAd: her bakışta bütün programları yeniden sormamak için süreç numarasına göre program adı.
+var (
+	exeAd = map[uint32]exeKayit{}
+	exeMu sync.Mutex
+)
+
 func winInfo(h uintptr) (string, string) {
 	var b [512]uint16
 	pWinText.Call(h, uintptr(unsafe.Pointer(&b[0])), 512)
 	t := syscall.UTF16ToString(b[:])
 	var pid uint32
 	pWinPid.Call(h, uintptr(unsafe.Pointer(&pid)))
+	exeMu.Lock()
+	defer exeMu.Unlock()
+	if x, ok := exeAd[pid]; ok && time.Since(x.at) < time.Minute {
+		return t, x.ad
+	}
 	exe := ""
 	if p, _, _ := pOpenPr.Call(0x1000, 0, uintptr(pid)); p != 0 {
 		n := uint32(512)
@@ -695,6 +851,10 @@ func winInfo(h uintptr) (string, string) {
 		}
 		pCloseH.Call(p)
 	}
+	if len(exeAd) > 2000 {
+		clear(exeAd)
+	}
+	exeAd[pid] = exeKayit{exe, time.Now()}
 	return t, exe
 }
 
@@ -708,7 +868,44 @@ func watched(t, exe string) bool {
 			return true
 		}
 	}
-	return false
+	e := strings.ToLower(plain(exe))
+	for _, w := range progWord {
+		if strings.Contains(e, w) {
+			return true
+		}
+	}
+	mu.Lock()
+	defer mu.Unlock()
+	return exe != "" && slices.ContainsFunc(cfg.Prog, func(p string) bool { return strings.EqualFold(p, exe) })
+}
+
+// progWord: bilinen eczane programları, yalnızca program dosyasının adında aranır.
+var progWord = []string{"botanik", "tebeos", "tebos", "eczane"}
+
+// tanitilamaz: eczane programı olamayacaklar. Tarayıcıda Medula zaten sayfa adından tanınır.
+var tanitilamaz = []string{"msedge.exe", "chrome.exe", "firefox.exe", "opera.exe", "brave.exe", "iexplore.exe", "yandex.exe", "browser.exe", "explorer.exe", "eczakalfa.exe", "searchhost.exe", "applicationframehost.exe", "winword.exe", "excel.exe", "notepad.exe", "claude.exe", "whatsapp.exe"}
+
+var tanitCh = make(chan bool, 1)
+
+// tanit: öndeki pencerenin programını izlenenlere ekler.
+func tanit(exe string) string {
+	e := strings.ToLower(exe)
+	if e == "" {
+		return "!Öndeki programın adı okunamadı. Eczane programınız yönetici olarak açıksa EczaKalfa'yı da yönetici olarak açın."
+	}
+	if slices.Contains(tanitilamaz, e) {
+		return "!Öne gelen program " + exe + " oldu, bu eczane programı değil. Medula tarayıcıda kendiliğinden tanınır. Düğmeye basıp 6 saniye içinde eczane programınıza geçin."
+	}
+	mu.Lock()
+	zaten := false
+	if zaten = slices.ContainsFunc(cfg.Prog, func(p string) bool { return strings.EqualFold(p, exe) }); !zaten {
+		cfg.Prog = append(cfg.Prog, exe)
+	}
+	mu.Unlock()
+	if !zaten && saveCfg() != nil {
+		return "!Ayar kaydedilemedi."
+	}
+	return exe
 }
 
 func drugRows(rows []string) []string {
@@ -731,18 +928,24 @@ func report(d *reader) string {
 		return "Etkin pencere bu programdı. Düğmeye bastıktan sonra 6 saniye içinde Medula veya Botanik penceresine geçin."
 	}
 	t0 := time.Now()
-	d.full = true
+	d.full, d.tani, d.btn, d.sayfa = true, true, nil, cell{}
 	rows, n, err := d.deep(h)
-	d.full = false
+	d.full, d.tani = false, false
 	t1 := time.Now()
 	hit := drugRows(rows)
+	gec, gecTc := 0, false
+	for _, k := range d.docs {
+		if g := gecmisDoc(k); len(g) > gec {
+			gec, gecTc = len(g), strings.Contains(hastaDoc(k, "", t0), `"f`)
+		}
+	}
 	kisa := 0
 	if x, _ := d.quick(h); len(x) > 0 {
 		kisa = len(x)
 	}
 	t2 := time.Now()
 	var s strings.Builder
-	fmt.Fprintf(&s, "Program: %s\nİzlenen pencere: %v\nOkunan öğe: %d, barkodlu satır: %d, hasta bulundu: %v, rapor ekranı: %v\n", exe, watched(t, exe), n, len(hit), d.who != "", d.rep != "")
+	fmt.Fprintf(&s, "Program: %s\nİzlenen pencere: %v\nOkunan öğe: %d, barkodlu satır: %d, hasta bulundu: %v, reçete no: %v, reçete tarihi: %v, hekim branşı: %v, yaş: %v, rapor ekranı: %v\n", exe, watched(t, exe), n, len(hit), d.who != "", strings.Contains(d.who, "\x01r"), strings.Contains(d.who, "\x01t"), strings.Contains(d.who, "\x01b"), strings.Contains(d.who, "\x01y"), d.rep != "")
 	fmt.Fprintf(&s, "Tam okuma: %d ms, yalnızca satış tablosu: %d ms (%d satır)\n", t1.Sub(t0).Milliseconds(), t2.Sub(t1).Milliseconds(), kisa)
 	fmt.Fprintf(&s, "Gömülü tarayıcı: %v, doğrudan okunan: %d\nÖğe türleri: %v\nBaşlıklar: %s\n", kidClass, d.html, d.kind, strings.Join(d.head, ", "))
 	if d.rep != "" {
@@ -759,6 +962,13 @@ func report(d *reader) string {
 	if err != nil {
 		fmt.Fprintf(&s, "Hata: %v\n", err)
 	}
+	if x := dugmeler(d.btn, d.sayfa, d.who); x != "" {
+		fmt.Fprintf(&s, "Sayfadaki düğmeler: %s\n", x)
+	}
+	if gec > 0 { // hastanın ilaçları rapora yazılmaz
+		fmt.Fprintf(&s, "İlaç geçmişi ekranı: %d ilaç okundu, hastanın T.C. bilgisi: %v, yaş: %v\n", gec, gecTc, strings.Contains(d.who, "\x01y"))
+		return s.String()
+	}
 	for i, r := range hit {
 		if i == 15 {
 			break
@@ -773,6 +983,17 @@ func report(d *reader) string {
 	}
 	if len(hit) == 0 {
 		s.WriteString("Bu pencerede barkodlu ilaç satırı okunamadı.\n")
+	}
+	var en []leaf
+	recete := false
+	for _, k := range d.docs {
+		recete = recete || rowsDoc(k) != nil
+		if len(k) > len(en) {
+			en = k
+		}
+	}
+	if !recete && d.rep == "" {
+		fmt.Fprintf(&s, "Hasta yaşı: %v\nEkran düzeni (adlar, ilaçlar ve rakamlar gizli): %s\n", hastaYasi(en, t0) >= 0, duzen(en))
 	}
 	return s.String()
 }
@@ -807,6 +1028,7 @@ func (d *reader) deep(h uintptr) ([]string, int, error) {
 	if x, n := d.quick(h); len(x) > 0 {
 		return x, n, nil
 	}
+	d.docs, d.tam = nil, false
 	kids, kidClass = nil, map[string]int{}
 	pEnumChild.Call(h, kidCB, 0)
 	ks := kids
@@ -877,9 +1099,11 @@ var (
 	ask = make(chan chan string)
 )
 
+var sayfaSonu = regexp.MustCompile(`:\s*\d+\.\d{3,}$`) // en alttaki sürüm yazısı
+
 // readDrugs: önce etkin pencereye, sonra açık duran Medula/Botanik pencerelerine bakar.
 func readDrugs(d *reader) string {
-	d.seenRep = ""
+	d.seenRep, d.seenHasta = "", ""
 	found = nil
 	pEnumWin.Call(findCB, 0) // üstteki pencereden alttakine doğru gelir
 	var bos []uintptr        // okunan ama ilaç satırı olmayan üst pencereler
@@ -890,6 +1114,18 @@ func readDrugs(d *reader) string {
 		if rows, _, e := d.deep(h); e == nil {
 			if d.seenRep == "" {
 				d.seenRep = d.rep
+			}
+			gecEkran := false
+			for _, k := range d.docs {
+				g := gecmisDoc(k) != nil
+				gecEkran = gecEkran || g
+				if d.seenHasta == "" && (g || rowsDoc(k) == nil) {
+					d.seenHasta = hastaDoc(k, d.sonAd, time.Now())
+				}
+			}
+			if gecEkran { // geçmiş tablosu reçete değildir, etiket listesine alınmaz
+				bos = append(bos, h)
+				continue
 			}
 			x := drugRows(rows)
 			if d.seenRep != "" && len(x) > 0 && !medRow.MatchString(x[0]) {
@@ -927,9 +1163,11 @@ func watchLoop() {
 	runtime.LockOSThread()
 	d, err := newReader()
 	last, pend := "", ""
-	lastRep, pendRep := "", ""
+	lastRep, pendRep, lastHasta := "", "", ""
 	sale := false
 	var gate pace
+	tik := 200 * time.Millisecond
+	var tus, fare time.Time // klavyeye ve sol tuşa son basış
 	for {
 		select {
 		case c := <-ask:
@@ -938,6 +1176,13 @@ func watchLoop() {
 			} else {
 				c <- readDrugs(d)
 			}
+			continue
+		case <-tanitCh:
+			time.Sleep(6 * time.Second)
+			h, _, _ := pForeWin.Call()
+			_, exe := winInfo(h)
+			send("tanit", tanit(exe))
+			front()
 			continue
 		case <-probe:
 			time.Sleep(6 * time.Second)
@@ -948,7 +1193,7 @@ func watchLoop() {
 			}
 			front()
 			continue
-		case <-time.After(250 * time.Millisecond):
+		case <-time.After(tik):
 		}
 		mu.Lock()
 		on := cfg.Watch && len(clients) > 0
@@ -958,9 +1203,27 @@ func watchLoop() {
 			gate = pace{}
 			continue
 		}
+		now, onde := time.Now(), ondeMi()
+		if tiklandi() { // Enter'ı yazildi'dan önce gör
+			fare, gate.teyitN = now, 0
+		}
+		if yazildi() {
+			tus = now
+		}
+		if gate.uyuyor(now, onde) { // başka bir programda çalışılıyor: ekrana hiç bakma
+			tik = gate.ara(now, onde, 0)
+			olay("başka programdasınız, ekran okunmuyor")
+			continue
+		}
+		gate.tik = fare
+		if !gate.bakilsin(now, now.Sub(fare), bosta()) { // tıklama yokken ekrana seyrek bak
+			tik = 300 * time.Millisecond
+			continue
+		}
+		gate.bakt = now
 		fp := look()
-		now := time.Now()
-		go1, full := gate.due(now, fp)
+		go1, full := gate.due(now, fp, onde, now.Sub(tus))
+		tik = gate.ara(now, onde, bosta())
 		if !go1 {
 			continue
 		}
@@ -968,6 +1231,7 @@ func watchLoop() {
 		s := readDrugs(d)
 		d.full = false
 		gate.done(now, time.Now(), fp)
+		olay("okundu, yaklaşık %d ms, %d ilaç satırı, rapor ekranı: %v, sayfa tam: %v", sure(gate.took), strings.Count(s, "\n")+min(1, len(s)), d.seenRep != "", d.tam)
 		if p := d.seenRep; p != "" && p == pendRep && p != lastRep {
 			lastRep = p
 			send("rapor", p)
@@ -976,13 +1240,32 @@ func watchLoop() {
 			send("raporson", "")
 		}
 		gate.again = d.seenRep != pendRep || s != pend // değişikliği hemen bir kez daha oku
+		if !gate.again && (s == last || s == "") && d.seenRep == lastRep {
+			if t := gate.teyitN; true {
+				gate.ayni(time.Now(), time.Since(fare))
+				if gate.teyitN > t {
+					olay("tıklamadan sonra içerik aynı, yeniden bakılacak")
+				}
+			}
+		}
+		tik = gate.ara(time.Now(), onde, 0)
 		pendRep = d.seenRep
+		if p := d.seenHasta; p != "" && p != lastHasta {
+			lastHasta = p
+			send("hasta", p)
+		}
 		_, body, _ := strings.Cut(s, "\x00")
 		isS := s != "" && isSale(strings.Split(body, "\n"))
 		// Reçete, ekran iki okumada aynı kalınca gider; yarım yüklenen reçete alınmasın. Satış satır satır büyür, beklemez.
-		if s != "" && (s == pend || isS) && s != last {
+		if s != "" && (s == pend || isS || d.tam) && s != last {
 			last, sale = s, isS
+			if !isS {
+				w, _, _ := strings.Cut(s, "\x00")
+				d.sonAd, _, _ = strings.Cut(w, "\x01")
+				lastHasta = "" // aynı ekran yeni reçetenin hastası için yeniden değerlendirilsin
+			}
 			send("auto", s)
+			olay("yeni içerik etiketlere gönderildi")
 		}
 		if s == "" && pend == "" {
 			if sale {

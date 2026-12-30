@@ -20,9 +20,10 @@ const listPage = "https://www.titck.gov.tr/dinamikmodul/43"
 var listLink = regexp.MustCompile(`https://(?:www\.)?titck\.gov\.tr/storage/[^"'\s<>]*skrserecet[^"'\s<>]*\.xlsx`)
 
 type drug struct {
-	B string `json:"b"` // barkod
-	N string `json:"n"` // ad
-	A string `json:"a"` // ATC
+	B string `json:"b"`           // barkod
+	N string `json:"n"`           // ad
+	A string `json:"a"`           // ATC
+	E string `json:"e,omitempty"` // ATC adı: etken madde
 }
 
 func get(u string, max int64) ([]byte, error) {
@@ -155,14 +156,14 @@ func parseXLSX(b []byte) ([]drug, error) {
 		if err != nil {
 			return nil, err
 		}
-		cb, cn, ca, rows := -1, -1, -1, 0
+		cb, cn, ca, ce, rows := -1, -1, -1, -1, 0
 		row := func(c map[int]string) {
 			rows++
 			if cb < 0 {
 				if rows > 30 {
 					return
 				}
-				b, n, a := -1, -1, -1
+				b, n, a, e := -1, -1, -1, -1
 				for i, v := range c {
 					p := strings.ToLower(plain(v))
 					switch {
@@ -172,10 +173,12 @@ func parseXLSX(b []byte) ([]drug, error) {
 						n = i
 					case strings.HasPrefix(p, "atc kod"):
 						a = i
+					case strings.HasPrefix(p, "atc ad"):
+						e = i
 					}
 				}
 				if b >= 0 && n >= 0 {
-					cb, cn, ca = b, n, a
+					cb, cn, ca, ce = b, n, a, e
 				}
 				return
 			}
@@ -187,6 +190,9 @@ func parseXLSX(b []byte) ([]drug, error) {
 			d := drug{B: k, N: n}
 			if ca >= 0 {
 				d.A = strings.ToUpper(strings.TrimSpace(c[ca]))
+				if ce >= 0 && len(d.A) == 7 { // yalnızca tek etken maddeye inen kodların adı işe yarar
+					d.E = strings.Join(strings.Fields(c[ce]), " ")
+				}
 			}
 			out = append(out, d)
 		}

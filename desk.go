@@ -143,7 +143,7 @@ func btnProc(h, m, w, l uintptr) uintptr {
 			pEnd.Call(h, uintptr(unsafe.Pointer(&ps)))
 			return 0
 		}
-		box(dc, 0, 0, btnW, btnH, 18, rgb(184, 15, 42))
+		box(dc, 0, 0, btnW, btnH, 18, rgb(12, 103, 128))
 		if n > 0 {
 			box(dc, 9, 8, btnW-9, 40, 6, rgb(255, 224, 74))
 			label(dc, strconv.Itoa(n), 9, 8, btnW-9, 40, 24, rgb(28, 26, 26))
@@ -485,4 +485,21 @@ func setAutostart(on bool) error {
 		return errors.New("önce programı bilgisayara kurun")
 	}
 	return makeLink(startLink(), installedPath())
+}
+
+// simgeYenile: simge değişince Windows masaüstünde eskisini göstermeyi sürdürebilir; yeni simge bir kez duyurulur.
+func simgeYenile() {
+	const simge = "petrol"
+	if b, _ := os.ReadFile(filepath.Join(dir, "simge")); string(b) == simge {
+		return
+	}
+	if p := sh32.NewProc("SHChangeNotify"); p.Find() == nil {
+		for _, l := range []string{deskLink(), startLink()} {
+			if fileExists(l) {
+				p.Call(0x2000, 0x1005, u16(l), 0) // SHCNE_UPDATEITEM, yol, bekle
+			}
+		}
+		p.Call(0x08000000, 0, 0, 0) // SHCNE_ASSOCCHANGED: simge belleğini tazele
+	}
+	writeFile("simge", []byte(simge))
 }

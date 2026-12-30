@@ -13,7 +13,7 @@ Eczaneler için ücretsiz, açık kaynak ilaç kullanım etiketi programı (Wind
 
 1. [EczaKalfa.exe dosyasını indirin](https://github.com/abdullahyvz96-dev/eczakalfa/releases/latest/download/EczaKalfa.exe) ve açın.
 2. Eczanenizin adını yazın.
-3. **Ayarlar > Kur** ile bilgisayara kurun. Yeni sürümler bundan sonra kendiliğinden iner.
+3. **Ayarlar > Kur** ile bilgisayara kurun. Yeni sürümler bundan sonra kendiliğinden iner, isterseniz **Ayarlar > Güncelle** ile hemen alabilirsiniz.
 
 Program henüz dijital imzalı değildir. Windows ilk açılışta "Windows kişisel bilgisayarınızı korudu" uyarısı gösterebilir: **Ek bilgi > Yine de çalıştır**. Dosyayı yalnızca bu sayfadan indirin.
 
@@ -21,7 +21,7 @@ Program henüz dijital imzalı değildir. Windows ilk açılışta "Windows kiş
 
 ## Sorumluluk
 
-Program yardımcı bir araçtır, tıbbi cihaz değildir. Doz, açıklama ve SUT sonucu her reçetede eczacı tarafından kontrol edilmelidir. "Uygun" sonucu ödeme garantisi değildir. EK-4/D, E ve F listelerindeki şartlar denetlenmez. Azami doz tablosu yetişkinler içindir ve genel bilgiyle hazırlanmıştır, çocuk hastada geçerli değildir. Açıklama metinleri prospektüsün yerini tutmaz. Programın SGK, Medula, TİTCK, TEB veya Botanik ile bağlantısı yoktur.
+Program yardımcı bir araçtır, tıbbi cihaz değildir. Doz, açıklama ve SUT sonucu her reçetede eczacı tarafından kontrol edilmelidir. "Uygun" sonucu ödeme garantisi değildir. SUT ve EK-4 şartlarının tamamı denetlenmez. Azami doz tablosu yetişkinler içindir ve genel bilgiyle hazırlanmıştır, çocuk hastada geçerli değildir. Etiketteki açıklama ve aç/tok bilgilerinin bir kısmı henüz kullanma talimatlarıyla karşılaştırılmamıştır, yazdırmadan önce kontrol edin. Bu metinler prospektüsün yerini tutmaz. Programın SGK, Medula, TİTCK, TEB veya Botanik ile bağlantısı yoktur.
 
 ## Gizlilik
 
@@ -50,9 +50,8 @@ Go ile yazılmıştır, dış bağımlılığı yoktur.
 ### Yeni sürüm yayımlama
 
 1. Değişikliği yapın ve `main.go` içindeki `surum` sayısını bir artırın.
-2. GitHub testleri çalıştırır ve programı **ön sürüm** (Pre-release) olarak yayımlar. Bu aşamada kimseye inmez.
-3. Ön sürümü kendi eczanenizde deneyin.
-4. Releases sayfasında sürümü düzenleyin, **Release label** altında **Latest** seçip **Update release** düğmesine basın (Latest görünmüyorsa önce **None** ile kaydedip sayfayı yeniden açın). Bütün eczanelere en geç 6 saatte iner, program bir sonraki açılışta yenilenir.
+2. `main` dalına gönderin. GitHub testleri çalıştırır, testler geçerse programı **son sürüm** olarak yayımlar.
+3. Bütün eczanelere en geç 6 saatte iner. Bu yüzden göndermeden önce kendi eczanenizde deneyin.
 
 Hata bildirirken hasta adı, T.C. kimlik numarası veya bunların göründüğü ekran görüntüsü eklemeyin.
 

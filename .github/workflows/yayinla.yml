@@ -1,5 +1,5 @@
-# main.go içindeki "surum" sayısı artınca testleri çalıştırır, programı derler ve ön sürüm olarak yayımlar.
-# Ön sürüm kimseye kendiliğinden inmez. Eczanenizde deneyip "Set as the latest release" seçince herkese gider.
+# main.go içindeki "surum" sayısı artınca testleri çalıştırır, programı derler ve son sürüm olarak yayımlar.
+# Son sürüm, otomatik güncellemesi açık olan bütün eczanelere kendiliğinden iner.
 name: Yayınla
 on:
   push:
@@ -34,4 +34,4 @@ jobs:
           if gh release view "s$N" >/dev/null 2>&1; then echo "Sürüm $N zaten yayında."; exit 0; fi
           windres -c 65001 -i app.rc -o app_windows_amd64.syso -O coff
           CGO_ENABLED=0 GOOS=windows GOARCH=amd64 go build -trimpath -ldflags "-H windowsgui -X main.repo=$GITHUB_REPOSITORY" -o EczaKalfa.exe .
-          gh release create "s$N" EczaKalfa.exe --prerelease --target "$GITHUB_SHA" --title "EczaKalfa Sürüm $N" --generate-notes --notes "Kurulum ve özellikler: https://github.com/$GITHUB_REPOSITORY#readme${NL}${NL}[Code signing policy](https://github.com/$GITHUB_REPOSITORY/blob/main/CODE_SIGNING_POLICY.md) · [Privacy policy](https://github.com/$GITHUB_REPOSITORY/blob/main/GIZLILIK.md)${NL}"
+          gh release create "s$N" EczaKalfa.exe --latest --target "$GITHUB_SHA" --title "EczaKalfa Sürüm $N" --generate-notes --notes "Kurulum ve özellikler: https://github.com/$GITHUB_REPOSITORY#readme${NL}${NL}[Code signing policy](https://github.com/$GITHUB_REPOSITORY/blob/main/CODE_SIGNING_POLICY.md) · [Privacy policy](https://github.com/$GITHUB_REPOSITORY/blob/main/GIZLILIK.md)${NL}"

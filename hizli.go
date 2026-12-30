@@ -3,9 +3,11 @@
 package main
 
 import (
+	"fmt"
 	"regexp"
 	"slices"
 	"strings"
+	"sync"
 	"time"
 	"unsafe"
 )
@@ -32,30 +34,118 @@ func isSale(rows []string) bool {
 	return !slices.ContainsFunc(rows, doseLike.MatchString)
 }
 
-// pace: okuma aralığı. Okuma Botanik'i beklettiği için, okuma ne kadar sürüyorsa o kadar seyrek yapılır.
+// pace: ne zaman okunacağı. Okuma Medula'yı ve Botanik'i beklettiği için yalnızca gerektiğinde yapılır:
+// pencere öndeyken, görüntü değişip durulunca. Okuma ne kadar sürüyorsa arası o kadar açılır.
 type pace struct {
-	end   time.Time
-	took  time.Duration
-	seen  []uint32
-	again bool
+	end    time.Time
+	took   time.Duration
+	seen   []uint32  // son okunan görüntü
+	son    []uint32  // son bakılan görüntü
+	ilk    time.Time // okunmamış değişikliğin ilk görüldüğü an
+	onda   time.Time // izlenen pencerenin önde olduğu son an
+	teyit  time.Time // metin eski kalmış olabilir: bu anda bir kez daha oku
+	teyitN int
+	again  bool
+	bakt   time.Time // ekrana son bakılan an
+	tik    time.Time // son tıklama ya da Enter
 }
 
-func (p *pace) due(now time.Time, fp []uint32) (read, full bool) {
+const (
+	agirOkuma = 120 * time.Millisecond // bundan uzun süren okuma sayfayı bir an takar
+	arkada    = 8 * time.Second        // pencere arkaya geçince bu kadar daha izlenir
+)
+
+func (p *pace) uyuyor(now time.Time, onde bool) bool {
+	return !p.end.IsZero() && !onde && now.Sub(p.onda) > arkada
+}
+
+// bakilsin: pencerenin görüntüsünü almak da yüktür. Tıklamadan sonraki 6 saniyede sık, diğer zamanlarda 2-4 saniyede bir bakılır.
+func (p *pace) bakilsin(now time.Time, tik, bos time.Duration) bool {
+	if p.end.IsZero() || p.again || !p.teyit.IsZero() || tik < 6*time.Second || !p.ilk.IsZero() && tik < 15*time.Second {
+		return true
+	}
+	ara := 2 * time.Second
+	if bos > 20*time.Second {
+		ara = 4 * time.Second
+	}
+	return now.Sub(p.bakt) >= ara
+}
+
+func (p *pace) due(now time.Time, fp []uint32, onde bool, yazma time.Duration) (read, full bool) {
 	if p.end.IsZero() {
+		p.onda = now
 		return true, true
 	}
-	idle := now.Sub(p.end)
-	if idle >= max(5*time.Second, 8*p.took) { // görüntüsü değişmeyen veya örtülü pencere için
-		return true, true
-	}
-	if idle < max(200*time.Millisecond, min(2*p.took, 3*time.Second)) {
+	if onde {
+		p.onda = now
+	} else if p.uyuyor(now, onde) {
 		return false, false
 	}
-	return p.again || changed(p.seen, fp), false
+	idle, agir := now.Sub(p.end), p.took >= agirOkuma
+	durgun := !changed(p.son, fp)
+	p.son = fp
+	if agir && yazma < 500*time.Millisecond && idle < 5*time.Second {
+		return false, false
+	}
+	if p.again { // reçete göründü, doğrulama okuması beklemesin
+		return idle >= 100*time.Millisecond, false
+	}
+	if !p.teyit.IsZero() && !now.Before(p.teyit) {
+		p.teyit = time.Time{}
+		return true, false
+	}
+	if !changed(p.seen, fp) {
+		p.ilk = time.Time{}
+		if agir {
+			return idle >= time.Minute, false
+		}
+		ok := idle >= max(15*time.Second, 8*p.took) // görüntüsü değişmeyen veya örtülü pencere için
+		return ok, ok
+	}
+	if p.ilk.IsZero() {
+		p.ilk = now
+	}
+	if agir && !p.tik.IsZero() && now.Sub(p.tik) > 15*time.Second && idle < 10*time.Second { // kaydırma: yeni sayfa açılmadı
+		return false, false
+	}
+	if agir && !durgun && now.Sub(p.ilk) < 1200*time.Millisecond { // sayfa yükleniyor ya da kaydırılıyor
+		return false, false
+	}
+	if idle >= max(5*time.Second, 8*p.took) && !agir {
+		return true, true
+	}
+	return idle >= max(200*time.Millisecond, min(2*p.took, 3*time.Second)), false
+}
+
+// ayni: tıklamadan sonra görüntü değişti ama okunan metin eskisi. Edge metni görüntüden geç yenileyebilir,
+// bir iki kez daha bakılır. Kaydırma tıklama olmadığı için bunu başlatmaz.
+func (p *pace) ayni(now time.Time, tik time.Duration) {
+	if p.took < agirOkuma || tik > 10*time.Second || p.teyitN >= 2 {
+		return
+	}
+	p.teyitN++
+	p.teyit = now.Add(time.Duration(p.teyitN) * 800 * time.Millisecond)
+}
+
+// ara: bir sonraki bakışa kadar beklenecek süre. bos: klavye ve fareye dokunulmayan süre.
+func (p *pace) ara(now time.Time, onde bool, bos time.Duration) time.Duration {
+	switch {
+	case p.uyuyor(now, onde):
+		return 500 * time.Millisecond
+	case p.again:
+		return 100 * time.Millisecond
+	case !p.ilk.IsZero() || !p.teyit.IsZero():
+		return 200 * time.Millisecond
+	case bos < 5*time.Second:
+		return 300 * time.Millisecond
+	case bos < 20*time.Second:
+		return 700 * time.Millisecond
+	}
+	return 1500 * time.Millisecond
 }
 
 func (p *pace) done(start, end time.Time, fp []uint32) {
-	p.end, p.took, p.seen = end, end.Sub(start), fp
+	p.end, p.took, p.seen, p.ilk = end, end.Sub(start), fp, time.Time{}
 }
 
 // changed: imlecin yanıp sönmesi ve saat gibi birkaç küçük bölge değişiklik sayılmaz.
@@ -78,7 +168,7 @@ const tileW, tileH = 64, 16
 func tiles(px []uint32, w, h int) []uint32 {
 	nx := (w + tileW - 1) / tileW
 	o := make([]uint32, nx*((h+tileH-1)/tileH))
-	for y := 0; y < h; y++ {
+	for y := 0; y < h; y += 2 { // yazı iki satırdan yüksektir, yarısına bakmak yeter
 		row, base := px[y*w:(y+1)*w], y/tileH*nx
 		for x, v := range row {
 			k := base + x/tileW
@@ -93,12 +183,17 @@ func look() []uint32 {
 	found = nil
 	pEnumWin.Call(findCB, 0)
 	var o []uint32
+	var gor [][4]int32
 	for i, h := range found {
 		if i == 4 {
 			break
 		}
 		o = append(o, uint32(h))
 		r := winRect(h)
+		if slices.ContainsFunc(gor, func(q [4]int32) bool { return q[0] <= r[0] && q[1] <= r[1] && q[2] >= r[2] && q[3] >= r[3] }) {
+			continue // bütünüyle üstteki pencerenin altında, görüntüsü zaten alındı
+		}
+		gor = append(gor, r)
 		w, ht := int(r[2]-r[0]), int(r[3]-r[1])
 		if w <= 0 || ht <= 0 || w > 8000 || ht > 8000 {
 			continue
@@ -268,4 +363,75 @@ func covers(a, b [4]int32) bool {
 	w := int64(min(a[2], b[2])) - int64(max(a[0], b[0]))
 	h := int64(min(a[3], b[3])) - int64(max(a[1], b[1]))
 	return w > 0 && h > 0 && 2*w*h >= int64(b[2]-b[0])*int64(b[3]-b[1])
+}
+
+// yazildi: son çağrıdan beri klavyeye basıldı mı (fare düğmeleri sayılmaz).
+func yazildi() bool {
+	o := false
+	for k := uintptr(8); k < 255; k++ {
+		if r, _, _ := pKeySt.Call(k); r&0x8001 != 0 {
+			o = true
+		}
+	}
+	return o
+}
+
+// olay: sorun bildirirken gösterilen son olaylar. Hasta, reçete ya da ilaç bilgisi yazılmaz.
+var (
+	olayMu sync.Mutex
+	olayL  []string
+	olaySn string
+	olayN  int
+)
+
+func olay(f string, a ...any) {
+	x := fmt.Sprintf(f, a...)
+	olayMu.Lock()
+	defer olayMu.Unlock()
+	if x == olaySn && len(olayL) > 0 { // yinelenen olay tek satırda sayılır
+		olayN++
+		olayL[len(olayL)-1] = time.Now().Format("15:04:05 ") + x + fmt.Sprintf(" (%d kez)", olayN)
+		return
+	}
+	olaySn, olayN = x, 1
+	olayL = append(olayL, time.Now().Format("15:04:05 ")+x)
+	if len(olayL) > 80 {
+		olayL = olayL[len(olayL)-80:]
+	}
+}
+
+func olaylar() string {
+	olayMu.Lock()
+	defer olayMu.Unlock()
+	return strings.Join(olayL, "\n")
+}
+
+// sure: okuma süresi yuvarlanır ki benzer okumalar birleşsin.
+func sure(d time.Duration) int64 { return (d.Milliseconds() + 25) / 50 * 50 }
+
+var pKeySt = u32.NewProc("GetAsyncKeyState")
+
+var pLastIn = u32.NewProc("GetLastInputInfo")
+
+// bosta: klavye ve fareye ne kadardır dokunulmadığı.
+func bosta() time.Duration {
+	li := struct{ size, at uint32 }{size: 8}
+	if r, _, _ := pLastIn.Call(uintptr(unsafe.Pointer(&li))); r == 0 {
+		return 0
+	}
+	t, _, _ := k32.NewProc("GetTickCount").Call()
+	return time.Duration(uint32(t)-li.at) * time.Millisecond
+}
+
+// tiklandi: son çağrıdan beri sol tuşa ya da Enter'a basıldı mı.
+func tiklandi() bool {
+	a, _, _ := pKeySt.Call(1)
+	b, _, _ := pKeySt.Call(13)
+	return (a|b)&0x8001 != 0
+}
+
+// ondeMi: öndeki pencere izlenen bir program mı.
+func ondeMi() bool {
+	h, _, _ := pForeWin.Call()
+	return h != 0 && watched(winInfo(h))
 }

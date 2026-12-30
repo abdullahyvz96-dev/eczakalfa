@@ -30,22 +30,24 @@ var title = "EczaKalfa"
 func eskiBaslik(t string) bool { return t == "tarifEt" || t == "İlaç tarif programı" }
 
 // surum: her gönderilen sürümde artar.
-const surum = 38
+const surum = 83
 
 //go:embed index.html
 var page string
 
 type config struct {
-	Hotkey  string `json:"hotkey"`
-	Silent  bool   `json:"silent"`
-	Ask     bool   `json:"ask"`     // her seferinde yazıcı penceresi istendi
-	Printer string `json:"printer"` // hatırlanan etiket yazıcısı
-	Watch   bool   `json:"watch"`
-	Button  bool   `json:"button"`
-	Update  bool   `json:"update"`
-	X       int    `json:"x"`
-	Y       int    `json:"y"`
-	Placed  bool   `json:"placed"`
+	Hotkey  string   `json:"hotkey"`
+	Silent  bool     `json:"silent"`
+	Ask     bool     `json:"ask"`     // her seferinde yazıcı penceresi istendi
+	Printer string   `json:"printer"` // hatırlanan etiket yazıcısı
+	Watch   bool     `json:"watch"`
+	Button  bool     `json:"button"`
+	Update  bool     `json:"update"`
+	Erken   bool     `json:"erken"` // ön sürümleri de al (geliştiren eczane)
+	X       int      `json:"x"`
+	Y       int      `json:"y"`
+	Placed  bool     `json:"placed"`
+	Prog    []string `json:"prog"` // kullanıcının tanıttığı eczane programları
 }
 
 var (
@@ -105,13 +107,42 @@ func writeFile(name string, b []byte) error {
 	if old, err := os.ReadFile(p); err == nil && len(old) > 0 {
 		os.WriteFile(p+".yedek", old, 0o600)
 	}
+	if name == "kayitlar.json" {
+		gunlukYedek(b, time.Now())
+	}
 	return os.Rename(p+".tmp", p)
+}
+
+const yedekGun = 7
+
+// gunlukYedek: tariflerin her günkü son hali, yedi gün.
+func gunlukYedek(b []byte, now time.Time) {
+	d := filepath.Join(dir, "yedekler")
+	if os.MkdirAll(d, 0o700) != nil {
+		return
+	}
+	p := filepath.Join(d, "kayitlar-"+now.Format("2006-01-02")+".json")
+	if os.WriteFile(p+".tmp", b, 0o600) != nil || os.Rename(p+".tmp", p) != nil {
+		return
+	}
+	l, _ := filepath.Glob(filepath.Join(d, "kayitlar-*.json")) // ada göre, yani tarihe göre sıralı
+	for i := 0; i < len(l)-yedekGun; i++ {
+		os.Remove(l[i])
+	}
 }
 
 func readJSON(name string) []byte {
 	for _, s := range []string{"", ".yedek"} {
 		if b, err := os.ReadFile(filepath.Join(dir, name+s)); err == nil && json.Valid(b) {
 			return b
+		}
+	}
+	if name == "kayitlar.json" { // ikisi de bozuksa son sağlam günlük yedek
+		l, _ := filepath.Glob(filepath.Join(dir, "yedekler", "kayitlar-*.json"))
+		for i := len(l) - 1; i >= 0; i-- {
+			if b, err := os.ReadFile(l[i]); err == nil && json.Valid(b) {
+				return b
+			}
 		}
 	}
 	return nil
@@ -288,14 +319,25 @@ func browser() string {
 }
 func fileExists(p string) bool { _, err := os.Stat(p); return err == nil }
 
+// pencere: yatay ve ekranın ortasında.
+func pencere() []string {
+	sx, _, _ := pMetric.Call(0)
+	sy, _, _ := pMetric.Call(1)
+	w, h := min(1180, int(sx)), min(700, int(sy)-40)
+	if w < 400 || h < 300 {
+		return nil
+	}
+	return []string{fmt.Sprintf("--window-size=%d,%d", w, h), fmt.Sprintf("--window-position=%d,%d", (int(sx)-w)/2, max(0, (int(sy)-40-h)/2))}
+}
+
 func launch() (chan struct{}, error) {
 	b := browser()
 	if b == "" {
 		return nil, fmt.Errorf("Microsoft Edge veya Google Chrome bulunamadı.")
 	}
-	args := []string{"--app=http://" + addr + "/", "--user-data-dir=" + filepath.Join(dir, "pencere"), "--no-first-run",
-		"--no-default-browser-check", "--disable-background-mode", "--disable-backgrounding-occluded-windows",
-		"--disable-renderer-backgrounding", "--disable-background-timer-throttling", "--window-size=1300,900"}
+	args := append([]string{"--app=http://" + addr + "/", "--user-data-dir=" + filepath.Join(dir, "pencere"), "--no-first-run",
+		"--no-default-browser-check", "--disable-extensions", "--disable-sync", "--disable-component-update", "--disable-background-networking", "--disable-background-mode", "--disable-backgrounding-occluded-windows",
+		"--disable-renderer-backgrounding", "--disable-background-timer-throttling"}, pencere()...)
 	setupPrint()
 	if kiosk {
 		args = append(args, "--kiosk-printing")
@@ -403,12 +445,18 @@ func main() {
 			return
 		}
 	}
+	if !deneme {
+		go simgeYenile()
+	}
 	ready := make(chan bool, 1)
 	go hotkeyLoop(ready)
 	<-ready
 
 	mux := http.NewServeMux()
-	mux.HandleFunc("GET /ping", func(w http.ResponseWriter, _ *http.Request) { fmt.Fprintf(w, "ilactarif %d", surum) })
+	mux.HandleFunc("GET /ping", func(w http.ResponseWriter, _ *http.Request) {
+		w.Header().Set("X-Surum", surumDamga)
+		fmt.Fprintf(w, "ilactarif %d", surum)
+	})
 	mux.HandleFunc("GET /{$}", func(w http.ResponseWriter, _ *http.Request) {
 		data := readJSON("kayitlar.json")
 		if data == nil {
@@ -470,6 +518,10 @@ func main() {
 		if !json.Valid(b) || writeFile("kayitlar.json", b) != nil {
 			http.Error(w, "", 500)
 		}
+	})
+	post("/iz", func(w http.ResponseWriter, _ []byte) {
+		w.Header().Set("Content-Type", "text/plain; charset=utf-8")
+		io.WriteString(w, olaylar())
 	})
 	post("/front", func(w http.ResponseWriter, _ []byte) { front() })
 	post("/clip", func(w http.ResponseWriter, _ []byte) {
@@ -553,6 +605,12 @@ func main() {
 		default:
 		}
 	})
+	post("/tanit", func(http.ResponseWriter, []byte) {
+		select {
+		case tanitCh <- true:
+		default:
+		}
+	})
 	result := func(w http.ResponseWriter, err error) {
 		e := ""
 		if err != nil {
@@ -604,6 +662,22 @@ func main() {
 		}
 		result(w, err)
 	})
+	post("/indirilen", func(w http.ResponseWriter, _ []byte) {
+		err := errDeneme
+		if !deneme {
+			if err = indirileniKur(folder(&idIndir)); err == nil {
+				err = yenidenAc()
+			}
+		}
+		result(w, err)
+	})
+	post("/yenile", func(w http.ResponseWriter, _ []byte) { // indirilen güncellemeye geç
+		err := errDeneme
+		if !deneme {
+			err = yenidenAc()
+		}
+		result(w, err)
+	})
 	post("/autostart", func(w http.ResponseWriter, b []byte) { result(w, setAutostart(string(b) == "1")) })
 	post("/update", func(w http.ResponseWriter, _ []byte) {
 		n, err := guncelle()
@@ -616,6 +690,7 @@ func main() {
 	})
 	if !deneme {
 		go updateLoop()
+		go indirLoop()
 	}
 	go watchLoop()
 	go buttonLoop()
