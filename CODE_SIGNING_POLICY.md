@@ -18,10 +18,9 @@ The only signed artifact is `EczaKalfa.exe`. It is built from this repository by
 
 ## Release process
 
-1. Changes are committed to `main`. GitHub Actions runs the tests and builds the release.
-2. The build is published as a pre-release and tried in a pharmacy.
-3. The approver approves the signing request for that build manually.
-4. The release is then marked as the latest release.
+1. Changes are tried in a pharmacy, then committed to `main`.
+2. GitHub Actions runs the tests, builds the program and publishes it as the latest release.
+3. Releases are not signed yet. Once signing is in place, the approver will approve each signing request manually before release.
 
 ## Privacy policy
 

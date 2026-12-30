@@ -17,9 +17,8 @@
 ## Yeni sürüm çıkarma
 
 1. `main.go` içindeki `const surum` sayısını bir artırın. Artırmazsanız GitHub yeni sürüm çıkarmaz.
-2. Commit ve Sync Changes. GitHub testleri çalıştırıp ön sürümü hazırlar (Actions sekmesi).
-3. Ön sürümü eczanede deneyin.
-4. Releases > sürüm > kalem > **Latest** > **Update release**. Bütün eczanelere iner.
+2. Göndermeden önce programı eczanede deneyin.
+3. Commit ve Sync Changes. GitHub testleri çalıştırır (Actions sekmesi), geçerse sürüm bütün eczanelere iner.
 
 ## Ne nerede
 
